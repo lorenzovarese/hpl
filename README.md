@@ -50,6 +50,8 @@ hpl lint examples/report/report.md --genre report
 
 The second example is a short engineering note with its own `examples/report/.hpl.yaml`. It triggers every reader rule: a date used as a name, code names in prose, an undefined acronym, a project symbol written the wrong way round, bold lead-ins and a caption with no direction words.
 
+[`examples/README.md`](examples/README.md) shows the full output for both files, with each finding marked in the text, a table of findings and the safe fixes as a diff.
+
 ## Commands
 
 | Command | What it does |
@@ -182,4 +184,4 @@ pip install -e ".[test]"
 python -I -m pytest -q tests
 ```
 
-`python -I scripts/make_demo.py` rebuilds the terminal demo at the top of this page from the current CLI output.
+`python -I scripts/make_demo.py` rebuilds the terminal demo at the top of this page and `python -I scripts/make_examples.py` rebuilds `examples/README.md`, both from the current output.
