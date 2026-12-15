@@ -1,5 +1,7 @@
 # hpl
 
+![hpl lint, fix and the reader rules running in a terminal](docs/demo.svg)
+
 A static linter and fixer for AI writing patterns. It flags the habits that make text read as machine-written (stock vocabulary, contrast reflexes, announced importance, uniform rhythm) and the habits that lose a reader who was not in the room (private labels, undefined terms, code names in prose). It runs offline with no LLM: regular expressions, spaCy part-of-speech tags, dependency parses and named entities, plus n-gram profiles measured from model output.
 
 The rules come from the Human-Patterned Language (HPL) editing prompt. What can be checked mechanically is checked here. What needs judgment goes into a trimmed prompt that `hpl prompt` writes for an LLM.
@@ -36,7 +38,8 @@ ai_draft.md:5:35  error  D11  pivotal-role padding  «plays a pivotal role in»
 ai_draft.md:5:96  error  C1   copula flip: 'is not X. is Y.' (2 copula flips in this text)  «It's not about raw hardware.»
 ai_draft.md:5:150 error  D3   importance flag  «This matters»
 ...
-22 findings: 10 error, 12 warn, 0 info; 9 safe fixes
+23 findings: 9 error, 13 warn, 1 info; 9 safe fixes
+closest model profiles: gemini-2-5-pro (117.4), claude-opus-4-6 (86.6), gpt41 (86.4); using gemini-2-5-pro
 ```
 
 ```bash
@@ -178,3 +181,5 @@ python -I scripts/precision.py data/raw                 # labels in data/labels/
 pip install -e ".[test]"
 python -I -m pytest -q tests
 ```
+
+`python -I scripts/make_demo.py` rebuilds the terminal demo at the top of this page from the current CLI output.
