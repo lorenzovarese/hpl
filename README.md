@@ -156,7 +156,7 @@ Vocabulary and em-dash rules mostly catch older models. Current models give them
 
 ## Data and licences
 
-The code is under the MIT licence. The derived measurements in `src/hpl/data/` come from:
+The code is under the Apache License 2.0 (see `LICENSE` and `NOTICE`). The derived measurements in `src/hpl/data/` come from:
 
 - **Graphite, "AI Tells" (2026)**, CC BY 4.0. https://graphite.io/five-percent/research/ai-tells
 - **DACTYL (Thorat et al., 2025)**, MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL

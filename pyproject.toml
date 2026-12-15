@@ -7,7 +7,8 @@ name = "hpl"
 version = "0.1.0"
 description = "Static linter and fixer for AI writing patterns (Human-Patterned Language rules)"
 readme = "README.md"
-license = "MIT"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 keywords = ["linter", "writing", "style", "llm", "ai-detection", "spacy"]
 classifiers = ["Programming Language :: Python :: 3", "Topic :: Text Processing :: Linguistic", "Environment :: Console"]
 requires-python = ">=3.10"

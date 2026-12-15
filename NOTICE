@@ -1,0 +1,10 @@
+hpl
+Copyright 2026 Lorenzo Varese
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The data files in src/hpl/data/profiles/ and src/hpl/data/calibration.json are
+measurements derived from:
+- Graphite, "AI Tells" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells
+- DACTYL (Thorat et al., 2025), MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL
+No text from either dataset is included.
