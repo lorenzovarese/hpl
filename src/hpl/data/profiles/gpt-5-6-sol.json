@@ -1,0 +1,3511 @@
+{
+ "model": "gpt-5-6-sol",
+ "name": "GPT-5.6 Sol",
+ "source": "graphite",
+ "citation": "Graphite, \"AI Tells\" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells",
+ "source_short": "Graphite AI Tells 2026 (7997 training topics, article rewrites)",
+ "split": "training topics: sha1(url) % 5 != 0",
+ "n_tells": 500,
+ "tells": [
+  {
+   "term": "than treating",
+   "kind": "ngram",
+   "ratio": 754.0,
+   "articles": 377,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than treating",
+   "kind": "ngram",
+   "ratio": 746.0,
+   "articles": 373,
+   "human_articles": 0
+  },
+  {
+   "term": "relying only",
+   "kind": "ngram",
+   "ratio": 606.0,
+   "articles": 303,
+   "human_articles": 0
+  },
+  {
+   "term": "relying only on",
+   "kind": "ngram",
+   "ratio": 606.0,
+   "articles": 303,
+   "human_articles": 0
+  },
+  {
+   "term": "especially valuable",
+   "kind": "ngram",
+   "ratio": 260.8,
+   "articles": 652,
+   "human_articles": 2
+  },
+  {
+   "term": "not simply to",
+   "kind": "ngram",
+   "ratio": 478.0,
+   "articles": 239,
+   "human_articles": 0
+  },
+  {
+   "term": "is not merely",
+   "kind": "ngram",
+   "ratio": 460.0,
+   "articles": 230,
+   "human_articles": 0
+  },
+  {
+   "term": "goal is not",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 616,
+   "human_articles": 3
+  },
+  {
+   "term": "than relying only",
+   "kind": "ngram",
+   "ratio": 454.0,
+   "articles": 227,
+   "human_articles": 0
+  },
+  {
+   "term": "is not simply",
+   "kind": "ngram",
+   "ratio": 140.2,
+   "articles": 771,
+   "human_articles": 5
+  },
+  {
+   "term": "particularly valuable",
+   "kind": "ngram",
+   "ratio": 221.3,
+   "articles": 332,
+   "human_articles": 1
+  },
+  {
+   "term": "be especially valuable",
+   "kind": "ngram",
+   "ratio": 386.0,
+   "articles": 193,
+   "human_articles": 0
+  },
+  {
+   "term": "offers a practical",
+   "kind": "ngram",
+   "ratio": 376.0,
+   "articles": 188,
+   "human_articles": 0
+  },
+  {
+   "term": "not automatically",
+   "kind": "ngram",
+   "ratio": 106.3,
+   "articles": 691,
+   "human_articles": 6
+  },
+  {
+   "term": "does not eliminate",
+   "kind": "ngram",
+   "ratio": 348.0,
+   "articles": 174,
+   "human_articles": 0
+  },
+  {
+   "term": "not simply",
+   "kind": "ngram",
+   "ratio": 65.5,
+   "articles": 1343,
+   "human_articles": 20
+  },
+  {
+   "term": "dependable",
+   "kind": "ngram",
+   "ratio": 63.6,
+   "articles": 1368,
+   "human_articles": 21
+  },
+  {
+   "term": "without requiring a",
+   "kind": "ngram",
+   "ratio": 338.0,
+   "articles": 169,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than relying",
+   "kind": "ngram",
+   "ratio": 100.3,
+   "articles": 652,
+   "human_articles": 6
+  },
+  {
+   "term": "than relying",
+   "kind": "ngram",
+   "ratio": 94.3,
+   "articles": 707,
+   "human_articles": 7
+  },
+  {
+   "term": "is particularly valuable",
+   "kind": "ngram",
+   "ratio": 336.0,
+   "articles": 168,
+   "human_articles": 0
+  },
+  {
+   "term": "not erase",
+   "kind": "ngram",
+   "ratio": 330.0,
+   "articles": 165,
+   "human_articles": 0
+  },
+  {
+   "term": "can reveal",
+   "kind": "ngram",
+   "ratio": 90.5,
+   "articles": 679,
+   "human_articles": 7
+  },
+  {
+   "term": "should confirm",
+   "kind": "ngram",
+   "ratio": 322.0,
+   "articles": 161,
+   "human_articles": 0
+  },
+  {
+   "term": "closely connected to",
+   "kind": "ngram",
+   "ratio": 322.0,
+   "articles": 161,
+   "human_articles": 0
+  },
+  {
+   "term": "all influence",
+   "kind": "ngram",
+   "ratio": 320.0,
+   "articles": 160,
+   "human_articles": 0
+  },
+  {
+   "term": "is especially valuable",
+   "kind": "ngram",
+   "ratio": 182.7,
+   "articles": 274,
+   "human_articles": 1
+  },
+  {
+   "term": "a practical",
+   "kind": "ngram",
+   "ratio": 50.8,
+   "articles": 1652,
+   "human_articles": 32
+  },
+  {
+   "term": "may therefore",
+   "kind": "ngram",
+   "ratio": 310.0,
+   "articles": 155,
+   "human_articles": 0
+  },
+  {
+   "term": "while preserving",
+   "kind": "ngram",
+   "ratio": 105.1,
+   "articles": 473,
+   "human_articles": 4
+  },
+  {
+   "term": "a dependable",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 406,
+   "human_articles": 3
+  },
+  {
+   "term": "practical way to",
+   "kind": "ngram",
+   "ratio": 170.7,
+   "articles": 256,
+   "human_articles": 1
+  },
+  {
+   "term": "even when a",
+   "kind": "ngram",
+   "ratio": 288.0,
+   "articles": 144,
+   "human_articles": 0
+  },
+  {
+   "term": "valuable when",
+   "kind": "ngram",
+   "ratio": 127.2,
+   "articles": 318,
+   "human_articles": 2
+  },
+  {
+   "term": "its combination",
+   "kind": "ngram",
+   "ratio": 280.0,
+   "articles": 140,
+   "human_articles": 0
+  },
+  {
+   "term": "its combination of",
+   "kind": "ngram",
+   "ratio": 278.0,
+   "articles": 139,
+   "human_articles": 0
+  },
+  {
+   "term": "does not automatically",
+   "kind": "ngram",
+   "ratio": 107.4,
+   "articles": 376,
+   "human_articles": 3
+  },
+  {
+   "term": "was not simply",
+   "kind": "ngram",
+   "ratio": 274.0,
+   "articles": 137,
+   "human_articles": 0
+  },
+  {
+   "term": "should therefore",
+   "kind": "ngram",
+   "ratio": 116.4,
+   "articles": 291,
+   "human_articles": 2
+  },
+  {
+   "term": "must therefore",
+   "kind": "ngram",
+   "ratio": 258.0,
+   "articles": 129,
+   "human_articles": 0
+  },
+  {
+   "term": "not simply a",
+   "kind": "ngram",
+   "ratio": 114.8,
+   "articles": 287,
+   "human_articles": 2
+  },
+  {
+   "term": "is not automatically",
+   "kind": "ngram",
+   "ratio": 254.0,
+   "articles": 127,
+   "human_articles": 0
+  },
+  {
+   "term": "remain important",
+   "kind": "ngram",
+   "ratio": 252.0,
+   "articles": 126,
+   "human_articles": 0
+  },
+  {
+   "term": "than focusing only",
+   "kind": "ngram",
+   "ratio": 250.0,
+   "articles": 125,
+   "human_articles": 0
+  },
+  {
+   "term": "without requiring",
+   "kind": "ngram",
+   "ratio": 57.4,
+   "articles": 718,
+   "human_articles": 12
+  },
+  {
+   "term": "remains essential",
+   "kind": "ngram",
+   "ratio": 248.0,
+   "articles": 124,
+   "human_articles": 0
+  },
+  {
+   "term": "also matters",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 210,
+   "human_articles": 1
+  },
+  {
+   "term": "not eliminate",
+   "kind": "ngram",
+   "ratio": 109.2,
+   "articles": 273,
+   "human_articles": 2
+  },
+  {
+   "term": "choice depends on",
+   "kind": "ngram",
+   "ratio": 242.0,
+   "articles": 121,
+   "human_articles": 0
+  },
+  {
+   "term": "supports both",
+   "kind": "ngram",
+   "ratio": 240.0,
+   "articles": 120,
+   "human_articles": 0
+  },
+  {
+   "term": "relying entirely on",
+   "kind": "ngram",
+   "ratio": 236.0,
+   "articles": 118,
+   "human_articles": 0
+  },
+  {
+   "term": "not eliminate the",
+   "kind": "ngram",
+   "ratio": 236.0,
+   "articles": 118,
+   "human_articles": 0
+  },
+  {
+   "term": "relying entirely",
+   "kind": "ngram",
+   "ratio": 236.0,
+   "articles": 118,
+   "human_articles": 0
+  },
+  {
+   "term": "may create",
+   "kind": "ngram",
+   "ratio": 81.8,
+   "articles": 368,
+   "human_articles": 4
+  },
+  {
+   "term": "commonly called",
+   "kind": "ngram",
+   "ratio": 80.7,
+   "articles": 363,
+   "human_articles": 4
+  },
+  {
+   "term": "moving between",
+   "kind": "ngram",
+   "ratio": 230.0,
+   "articles": 115,
+   "human_articles": 0
+  },
+  {
+   "term": "is equally important",
+   "kind": "ngram",
+   "ratio": 72.5,
+   "articles": 399,
+   "human_articles": 5
+  },
+  {
+   "term": "does not always",
+   "kind": "ngram",
+   "ratio": 66.8,
+   "articles": 434,
+   "human_articles": 6
+  },
+  {
+   "term": "involves more",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 192,
+   "human_articles": 1
+  },
+  {
+   "term": "may reduce",
+   "kind": "ngram",
+   "ratio": 71.5,
+   "articles": 393,
+   "human_articles": 5
+  },
+  {
+   "term": "does not remove",
+   "kind": "ngram",
+   "ratio": 220.0,
+   "articles": 110,
+   "human_articles": 0
+  },
+  {
+   "term": "may reveal",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 189,
+   "human_articles": 1
+  },
+  {
+   "term": "central to",
+   "kind": "ngram",
+   "ratio": 45.7,
+   "articles": 754,
+   "human_articles": 16
+  },
+  {
+   "term": "involves more than",
+   "kind": "ngram",
+   "ratio": 122.7,
+   "articles": 184,
+   "human_articles": 1
+  },
+  {
+   "term": "especially valuable when",
+   "kind": "ngram",
+   "ratio": 214.0,
+   "articles": 107,
+   "human_articles": 0
+  },
+  {
+   "term": "than presenting",
+   "kind": "ngram",
+   "ratio": 214.0,
+   "articles": 107,
+   "human_articles": 0
+  },
+  {
+   "term": "distinction matters",
+   "kind": "ngram",
+   "ratio": 214.0,
+   "articles": 107,
+   "human_articles": 0
+  },
+  {
+   "term": "especially appealing",
+   "kind": "ngram",
+   "ratio": 214.0,
+   "articles": 107,
+   "human_articles": 0
+  },
+  {
+   "term": "matters because",
+   "kind": "ngram",
+   "ratio": 82.6,
+   "articles": 289,
+   "human_articles": 3
+  },
+  {
+   "term": "remain useful",
+   "kind": "ngram",
+   "ratio": 210.0,
+   "articles": 105,
+   "human_articles": 0
+  },
+  {
+   "term": "a clearer",
+   "kind": "ngram",
+   "ratio": 51.9,
+   "articles": 545,
+   "human_articles": 10
+  },
+  {
+   "term": "should identify",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 180,
+   "human_articles": 1
+  },
+  {
+   "term": "a practical way",
+   "kind": "ngram",
+   "ratio": 94.4,
+   "articles": 236,
+   "human_articles": 2
+  },
+  {
+   "term": "requires more than",
+   "kind": "ngram",
+   "ratio": 62.3,
+   "articles": 405,
+   "human_articles": 6
+  },
+  {
+   "term": "greater control over",
+   "kind": "ngram",
+   "ratio": 119.3,
+   "articles": 179,
+   "human_articles": 1
+  },
+  {
+   "term": "particularly valuable for",
+   "kind": "ngram",
+   "ratio": 208.0,
+   "articles": 104,
+   "human_articles": 0
+  },
+  {
+   "term": "a carefully",
+   "kind": "ngram",
+   "ratio": 93.2,
+   "articles": 233,
+   "human_articles": 2
+  },
+  {
+   "term": "are especially valuable",
+   "kind": "ngram",
+   "ratio": 206.0,
+   "articles": 103,
+   "human_articles": 0
+  },
+  {
+   "term": "buyers should",
+   "kind": "ngram",
+   "ratio": 206.0,
+   "articles": 103,
+   "human_articles": 0
+  },
+  {
+   "term": "attention a",
+   "kind": "ngram",
+   "ratio": 204.0,
+   "articles": 102,
+   "human_articles": 0
+  },
+  {
+   "term": "not merely",
+   "kind": "ngram",
+   "ratio": 52.4,
+   "articles": 498,
+   "human_articles": 9
+  },
+  {
+   "term": "not always require",
+   "kind": "ngram",
+   "ratio": 202.0,
+   "articles": 101,
+   "human_articles": 0
+  },
+  {
+   "term": "stronger foundation",
+   "kind": "ngram",
+   "ratio": 202.0,
+   "articles": 101,
+   "human_articles": 0
+  },
+  {
+   "term": "naturally into",
+   "kind": "ngram",
+   "ratio": 202.0,
+   "articles": 101,
+   "human_articles": 0
+  },
+  {
+   "term": "can also support",
+   "kind": "ngram",
+   "ratio": 90.4,
+   "articles": 226,
+   "human_articles": 2
+  },
+  {
+   "term": "depends on more",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than presenting",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "central message",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "a stronger foundation",
+   "kind": "ngram",
+   "ratio": 198.0,
+   "articles": 99,
+   "human_articles": 0
+  },
+  {
+   "term": "alone does not",
+   "kind": "ngram",
+   "ratio": 89.2,
+   "articles": 223,
+   "human_articles": 2
+  },
+  {
+   "term": "alone does",
+   "kind": "ngram",
+   "ratio": 89.2,
+   "articles": 223,
+   "human_articles": 2
+  },
+  {
+   "term": "than relying on",
+   "kind": "ngram",
+   "ratio": 55.7,
+   "articles": 418,
+   "human_articles": 7
+  },
+  {
+   "term": "financial pressure",
+   "kind": "ngram",
+   "ratio": 196.0,
+   "articles": 98,
+   "human_articles": 0
+  },
+  {
+   "term": "can help users",
+   "kind": "ngram",
+   "ratio": 196.0,
+   "articles": 98,
+   "human_articles": 0
+  },
+  {
+   "term": "also matter",
+   "kind": "ngram",
+   "ratio": 196.0,
+   "articles": 98,
+   "human_articles": 0
+  },
+  {
+   "term": "not merely a",
+   "kind": "ngram",
+   "ratio": 194.0,
+   "articles": 97,
+   "human_articles": 0
+  },
+  {
+   "term": "central to the",
+   "kind": "ngram",
+   "ratio": 66.9,
+   "articles": 301,
+   "human_articles": 4
+  },
+  {
+   "term": "focusing only on",
+   "kind": "ngram",
+   "ratio": 109.3,
+   "articles": 164,
+   "human_articles": 1
+  },
+  {
+   "term": "focusing only",
+   "kind": "ngram",
+   "ratio": 109.3,
+   "articles": 164,
+   "human_articles": 1
+  },
+  {
+   "term": "this distinction is",
+   "kind": "ngram",
+   "ratio": 190.0,
+   "articles": 95,
+   "human_articles": 0
+  },
+  {
+   "term": "consistency matters",
+   "kind": "ngram",
+   "ratio": 190.0,
+   "articles": 95,
+   "human_articles": 0
+  },
+  {
+   "term": "reflects a broader",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "matters as well",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "alone may",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "with greater confidence",
+   "kind": "ngram",
+   "ratio": 107.3,
+   "articles": 161,
+   "human_articles": 1
+  },
+  {
+   "term": "practical",
+   "kind": "ngram",
+   "ratio": 17.4,
+   "articles": 4011,
+   "human_articles": 230
+  },
+  {
+   "term": "this approach can",
+   "kind": "ngram",
+   "ratio": 106.7,
+   "articles": 160,
+   "human_articles": 1
+  },
+  {
+   "term": "should explain",
+   "kind": "ngram",
+   "ratio": 106.7,
+   "articles": 160,
+   "human_articles": 1
+  },
+  {
+   "term": "while creating a",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "greater control",
+   "kind": "ngram",
+   "ratio": 71.7,
+   "articles": 251,
+   "human_articles": 3
+  },
+  {
+   "term": "while preserving the",
+   "kind": "ngram",
+   "ratio": 83.2,
+   "articles": 208,
+   "human_articles": 2
+  },
+  {
+   "term": "this broader",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "may appeal to",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "is useful when",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "all affect",
+   "kind": "ngram",
+   "ratio": 104.7,
+   "articles": 157,
+   "human_articles": 1
+  },
+  {
+   "term": "valuable because",
+   "kind": "ngram",
+   "ratio": 82.4,
+   "articles": 206,
+   "human_articles": 2
+  },
+  {
+   "term": "broader",
+   "kind": "ngram",
+   "ratio": 20.4,
+   "articles": 2381,
+   "human_articles": 116
+  },
+  {
+   "term": "rather than focusing",
+   "kind": "ngram",
+   "ratio": 82.0,
+   "articles": 205,
+   "human_articles": 2
+  },
+  {
+   "term": "extends beyond",
+   "kind": "ngram",
+   "ratio": 63.1,
+   "articles": 284,
+   "human_articles": 4
+  },
+  {
+   "term": "together these",
+   "kind": "ngram",
+   "ratio": 37.4,
+   "articles": 617,
+   "human_articles": 16
+  },
+  {
+   "term": "can preserve",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 153,
+   "human_articles": 1
+  },
+  {
+   "term": "should not become",
+   "kind": "ngram",
+   "ratio": 178.0,
+   "articles": 89,
+   "human_articles": 0
+  },
+  {
+   "term": "clear information",
+   "kind": "ngram",
+   "ratio": 178.0,
+   "articles": 89,
+   "human_articles": 0
+  },
+  {
+   "term": "treated as",
+   "kind": "ngram",
+   "ratio": 35.1,
+   "articles": 684,
+   "human_articles": 19
+  },
+  {
+   "term": "eliminate every",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "reveal whether",
+   "kind": "ngram",
+   "ratio": 100.7,
+   "articles": 151,
+   "human_articles": 1
+  },
+  {
+   "term": "closely connected",
+   "kind": "ngram",
+   "ratio": 68.3,
+   "articles": 239,
+   "human_articles": 3
+  },
+  {
+   "term": "especially important because",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 150,
+   "human_articles": 1
+  },
+  {
+   "term": "valuable during",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "than a collection",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "can therefore",
+   "kind": "ngram",
+   "ratio": 55.6,
+   "articles": 306,
+   "human_articles": 5
+  },
+  {
+   "term": "can remain",
+   "kind": "ngram",
+   "ratio": 46.6,
+   "articles": 396,
+   "human_articles": 8
+  },
+  {
+   "term": "confirm that the",
+   "kind": "ngram",
+   "ratio": 67.1,
+   "articles": 235,
+   "human_articles": 3
+  },
+  {
+   "term": "greater confidence",
+   "kind": "ngram",
+   "ratio": 60.2,
+   "articles": 271,
+   "human_articles": 4
+  },
+  {
+   "term": "clearer",
+   "kind": "ngram",
+   "ratio": 28.1,
+   "articles": 970,
+   "human_articles": 34
+  },
+  {
+   "term": "and helps the",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "practical value",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "may remain",
+   "kind": "ngram",
+   "ratio": 51.4,
+   "articles": 334,
+   "human_articles": 6
+  },
+  {
+   "term": "remain essential",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "can reinforce",
+   "kind": "ngram",
+   "ratio": 97.3,
+   "articles": 146,
+   "human_articles": 1
+  },
+  {
+   "term": "useful but",
+   "kind": "ngram",
+   "ratio": 97.3,
+   "articles": 146,
+   "human_articles": 1
+  },
+  {
+   "term": "not be treated",
+   "kind": "ngram",
+   "ratio": 97.3,
+   "articles": 146,
+   "human_articles": 1
+  },
+  {
+   "term": "practical way",
+   "kind": "ngram",
+   "ratio": 59.1,
+   "articles": 266,
+   "human_articles": 4
+  },
+  {
+   "term": "ask whether",
+   "kind": "ngram",
+   "ratio": 76.0,
+   "articles": 190,
+   "human_articles": 2
+  },
+  {
+   "term": "stronger foundation for",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "can all affect",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "may become more",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "especially valuable in",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "not remain",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "can also encourage",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "should identify the",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "distinction is important",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "without immediately",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "process rather than",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "process rather",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "result is a",
+   "kind": "ngram",
+   "ratio": 34.7,
+   "articles": 573,
+   "human_articles": 16
+  },
+  {
+   "term": "provide another",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 141,
+   "human_articles": 1
+  },
+  {
+   "term": "cookies support",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "attention toward",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "can reveal whether",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "is especially useful",
+   "kind": "ngram",
+   "ratio": 57.1,
+   "articles": 257,
+   "human_articles": 4
+  },
+  {
+   "term": "especially useful",
+   "kind": "ngram",
+   "ratio": 34.2,
+   "articles": 564,
+   "human_articles": 16
+  },
+  {
+   "term": "particularly useful",
+   "kind": "ngram",
+   "ratio": 46.0,
+   "articles": 345,
+   "human_articles": 7
+  },
+  {
+   "term": "does not erase",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "clearer understanding",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "must balance",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "remains important",
+   "kind": "ngram",
+   "ratio": 92.7,
+   "articles": 139,
+   "human_articles": 1
+  },
+  {
+   "term": "does not mean",
+   "kind": "ngram",
+   "ratio": 25.7,
+   "articles": 962,
+   "human_articles": 37
+  },
+  {
+   "term": "can reduce",
+   "kind": "ngram",
+   "ratio": 21.5,
+   "articles": 1429,
+   "human_articles": 66
+  },
+  {
+   "term": "may produce",
+   "kind": "ngram",
+   "ratio": 62.3,
+   "articles": 218,
+   "human_articles": 3
+  },
+  {
+   "term": "brings these",
+   "kind": "ngram",
+   "ratio": 160.0,
+   "articles": 80,
+   "human_articles": 0
+  },
+  {
+   "term": "a clearer understanding",
+   "kind": "ngram",
+   "ratio": 160.0,
+   "articles": 80,
+   "human_articles": 0
+  },
+  {
+   "term": "that distinction",
+   "kind": "ngram",
+   "ratio": 90.7,
+   "articles": 136,
+   "human_articles": 1
+  },
+  {
+   "term": "clearer understanding of",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "develops through",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "just as importantly",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "as importantly",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "useful when",
+   "kind": "ngram",
+   "ratio": 34.8,
+   "articles": 504,
+   "human_articles": 14
+  },
+  {
+   "term": "without unnecessary",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 135,
+   "human_articles": 1
+  },
+  {
+   "term": "into practical",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 135,
+   "human_articles": 1
+  },
+  {
+   "term": "than focusing",
+   "kind": "ngram",
+   "ratio": 61.1,
+   "articles": 214,
+   "human_articles": 3
+  },
+  {
+   "term": "than assuming",
+   "kind": "ngram",
+   "ratio": 89.3,
+   "articles": 134,
+   "human_articles": 1
+  },
+  {
+   "term": "is central",
+   "kind": "ngram",
+   "ratio": 44.3,
+   "articles": 332,
+   "human_articles": 7
+  },
+  {
+   "term": "produce meaningful",
+   "kind": "ngram",
+   "ratio": 156.0,
+   "articles": 78,
+   "human_articles": 0
+  },
+  {
+   "term": "provides a practical",
+   "kind": "ngram",
+   "ratio": 156.0,
+   "articles": 78,
+   "human_articles": 0
+  },
+  {
+   "term": "not mean",
+   "kind": "ngram",
+   "ratio": 23.5,
+   "articles": 1047,
+   "human_articles": 44
+  },
+  {
+   "term": "is central to",
+   "kind": "ngram",
+   "ratio": 43.9,
+   "articles": 329,
+   "human_articles": 7
+  },
+  {
+   "term": "may appear",
+   "kind": "ngram",
+   "ratio": 31.9,
+   "articles": 558,
+   "human_articles": 17
+  },
+  {
+   "term": "is particularly useful",
+   "kind": "ngram",
+   "ratio": 69.2,
+   "articles": 173,
+   "human_articles": 2
+  },
+  {
+   "term": "especially valuable for",
+   "kind": "ngram",
+   "ratio": 69.2,
+   "articles": 173,
+   "human_articles": 2
+  },
+  {
+   "term": "this approach",
+   "kind": "ngram",
+   "ratio": 21.4,
+   "articles": 1250,
+   "human_articles": 58
+  },
+  {
+   "term": "does not need",
+   "kind": "ngram",
+   "ratio": 31.7,
+   "articles": 554,
+   "human_articles": 17
+  },
+  {
+   "term": "reduce unnecessary",
+   "kind": "ngram",
+   "ratio": 87.3,
+   "articles": 131,
+   "human_articles": 1
+  },
+  {
+   "term": "designed to reduce",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "reveal where",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "should confirm that",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "purpose is not",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "equally important",
+   "kind": "ngram",
+   "ratio": 30.2,
+   "articles": 589,
+   "human_articles": 19
+  },
+  {
+   "term": "can strengthen",
+   "kind": "ngram",
+   "ratio": 36.5,
+   "articles": 420,
+   "human_articles": 11
+  },
+  {
+   "term": "particularly when",
+   "kind": "ngram",
+   "ratio": 27.8,
+   "articles": 680,
+   "human_articles": 24
+  },
+  {
+   "term": "or completing",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "approach reflects",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "relying",
+   "kind": "ngram",
+   "ratio": 19.6,
+   "articles": 1439,
+   "human_articles": 73
+  },
+  {
+   "term": "may support",
+   "kind": "ngram",
+   "ratio": 52.2,
+   "articles": 235,
+   "human_articles": 4
+  },
+  {
+   "term": "should review",
+   "kind": "ngram",
+   "ratio": 47.8,
+   "articles": 263,
+   "human_articles": 5
+  },
+  {
+   "term": "improve comfort",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than assuming",
+   "kind": "ngram",
+   "ratio": 84.7,
+   "articles": 127,
+   "human_articles": 1
+  },
+  {
+   "term": "rather than simply",
+   "kind": "ngram",
+   "ratio": 42.0,
+   "articles": 315,
+   "human_articles": 7
+  },
+  {
+   "term": "only one part",
+   "kind": "ngram",
+   "ratio": 51.6,
+   "articles": 232,
+   "human_articles": 4
+  },
+  {
+   "term": "reflects a",
+   "kind": "ngram",
+   "ratio": 38.1,
+   "articles": 362,
+   "human_articles": 9
+  },
+  {
+   "term": "reveal which",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "useful starting",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "can support",
+   "kind": "ngram",
+   "ratio": 21.3,
+   "articles": 1074,
+   "human_articles": 50
+  },
+  {
+   "term": "particularly useful for",
+   "kind": "ngram",
+   "ratio": 65.6,
+   "articles": 164,
+   "human_articles": 2
+  },
+  {
+   "term": "not simply about",
+   "kind": "ngram",
+   "ratio": 82.7,
+   "articles": 124,
+   "human_articles": 1
+  },
+  {
+   "term": "choice depends",
+   "kind": "ngram",
+   "ratio": 82.7,
+   "articles": 124,
+   "human_articles": 1
+  },
+  {
+   "term": "not merely to",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "not prove that",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "without losing sight",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "a central role",
+   "kind": "ngram",
+   "ratio": 64.8,
+   "articles": 162,
+   "human_articles": 2
+  },
+  {
+   "term": "offer a practical",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "creates another",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "remain hidden",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "is positioning",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "instead of treating",
+   "kind": "ngram",
+   "ratio": 80.7,
+   "articles": 121,
+   "human_articles": 1
+  },
+  {
+   "term": "clear purpose",
+   "kind": "ngram",
+   "ratio": 80.7,
+   "articles": 121,
+   "human_articles": 1
+  },
+  {
+   "term": "attract attention",
+   "kind": "ngram",
+   "ratio": 63.6,
+   "articles": 159,
+   "human_articles": 2
+  },
+  {
+   "term": "also support",
+   "kind": "ngram",
+   "ratio": 32.8,
+   "articles": 410,
+   "human_articles": 12
+  },
+  {
+   "term": "generally cannot",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "alone may not",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "therefore need",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "can provide useful",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "offers a different",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "that might otherwise",
+   "kind": "ngram",
+   "ratio": 63.2,
+   "articles": 158,
+   "human_articles": 2
+  },
+  {
+   "term": "a recognizable",
+   "kind": "ngram",
+   "ratio": 54.3,
+   "articles": 190,
+   "human_articles": 3
+  },
+  {
+   "term": "useful than",
+   "kind": "ngram",
+   "ratio": 62.8,
+   "articles": 157,
+   "human_articles": 2
+  },
+  {
+   "term": "without creating",
+   "kind": "ngram",
+   "ratio": 48.4,
+   "articles": 218,
+   "human_articles": 4
+  },
+  {
+   "term": "without repeatedly",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "may also support",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "offers a useful",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "remain valuable",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "offers an opportunity",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "without becoming",
+   "kind": "ngram",
+   "ratio": 44.4,
+   "articles": 244,
+   "human_articles": 5
+  },
+  {
+   "term": "may reduce the",
+   "kind": "ngram",
+   "ratio": 78.7,
+   "articles": 118,
+   "human_articles": 1
+  },
+  {
+   "term": "a clear purpose",
+   "kind": "ngram",
+   "ratio": 78.7,
+   "articles": 118,
+   "human_articles": 1
+  },
+  {
+   "term": "practical choice",
+   "kind": "ngram",
+   "ratio": 78.7,
+   "articles": 118,
+   "human_articles": 1
+  },
+  {
+   "term": "manageable",
+   "kind": "ngram",
+   "ratio": 21.1,
+   "articles": 919,
+   "human_articles": 43
+  },
+  {
+   "term": "matters as",
+   "kind": "ngram",
+   "ratio": 61.6,
+   "articles": 154,
+   "human_articles": 2
+  },
+  {
+   "term": "of the clearest",
+   "kind": "ngram",
+   "ratio": 78.0,
+   "articles": 117,
+   "human_articles": 1
+  },
+  {
+   "term": "that uncertainty",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "deserves attention",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "need reliable",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "especially valuable because",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "can produce",
+   "kind": "ngram",
+   "ratio": 23.9,
+   "articles": 682,
+   "human_articles": 28
+  },
+  {
+   "term": "can also reduce",
+   "kind": "ngram",
+   "ratio": 52.9,
+   "articles": 185,
+   "human_articles": 3
+  },
+  {
+   "term": "without making the",
+   "kind": "ngram",
+   "ratio": 61.2,
+   "articles": 153,
+   "human_articles": 2
+  },
+  {
+   "term": "and confirm that",
+   "kind": "ngram",
+   "ratio": 77.3,
+   "articles": 116,
+   "human_articles": 1
+  },
+  {
+   "term": "offers another",
+   "kind": "ngram",
+   "ratio": 77.3,
+   "articles": 116,
+   "human_articles": 1
+  },
+  {
+   "term": "approach can",
+   "kind": "ngram",
+   "ratio": 36.6,
+   "articles": 311,
+   "human_articles": 8
+  },
+  {
+   "term": "a useful",
+   "kind": "ngram",
+   "ratio": 22.3,
+   "articles": 770,
+   "human_articles": 34
+  },
+  {
+   "term": "settings may",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "also demonstrates",
+   "kind": "ngram",
+   "ratio": 76.7,
+   "articles": 115,
+   "human_articles": 1
+  },
+  {
+   "term": "not mean every",
+   "kind": "ngram",
+   "ratio": 76.7,
+   "articles": 115,
+   "human_articles": 1
+  },
+  {
+   "term": "a coordinated",
+   "kind": "ngram",
+   "ratio": 43.1,
+   "articles": 237,
+   "human_articles": 5
+  },
+  {
+   "term": "this flexibility",
+   "kind": "ngram",
+   "ratio": 40.2,
+   "articles": 261,
+   "human_articles": 6
+  },
+  {
+   "term": "may involve",
+   "kind": "ngram",
+   "ratio": 33.3,
+   "articles": 350,
+   "human_articles": 10
+  },
+  {
+   "term": "lesson is",
+   "kind": "ngram",
+   "ratio": 76.0,
+   "articles": 114,
+   "human_articles": 1
+  },
+  {
+   "term": "especially important",
+   "kind": "ngram",
+   "ratio": 20.2,
+   "articles": 919,
+   "human_articles": 45
+  },
+  {
+   "term": "distinction is",
+   "kind": "ngram",
+   "ratio": 51.4,
+   "articles": 180,
+   "human_articles": 3
+  },
+  {
+   "term": "often presented",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "reduce dependence",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "should not automatically",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "into lasting",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "the goal is",
+   "kind": "ngram",
+   "ratio": 19.1,
+   "articles": 1023,
+   "human_articles": 53
+  },
+  {
+   "term": "a broader",
+   "kind": "ngram",
+   "ratio": 19.4,
+   "articles": 978,
+   "human_articles": 50
+  },
+  {
+   "term": "without relying",
+   "kind": "ngram",
+   "ratio": 37.2,
+   "articles": 279,
+   "human_articles": 7
+  },
+  {
+   "term": "especially useful when",
+   "kind": "ngram",
+   "ratio": 74.7,
+   "articles": 112,
+   "human_articles": 1
+  },
+  {
+   "term": "is therefore",
+   "kind": "ngram",
+   "ratio": 26.1,
+   "articles": 509,
+   "human_articles": 19
+  },
+  {
+   "term": "reduce dependence on",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "than replace",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "mean that every",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "became especially",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "also strengthens",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "not automatically mean",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "built around",
+   "kind": "ngram",
+   "ratio": 26.5,
+   "articles": 491,
+   "human_articles": 18
+  },
+  {
+   "term": "treated as a",
+   "kind": "ngram",
+   "ratio": 41.8,
+   "articles": 230,
+   "human_articles": 5
+  },
+  {
+   "term": "be treated as",
+   "kind": "ngram",
+   "ratio": 32.4,
+   "articles": 340,
+   "human_articles": 10
+  },
+  {
+   "term": "more useful than",
+   "kind": "ngram",
+   "ratio": 58.4,
+   "articles": 146,
+   "human_articles": 2
+  },
+  {
+   "term": "while remaining",
+   "kind": "ngram",
+   "ratio": 30.3,
+   "articles": 379,
+   "human_articles": 12
+  },
+  {
+   "term": "another may",
+   "kind": "ngram",
+   "ratio": 58.0,
+   "articles": 145,
+   "human_articles": 2
+  },
+  {
+   "term": "this distinction matters",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "especially when a",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "should account for",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "should account",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "repetitive work",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "creates an opportunity",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "can determine whether",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "than requiring",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "offer practical",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "deserve attention",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "are particularly important",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "shaped by",
+   "kind": "ngram",
+   "ratio": 28.5,
+   "articles": 413,
+   "human_articles": 14
+  },
+  {
+   "term": "does not necessarily",
+   "kind": "ngram",
+   "ratio": 26.6,
+   "articles": 466,
+   "human_articles": 17
+  },
+  {
+   "term": "clearest",
+   "kind": "ngram",
+   "ratio": 38.3,
+   "articles": 249,
+   "human_articles": 6
+  },
+  {
+   "term": "than treating the",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "to move between",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "are particularly valuable",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "stronger relationships",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly useful when",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "into a practical",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than requiring",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "especially useful for",
+   "kind": "ngram",
+   "ratio": 37.7,
+   "articles": 245,
+   "human_articles": 6
+  },
+  {
+   "term": "helps explain why",
+   "kind": "ngram",
+   "ratio": 71.3,
+   "articles": 107,
+   "human_articles": 1
+  },
+  {
+   "term": "recognizable",
+   "kind": "ngram",
+   "ratio": 22.1,
+   "articles": 629,
+   "human_articles": 28
+  },
+  {
+   "term": "is more useful",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "help visitors",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "approach combines",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "without losing the",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "are closely connected",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "may become",
+   "kind": "ngram",
+   "ratio": 22.2,
+   "articles": 611,
+   "human_articles": 27
+  },
+  {
+   "term": "repeated",
+   "kind": "ngram",
+   "ratio": 16.1,
+   "articles": 1293,
+   "human_articles": 80
+  },
+  {
+   "term": "generally be",
+   "kind": "ngram",
+   "ratio": 70.7,
+   "articles": 106,
+   "human_articles": 1
+  },
+  {
+   "term": "respond to changing",
+   "kind": "ngram",
+   "ratio": 70.7,
+   "articles": 106,
+   "human_articles": 1
+  },
+  {
+   "term": "practical support",
+   "kind": "ngram",
+   "ratio": 70.7,
+   "articles": 106,
+   "human_articles": 1
+  },
+  {
+   "term": "even when the",
+   "kind": "ngram",
+   "ratio": 29.0,
+   "articles": 363,
+   "human_articles": 12
+  },
+  {
+   "term": "are especially important",
+   "kind": "ngram",
+   "ratio": 55.6,
+   "articles": 139,
+   "human_articles": 2
+  },
+  {
+   "term": "central role in",
+   "kind": "ngram",
+   "ratio": 55.6,
+   "articles": 139,
+   "human_articles": 2
+  },
+  {
+   "term": "should remain",
+   "kind": "ngram",
+   "ratio": 27.4,
+   "articles": 397,
+   "human_articles": 14
+  },
+  {
+   "term": "grows through",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "while recognizing",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "controls can",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "consistency matters more",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "all influence the",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than replace",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "commonly known as",
+   "kind": "ngram",
+   "ratio": 24.9,
+   "articles": 461,
+   "human_articles": 18
+  },
+  {
+   "term": "instead of relying",
+   "kind": "ngram",
+   "ratio": 36.6,
+   "articles": 238,
+   "human_articles": 6
+  },
+  {
+   "term": "also strengthen",
+   "kind": "ngram",
+   "ratio": 69.3,
+   "articles": 104,
+   "human_articles": 1
+  },
+  {
+   "term": "do not always",
+   "kind": "ngram",
+   "ratio": 32.7,
+   "articles": 278,
+   "human_articles": 8
+  },
+  {
+   "term": "commonly called the",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "play a central",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "meaningful when",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "performs well",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "practical questions",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "requires attention",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "otherwise remain",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "should examine",
+   "kind": "ngram",
+   "ratio": 68.7,
+   "articles": 103,
+   "human_articles": 1
+  },
+  {
+   "term": "can deepen",
+   "kind": "ngram",
+   "ratio": 68.7,
+   "articles": 103,
+   "human_articles": 1
+  },
+  {
+   "term": "organizations should",
+   "kind": "ngram",
+   "ratio": 68.7,
+   "articles": 103,
+   "human_articles": 1
+  },
+  {
+   "term": "rather than an",
+   "kind": "ngram",
+   "ratio": 34.1,
+   "articles": 256,
+   "human_articles": 7
+  },
+  {
+   "term": "support can",
+   "kind": "ngram",
+   "ratio": 38.5,
+   "articles": 212,
+   "human_articles": 5
+  },
+  {
+   "term": "the wider",
+   "kind": "ngram",
+   "ratio": 24.0,
+   "articles": 468,
+   "human_articles": 19
+  },
+  {
+   "term": "is therefore not",
+   "kind": "ngram",
+   "ratio": 68.0,
+   "articles": 102,
+   "human_articles": 1
+  },
+  {
+   "term": "is another important",
+   "kind": "ngram",
+   "ratio": 46.3,
+   "articles": 162,
+   "human_articles": 3
+  },
+  {
+   "term": "while allowing",
+   "kind": "ngram",
+   "ratio": 29.7,
+   "articles": 312,
+   "human_articles": 10
+  },
+  {
+   "term": "a major effect",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "major effect",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "than repeatedly",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "can disappear",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "than attempting",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "useful when a",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "a visitor’s",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "can all influence",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "remain part",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "easier to compare",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "professional networks",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "remain part of",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "provide useful",
+   "kind": "ngram",
+   "ratio": 41.3,
+   "articles": 186,
+   "human_articles": 4
+  },
+  {
+   "term": "by combining",
+   "kind": "ngram",
+   "ratio": 18.7,
+   "articles": 759,
+   "human_articles": 40
+  },
+  {
+   "term": "depended on",
+   "kind": "ngram",
+   "ratio": 53.2,
+   "articles": 133,
+   "human_articles": 2
+  },
+  {
+   "term": "therefore be",
+   "kind": "ngram",
+   "ratio": 38.0,
+   "articles": 209,
+   "human_articles": 5
+  },
+  {
+   "term": "the result is",
+   "kind": "ngram",
+   "ratio": 16.9,
+   "articles": 955,
+   "human_articles": 56
+  },
+  {
+   "term": "that combination",
+   "kind": "ngram",
+   "ratio": 52.8,
+   "articles": 132,
+   "human_articles": 2
+  },
+  {
+   "term": "useful because",
+   "kind": "ngram",
+   "ratio": 45.4,
+   "articles": 159,
+   "human_articles": 3
+  },
+  {
+   "term": "depends heavily on",
+   "kind": "ngram",
+   "ratio": 66.7,
+   "articles": 100,
+   "human_articles": 1
+  },
+  {
+   "term": "depends heavily",
+   "kind": "ngram",
+   "ratio": 66.7,
+   "articles": 100,
+   "human_articles": 1
+  },
+  {
+   "term": "no single",
+   "kind": "ngram",
+   "ratio": 27.4,
+   "articles": 343,
+   "human_articles": 12
+  },
+  {
+   "term": "are especially",
+   "kind": "ngram",
+   "ratio": 19.6,
+   "articles": 657,
+   "human_articles": 33
+  },
+  {
+   "term": "mean ignoring",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "small pinch",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "without changing the",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "objective is not",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "it useful for",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "unnecessary complexity",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "adding unnecessary",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "connection can",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "a calmer",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "carefully a",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "are especially useful",
+   "kind": "ngram",
+   "ratio": 52.4,
+   "articles": 131,
+   "human_articles": 2
+  },
+  {
+   "term": "a defined",
+   "kind": "ngram",
+   "ratio": 34.9,
+   "articles": 227,
+   "human_articles": 6
+  },
+  {
+   "term": "valuable but",
+   "kind": "ngram",
+   "ratio": 52.0,
+   "articles": 130,
+   "human_articles": 2
+  },
+  {
+   "term": "requires more",
+   "kind": "ngram",
+   "ratio": 22.3,
+   "articles": 480,
+   "human_articles": 21
+  },
+  {
+   "term": "may cover",
+   "kind": "ngram",
+   "ratio": 65.3,
+   "articles": 98,
+   "human_articles": 1
+  },
+  {
+   "term": "especially useful because",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "remains an important",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "not mean ignoring",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "unnecessary delays",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "support essential",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "relying on one",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "be particularly valuable",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "provide a practical",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "without requiring an",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "useful starting point",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "a useful starting",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "a practical solution",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "simply to",
+   "kind": "ngram",
+   "ratio": 26.1,
+   "articles": 352,
+   "human_articles": 13
+  },
+  {
+   "term": "provide enough",
+   "kind": "ngram",
+   "ratio": 44.3,
+   "articles": 155,
+   "human_articles": 3
+  },
+  {
+   "term": "the clearest",
+   "kind": "ngram",
+   "ratio": 34.2,
+   "articles": 222,
+   "human_articles": 6
+  },
+  {
+   "term": "should therefore be",
+   "kind": "ngram",
+   "ratio": 64.7,
+   "articles": 97,
+   "human_articles": 1
+  },
+  {
+   "term": "is also useful",
+   "kind": "ngram",
+   "ratio": 64.7,
+   "articles": 97,
+   "human_articles": 1
+  },
+  {
+   "term": "even so the",
+   "kind": "ngram",
+   "ratio": 64.7,
+   "articles": 97,
+   "human_articles": 1
+  },
+  {
+   "term": "can be especially",
+   "kind": "ngram",
+   "ratio": 22.8,
+   "articles": 445,
+   "human_articles": 19
+  },
+  {
+   "term": "while supporting",
+   "kind": "ngram",
+   "ratio": 28.4,
+   "articles": 298,
+   "human_articles": 10
+  },
+  {
+   "term": "depended",
+   "kind": "ngram",
+   "ratio": 44.0,
+   "articles": 154,
+   "human_articles": 3
+  },
+  {
+   "term": "is equally",
+   "kind": "ngram",
+   "ratio": 21.1,
+   "articles": 516,
+   "human_articles": 24
+  },
+  {
+   "term": "adds another",
+   "kind": "ngram",
+   "ratio": 29.4,
+   "articles": 279,
+   "human_articles": 9
+  },
+  {
+   "term": "is especially",
+   "kind": "ngram",
+   "ratio": 13.3,
+   "articles": 1552,
+   "human_articles": 116
+  },
+  {
+   "term": "rather than a",
+   "kind": "ngram",
+   "ratio": 16.4,
+   "articles": 895,
+   "human_articles": 54
+  },
+  {
+   "term": "weaken",
+   "kind": "ngram",
+   "ratio": 22.3,
+   "articles": 457,
+   "human_articles": 20
+  },
+  {
+   "term": "may struggle to",
+   "kind": "ngram",
+   "ratio": 39.3,
+   "articles": 177,
+   "human_articles": 4
+  },
+  {
+   "term": "suited to",
+   "kind": "ngram",
+   "ratio": 17.6,
+   "articles": 750,
+   "human_articles": 42
+  },
+  {
+   "term": "this distinction",
+   "kind": "ngram",
+   "ratio": 32.0,
+   "articles": 240,
+   "human_articles": 7
+  },
+  {
+   "term": "the central question",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "approach reduces",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "might include a",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "is valuable for",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "provides a useful",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "fit naturally",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "several practical",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "approach recognizes",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "without giving up",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "not automatically make",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "result may",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "remain central",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "may appeal",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 96,
+   "human_articles": 1
+  },
+  {
+   "term": "than forcing",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 96,
+   "human_articles": 1
+  },
+  {
+   "term": "a practical choice",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 96,
+   "human_articles": 1
+  },
+  {
+   "term": "remain visible",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 96,
+   "human_articles": 1
+  },
+  {
+   "term": "while reducing",
+   "kind": "ngram",
+   "ratio": 26.3,
+   "articles": 329,
+   "human_articles": 12
+  },
+  {
+   "term": "another layer",
+   "kind": "ngram",
+   "ratio": 27.0,
+   "articles": 311,
+   "human_articles": 11
+  },
+  {
+   "term": "is especially important",
+   "kind": "ngram",
+   "ratio": 20.5,
+   "articles": 522,
+   "human_articles": 25
+  },
+  {
+   "term": "beyond a single",
+   "kind": "ngram",
+   "ratio": 63.3,
+   "articles": 95,
+   "human_articles": 1
+  },
+  {
+   "term": "more dependable",
+   "kind": "ngram",
+   "ratio": 50.0,
+   "articles": 125,
+   "human_articles": 2
+  },
+  {
+   "term": "administrative work",
+   "kind": "ngram",
+   "ratio": 43.1,
+   "articles": 151,
+   "human_articles": 3
+  },
+  {
+   "term": "not need to",
+   "kind": "ngram",
+   "ratio": 15.9,
+   "articles": 928,
+   "human_articles": 58
+  },
+  {
+   "term": "can influence",
+   "kind": "ngram",
+   "ratio": 24.8,
+   "articles": 359,
+   "human_articles": 14
+  },
+  {
+   "term": "a central part",
+   "kind": "ngram",
+   "ratio": 35.6,
+   "articles": 196,
+   "human_articles": 5
+  },
+  {
+   "term": "one part of",
+   "kind": "ngram",
+   "ratio": 26.8,
+   "articles": 308,
+   "human_articles": 11
+  },
+  {
+   "term": "result is",
+   "kind": "ngram",
+   "ratio": 15.3,
+   "articles": 1001,
+   "human_articles": 65
+  },
+  {
+   "term": "should connect",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "while supporting the",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "information rather than",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "small pinch of",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "creates room",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "create meaningful",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "offer greater",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "remain engaged",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "a small pinch",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "major effect on",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "a practical alternative",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "should begin with",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "this structure",
+   "kind": "ngram",
+   "ratio": 35.5,
+   "articles": 195,
+   "human_articles": 5
+  },
+  {
+   "term": "instead it",
+   "kind": "ngram",
+   "ratio": 20.7,
+   "articles": 487,
+   "human_articles": 23
+  },
+  {
+   "term": "but it should",
+   "kind": "ngram",
+   "ratio": 32.8,
+   "articles": 213,
+   "human_articles": 6
+  },
+  {
+   "term": "treating every",
+   "kind": "ngram",
+   "ratio": 62.0,
+   "articles": 93,
+   "human_articles": 1
+  },
+  {
+   "term": "is a practical",
+   "kind": "ngram",
+   "ratio": 34.9,
+   "articles": 192,
+   "human_articles": 5
+  },
+  {
+   "term": "but they should",
+   "kind": "ngram",
+   "ratio": 34.9,
+   "articles": 192,
+   "human_articles": 5
+  },
+  {
+   "term": "approach supports",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "it a practical",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "may need additional",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "defining feature of",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "automatically produce",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "matter as well",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "information easier to",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "presented as",
+   "kind": "ngram",
+   "ratio": 29.4,
+   "articles": 250,
+   "human_articles": 8
+  },
+  {
+   "term": "might otherwise",
+   "kind": "ngram",
+   "ratio": 29.3,
+   "articles": 249,
+   "human_articles": 8
+  },
+  {
+   "term": "should support",
+   "kind": "ngram",
+   "ratio": 32.5,
+   "articles": 211,
+   "human_articles": 6
+  },
+  {
+   "term": "should clearly",
+   "kind": "ngram",
+   "ratio": 61.3,
+   "articles": 92,
+   "human_articles": 1
+  },
+  {
+   "term": "those qualities",
+   "kind": "ngram",
+   "ratio": 61.3,
+   "articles": 92,
+   "human_articles": 1
+  },
+  {
+   "term": "most effective when",
+   "kind": "ngram",
+   "ratio": 41.7,
+   "articles": 146,
+   "human_articles": 3
+  },
+  {
+   "term": "demonstrated how",
+   "kind": "ngram",
+   "ratio": 41.7,
+   "articles": 146,
+   "human_articles": 3
+  },
+  {
+   "term": "demonstrates how",
+   "kind": "ngram",
+   "ratio": 26.9,
+   "articles": 282,
+   "human_articles": 10
+  },
+  {
+   "term": "matters more than",
+   "kind": "ngram",
+   "ratio": 37.3,
+   "articles": 168,
+   "human_articles": 4
+  },
+  {
+   "term": "and consistent",
+   "kind": "ngram",
+   "ratio": 24.4,
+   "articles": 330,
+   "human_articles": 13
+  },
+  {
+   "term": "also influence",
+   "kind": "ngram",
+   "ratio": 48.0,
+   "articles": 120,
+   "human_articles": 2
+  },
+  {
+   "term": "may initially",
+   "kind": "ngram",
+   "ratio": 60.7,
+   "articles": 91,
+   "human_articles": 1
+  },
+  {
+   "term": "may begin with",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "often presented as",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "reveal patterns",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "not erase the",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "practical starting",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "than selecting",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "cannot simply",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "strengthen trust",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "remains useful",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "these pressures",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "a meaningful",
+   "kind": "ngram",
+   "ratio": 16.6,
+   "articles": 723,
+   "human_articles": 43
+  },
+  {
+   "term": "demonstrates",
+   "kind": "ngram",
+   "ratio": 15.3,
+   "articles": 880,
+   "human_articles": 57
+  },
+  {
+   "term": "designed around",
+   "kind": "ngram",
+   "ratio": 34.2,
+   "articles": 188,
+   "human_articles": 5
+  },
+  {
+   "term": "only on",
+   "kind": "ngram",
+   "ratio": 16.2,
+   "articles": 768,
+   "human_articles": 47
+  },
+  {
+   "term": "move between",
+   "kind": "ngram",
+   "ratio": 31.8,
+   "articles": 207,
+   "human_articles": 6
+  }
+ ]
+}

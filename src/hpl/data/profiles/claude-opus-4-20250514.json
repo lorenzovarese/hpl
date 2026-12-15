@@ -1,0 +1,3511 @@
+{
+ "model": "claude-opus-4-20250514",
+ "name": "Claude Opus 4",
+ "source": "graphite",
+ "citation": "Graphite, \"AI Tells\" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells",
+ "source_short": "Graphite AI Tells 2026 (7997 training topics, article rewrites)",
+ "split": "training topics: sha1(url) % 5 != 0",
+ "n_tells": 500,
+ "tells": [
+  {
+   "term": "approach ensures",
+   "kind": "ngram",
+   "ratio": 1036.0,
+   "articles": 518,
+   "human_articles": 0
+  },
+  {
+   "term": "serves multiple",
+   "kind": "ngram",
+   "ratio": 838.0,
+   "articles": 419,
+   "human_articles": 0
+  },
+  {
+   "term": "extends beyond",
+   "kind": "ngram",
+   "ratio": 261.1,
+   "articles": 1175,
+   "human_articles": 4
+  },
+  {
+   "term": "the path forward",
+   "kind": "ngram",
+   "ratio": 414.0,
+   "articles": 621,
+   "human_articles": 1
+  },
+  {
+   "term": "platform's",
+   "kind": "ngram",
+   "ratio": 714.0,
+   "articles": 357,
+   "human_articles": 0
+  },
+  {
+   "term": "serves multiple purposes",
+   "kind": "ngram",
+   "ratio": 714.0,
+   "articles": 357,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly valuable",
+   "kind": "ngram",
+   "ratio": 392.7,
+   "articles": 589,
+   "human_articles": 1
+  },
+  {
+   "term": "approach ensures that",
+   "kind": "ngram",
+   "ratio": 680.0,
+   "articles": 340,
+   "human_articles": 0
+  },
+  {
+   "term": "the platform's",
+   "kind": "ngram",
+   "ratio": 660.0,
+   "articles": 330,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly valuable for",
+   "kind": "ngram",
+   "ratio": 626.0,
+   "articles": 313,
+   "human_articles": 0
+  },
+  {
+   "term": "key lies",
+   "kind": "ngram",
+   "ratio": 616.0,
+   "articles": 308,
+   "human_articles": 0
+  },
+  {
+   "term": "the key lies",
+   "kind": "ngram",
+   "ratio": 616.0,
+   "articles": 308,
+   "human_articles": 0
+  },
+  {
+   "term": "beyond individual",
+   "kind": "ngram",
+   "ratio": 572.0,
+   "articles": 286,
+   "human_articles": 0
+  },
+  {
+   "term": "key lies in",
+   "kind": "ngram",
+   "ratio": 572.0,
+   "articles": 286,
+   "human_articles": 0
+  },
+  {
+   "term": "looking forward the",
+   "kind": "ngram",
+   "ratio": 544.0,
+   "articles": 272,
+   "human_articles": 0
+  },
+  {
+   "term": "represents another",
+   "kind": "ngram",
+   "ratio": 306.7,
+   "articles": 460,
+   "human_articles": 1
+  },
+  {
+   "term": "multiple purposes",
+   "kind": "ngram",
+   "ratio": 216.4,
+   "articles": 541,
+   "human_articles": 2
+  },
+  {
+   "term": "represents a significant",
+   "kind": "ngram",
+   "ratio": 183.4,
+   "articles": 642,
+   "human_articles": 3
+  },
+  {
+   "term": "represents a fundamental",
+   "kind": "ngram",
+   "ratio": 472.0,
+   "articles": 236,
+   "human_articles": 0
+  },
+  {
+   "term": "beyond simple",
+   "kind": "ngram",
+   "ratio": 176.3,
+   "articles": 617,
+   "human_articles": 3
+  },
+  {
+   "term": "fundamental shift",
+   "kind": "ngram",
+   "ratio": 253.3,
+   "articles": 380,
+   "human_articles": 1
+  },
+  {
+   "term": "lies in its",
+   "kind": "ngram",
+   "ratio": 165.7,
+   "articles": 580,
+   "human_articles": 3
+  },
+  {
+   "term": "stands as",
+   "kind": "ngram",
+   "ratio": 165.4,
+   "articles": 579,
+   "human_articles": 3
+  },
+  {
+   "term": "another crucial",
+   "kind": "ngram",
+   "ratio": 243.3,
+   "articles": 365,
+   "human_articles": 1
+  },
+  {
+   "term": "offers valuable",
+   "kind": "ngram",
+   "ratio": 418.0,
+   "articles": 209,
+   "human_articles": 0
+  },
+  {
+   "term": "while maintaining",
+   "kind": "ngram",
+   "ratio": 63.3,
+   "articles": 2374,
+   "human_articles": 37
+  },
+  {
+   "term": "a fundamental shift",
+   "kind": "ngram",
+   "ratio": 239.3,
+   "articles": 359,
+   "human_articles": 1
+  },
+  {
+   "term": "represents more",
+   "kind": "ngram",
+   "ratio": 123.5,
+   "articles": 803,
+   "human_articles": 6
+  },
+  {
+   "term": "represents more than",
+   "kind": "ngram",
+   "ratio": 123.4,
+   "articles": 802,
+   "human_articles": 6
+  },
+  {
+   "term": "proves invaluable",
+   "kind": "ngram",
+   "ratio": 412.0,
+   "articles": 206,
+   "human_articles": 0
+  },
+  {
+   "term": "fundamental shift in",
+   "kind": "ngram",
+   "ratio": 235.3,
+   "articles": 353,
+   "human_articles": 1
+  },
+  {
+   "term": "a crucial role",
+   "kind": "ngram",
+   "ratio": 103.3,
+   "articles": 981,
+   "human_articles": 9
+  },
+  {
+   "term": "lies in",
+   "kind": "ngram",
+   "ratio": 68.2,
+   "articles": 1806,
+   "human_articles": 26
+  },
+  {
+   "term": "crucial role in",
+   "kind": "ngram",
+   "ratio": 95.6,
+   "articles": 908,
+   "human_articles": 9
+  },
+  {
+   "term": "becomes particularly",
+   "kind": "ngram",
+   "ratio": 376.0,
+   "articles": 188,
+   "human_articles": 0
+  },
+  {
+   "term": "is particularly valuable",
+   "kind": "ngram",
+   "ratio": 374.0,
+   "articles": 187,
+   "human_articles": 0
+  },
+  {
+   "term": "making informed",
+   "kind": "ngram",
+   "ratio": 370.0,
+   "articles": 185,
+   "human_articles": 0
+  },
+  {
+   "term": "this comprehensive approach",
+   "kind": "ngram",
+   "ratio": 368.0,
+   "articles": 184,
+   "human_articles": 0
+  },
+  {
+   "term": "lies not in",
+   "kind": "ngram",
+   "ratio": 364.0,
+   "articles": 182,
+   "human_articles": 0
+  },
+  {
+   "term": "pays dividends",
+   "kind": "ngram",
+   "ratio": 208.0,
+   "articles": 312,
+   "human_articles": 1
+  },
+  {
+   "term": "approach recognizes",
+   "kind": "ngram",
+   "ratio": 362.0,
+   "articles": 181,
+   "human_articles": 0
+  },
+  {
+   "term": "this might mean",
+   "kind": "ngram",
+   "ratio": 360.0,
+   "articles": 180,
+   "human_articles": 0
+  },
+  {
+   "term": "crucial role",
+   "kind": "ngram",
+   "ratio": 75.1,
+   "articles": 1014,
+   "human_articles": 13
+  },
+  {
+   "term": "represents a",
+   "kind": "ngram",
+   "ratio": 48.7,
+   "articles": 2165,
+   "human_articles": 44
+  },
+  {
+   "term": "represent another",
+   "kind": "ngram",
+   "ratio": 192.7,
+   "articles": 289,
+   "human_articles": 1
+  },
+  {
+   "term": "must balance",
+   "kind": "ngram",
+   "ratio": 334.0,
+   "articles": 167,
+   "human_articles": 0
+  },
+  {
+   "term": "this collaborative approach",
+   "kind": "ngram",
+   "ratio": 326.0,
+   "articles": 163,
+   "human_articles": 0
+  },
+  {
+   "term": "approach recognizes that",
+   "kind": "ngram",
+   "ratio": 324.0,
+   "articles": 162,
+   "human_articles": 0
+  },
+  {
+   "term": "represents one of",
+   "kind": "ngram",
+   "ratio": 124.9,
+   "articles": 437,
+   "human_articles": 3
+  },
+  {
+   "term": "lies not",
+   "kind": "ngram",
+   "ratio": 181.3,
+   "articles": 272,
+   "human_articles": 1
+  },
+  {
+   "term": "in today's",
+   "kind": "ngram",
+   "ratio": 80.5,
+   "articles": 765,
+   "human_articles": 9
+  },
+  {
+   "term": "this comprehensive",
+   "kind": "ngram",
+   "ratio": 79.6,
+   "articles": 756,
+   "human_articles": 9
+  },
+  {
+   "term": "plays a crucial",
+   "kind": "ngram",
+   "ratio": 99.1,
+   "articles": 545,
+   "human_articles": 5
+  },
+  {
+   "term": "serves as both",
+   "kind": "ngram",
+   "ratio": 308.0,
+   "articles": 154,
+   "human_articles": 0
+  },
+  {
+   "term": "while maintaining the",
+   "kind": "ngram",
+   "ratio": 81.6,
+   "articles": 694,
+   "human_articles": 8
+  },
+  {
+   "term": "this dual",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 261,
+   "human_articles": 1
+  },
+  {
+   "term": "shift in how",
+   "kind": "ngram",
+   "ratio": 117.4,
+   "articles": 411,
+   "human_articles": 3
+  },
+  {
+   "term": "beyond mere",
+   "kind": "ngram",
+   "ratio": 173.3,
+   "articles": 260,
+   "human_articles": 1
+  },
+  {
+   "term": "in its simplicity",
+   "kind": "ngram",
+   "ratio": 302.0,
+   "articles": 151,
+   "human_articles": 0
+  },
+  {
+   "term": "this comprehensive guide",
+   "kind": "ngram",
+   "ratio": 171.3,
+   "articles": 257,
+   "human_articles": 1
+  },
+  {
+   "term": "this transparency",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 255,
+   "human_articles": 1
+  },
+  {
+   "term": "this might involve",
+   "kind": "ngram",
+   "ratio": 294.0,
+   "articles": 147,
+   "human_articles": 0
+  },
+  {
+   "term": "than viewing",
+   "kind": "ngram",
+   "ratio": 294.0,
+   "articles": 147,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than viewing",
+   "kind": "ngram",
+   "ratio": 292.0,
+   "articles": 146,
+   "human_articles": 0
+  },
+  {
+   "term": "far beyond simple",
+   "kind": "ngram",
+   "ratio": 292.0,
+   "articles": 146,
+   "human_articles": 0
+  },
+  {
+   "term": "continues to evolve",
+   "kind": "ngram",
+   "ratio": 81.7,
+   "articles": 613,
+   "human_articles": 7
+  },
+  {
+   "term": "proves particularly",
+   "kind": "ngram",
+   "ratio": 290.0,
+   "articles": 145,
+   "human_articles": 0
+  },
+  {
+   "term": "that extend far",
+   "kind": "ngram",
+   "ratio": 284.0,
+   "articles": 142,
+   "human_articles": 0
+  },
+  {
+   "term": "crucial for maintaining",
+   "kind": "ngram",
+   "ratio": 284.0,
+   "articles": 142,
+   "human_articles": 0
+  },
+  {
+   "term": "extends",
+   "kind": "ngram",
+   "ratio": 39.5,
+   "articles": 2032,
+   "human_articles": 51
+  },
+  {
+   "term": "stands as one",
+   "kind": "ngram",
+   "ratio": 278.0,
+   "articles": 139,
+   "human_articles": 0
+  },
+  {
+   "term": "goes beyond simple",
+   "kind": "ngram",
+   "ratio": 278.0,
+   "articles": 139,
+   "human_articles": 0
+  },
+  {
+   "term": "maintaining consistent",
+   "kind": "ngram",
+   "ratio": 276.0,
+   "articles": 138,
+   "human_articles": 0
+  },
+  {
+   "term": "deserves special",
+   "kind": "ngram",
+   "ratio": 276.0,
+   "articles": 138,
+   "human_articles": 0
+  },
+  {
+   "term": "isn't just",
+   "kind": "ngram",
+   "ratio": 62.7,
+   "articles": 784,
+   "human_articles": 12
+  },
+  {
+   "term": "extends far beyond",
+   "kind": "ngram",
+   "ratio": 94.7,
+   "articles": 426,
+   "human_articles": 4
+  },
+  {
+   "term": "multiple purposes it",
+   "kind": "ngram",
+   "ratio": 268.0,
+   "articles": 134,
+   "human_articles": 0
+  },
+  {
+   "term": "reflects broader",
+   "kind": "ngram",
+   "ratio": 264.0,
+   "articles": 132,
+   "human_articles": 0
+  },
+  {
+   "term": "extends beyond just",
+   "kind": "ngram",
+   "ratio": 264.0,
+   "articles": 132,
+   "human_articles": 0
+  },
+  {
+   "term": "represents one",
+   "kind": "ngram",
+   "ratio": 83.6,
+   "articles": 460,
+   "human_articles": 5
+  },
+  {
+   "term": "represents not",
+   "kind": "ngram",
+   "ratio": 260.0,
+   "articles": 130,
+   "human_articles": 0
+  },
+  {
+   "term": "lies in understanding",
+   "kind": "ngram",
+   "ratio": 260.0,
+   "articles": 130,
+   "human_articles": 0
+  },
+  {
+   "term": "represents another crucial",
+   "kind": "ngram",
+   "ratio": 258.0,
+   "articles": 129,
+   "human_articles": 0
+  },
+  {
+   "term": "this doesn't mean",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 219,
+   "human_articles": 1
+  },
+  {
+   "term": "success requires",
+   "kind": "ngram",
+   "ratio": 144.7,
+   "articles": 217,
+   "human_articles": 1
+  },
+  {
+   "term": "presents unique challenges",
+   "kind": "ngram",
+   "ratio": 252.0,
+   "articles": 126,
+   "human_articles": 0
+  },
+  {
+   "term": "approach means",
+   "kind": "ngram",
+   "ratio": 252.0,
+   "articles": 126,
+   "human_articles": 0
+  },
+  {
+   "term": "becomes essential",
+   "kind": "ngram",
+   "ratio": 252.0,
+   "articles": 126,
+   "human_articles": 0
+  },
+  {
+   "term": "demonstrates",
+   "kind": "ngram",
+   "ratio": 34.0,
+   "articles": 1953,
+   "human_articles": 57
+  },
+  {
+   "term": "approach allows",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 280,
+   "human_articles": 2
+  },
+  {
+   "term": "lies in their",
+   "kind": "ngram",
+   "ratio": 141.3,
+   "articles": 212,
+   "human_articles": 1
+  },
+  {
+   "term": "approach offers",
+   "kind": "ngram",
+   "ratio": 246.0,
+   "articles": 123,
+   "human_articles": 0
+  },
+  {
+   "term": "might involve",
+   "kind": "ngram",
+   "ratio": 140.7,
+   "articles": 211,
+   "human_articles": 1
+  },
+  {
+   "term": "extends far",
+   "kind": "ngram",
+   "ratio": 78.2,
+   "articles": 430,
+   "human_articles": 5
+  },
+  {
+   "term": "they're more likely",
+   "kind": "ngram",
+   "ratio": 244.0,
+   "articles": 122,
+   "human_articles": 0
+  },
+  {
+   "term": "valuable lessons for",
+   "kind": "ngram",
+   "ratio": 244.0,
+   "articles": 122,
+   "human_articles": 0
+  },
+  {
+   "term": "this might include",
+   "kind": "ngram",
+   "ratio": 109.6,
+   "articles": 274,
+   "human_articles": 2
+  },
+  {
+   "term": "significant advancement",
+   "kind": "ngram",
+   "ratio": 242.0,
+   "articles": 121,
+   "human_articles": 0
+  },
+  {
+   "term": "this consistency",
+   "kind": "ngram",
+   "ratio": 242.0,
+   "articles": 121,
+   "human_articles": 0
+  },
+  {
+   "term": "offers valuable lessons",
+   "kind": "ngram",
+   "ratio": 242.0,
+   "articles": 121,
+   "human_articles": 0
+  },
+  {
+   "term": "approach transforms",
+   "kind": "ngram",
+   "ratio": 240.0,
+   "articles": 120,
+   "human_articles": 0
+  },
+  {
+   "term": "comprehensive guide will",
+   "kind": "ngram",
+   "ratio": 240.0,
+   "articles": 120,
+   "human_articles": 0
+  },
+  {
+   "term": "play crucial",
+   "kind": "ngram",
+   "ratio": 238.0,
+   "articles": 119,
+   "human_articles": 0
+  },
+  {
+   "term": "forward requires",
+   "kind": "ngram",
+   "ratio": 238.0,
+   "articles": 119,
+   "human_articles": 0
+  },
+  {
+   "term": "this balanced",
+   "kind": "ngram",
+   "ratio": 238.0,
+   "articles": 119,
+   "human_articles": 0
+  },
+  {
+   "term": "understanding these",
+   "kind": "ngram",
+   "ratio": 56.4,
+   "articles": 649,
+   "human_articles": 11
+  },
+  {
+   "term": "represent one",
+   "kind": "ngram",
+   "ratio": 236.0,
+   "articles": 118,
+   "human_articles": 0
+  },
+  {
+   "term": "serve multiple",
+   "kind": "ngram",
+   "ratio": 134.7,
+   "articles": 202,
+   "human_articles": 1
+  },
+  {
+   "term": "stands as a",
+   "kind": "ngram",
+   "ratio": 105.6,
+   "articles": 264,
+   "human_articles": 2
+  },
+  {
+   "term": "play crucial roles",
+   "kind": "ngram",
+   "ratio": 234.0,
+   "articles": 117,
+   "human_articles": 0
+  },
+  {
+   "term": "dividends through",
+   "kind": "ngram",
+   "ratio": 234.0,
+   "articles": 117,
+   "human_articles": 0
+  },
+  {
+   "term": "requires careful",
+   "kind": "ngram",
+   "ratio": 65.3,
+   "articles": 490,
+   "human_articles": 7
+  },
+  {
+   "term": "perhaps most",
+   "kind": "ngram",
+   "ratio": 49.3,
+   "articles": 764,
+   "human_articles": 15
+  },
+  {
+   "term": "often struggle",
+   "kind": "ngram",
+   "ratio": 228.0,
+   "articles": 114,
+   "human_articles": 0
+  },
+  {
+   "term": "approach reflects",
+   "kind": "ngram",
+   "ratio": 228.0,
+   "articles": 114,
+   "human_articles": 0
+  },
+  {
+   "term": "understand not",
+   "kind": "ngram",
+   "ratio": 228.0,
+   "articles": 114,
+   "human_articles": 0
+  },
+  {
+   "term": "requires thoughtful",
+   "kind": "ngram",
+   "ratio": 228.0,
+   "articles": 114,
+   "human_articles": 0
+  },
+  {
+   "term": "extends beyond individual",
+   "kind": "ngram",
+   "ratio": 226.0,
+   "articles": 113,
+   "human_articles": 0
+  },
+  {
+   "term": "marking a significant",
+   "kind": "ngram",
+   "ratio": 226.0,
+   "articles": 113,
+   "human_articles": 0
+  },
+  {
+   "term": "become essential",
+   "kind": "ngram",
+   "ratio": 128.7,
+   "articles": 193,
+   "human_articles": 1
+  },
+  {
+   "term": "becomes crucial",
+   "kind": "ngram",
+   "ratio": 128.7,
+   "articles": 193,
+   "human_articles": 1
+  },
+  {
+   "term": "demonstrates that",
+   "kind": "ngram",
+   "ratio": 55.3,
+   "articles": 581,
+   "human_articles": 10
+  },
+  {
+   "term": "today's competitive",
+   "kind": "ngram",
+   "ratio": 224.0,
+   "articles": 112,
+   "human_articles": 0
+  },
+  {
+   "term": "a significant advancement",
+   "kind": "ngram",
+   "ratio": 224.0,
+   "articles": 112,
+   "human_articles": 0
+  },
+  {
+   "term": "underscores the importance",
+   "kind": "ngram",
+   "ratio": 224.0,
+   "articles": 112,
+   "human_articles": 0
+  },
+  {
+   "term": "forward with confidence",
+   "kind": "ngram",
+   "ratio": 224.0,
+   "articles": 112,
+   "human_articles": 0
+  },
+  {
+   "term": "form the backbone",
+   "kind": "ngram",
+   "ratio": 224.0,
+   "articles": 112,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly significant",
+   "kind": "ngram",
+   "ratio": 222.0,
+   "articles": 111,
+   "human_articles": 0
+  },
+  {
+   "term": "it demands",
+   "kind": "ngram",
+   "ratio": 99.6,
+   "articles": 249,
+   "human_articles": 2
+  },
+  {
+   "term": "maintaining focus",
+   "kind": "ngram",
+   "ratio": 220.0,
+   "articles": 110,
+   "human_articles": 0
+  },
+  {
+   "term": "understand not just",
+   "kind": "ngram",
+   "ratio": 220.0,
+   "articles": 110,
+   "human_articles": 0
+  },
+  {
+   "term": "path forward requires",
+   "kind": "ngram",
+   "ratio": 220.0,
+   "articles": 110,
+   "human_articles": 0
+  },
+  {
+   "term": "consistently shows",
+   "kind": "ngram",
+   "ratio": 220.0,
+   "articles": 110,
+   "human_articles": 0
+  },
+  {
+   "term": "that might otherwise",
+   "kind": "ngram",
+   "ratio": 99.2,
+   "articles": 248,
+   "human_articles": 2
+  },
+  {
+   "term": "represents not just",
+   "kind": "ngram",
+   "ratio": 218.0,
+   "articles": 109,
+   "human_articles": 0
+  },
+  {
+   "term": "role in maintaining",
+   "kind": "ngram",
+   "ratio": 216.0,
+   "articles": 108,
+   "human_articles": 0
+  },
+  {
+   "term": "cannot match",
+   "kind": "ngram",
+   "ratio": 216.0,
+   "articles": 108,
+   "human_articles": 0
+  },
+  {
+   "term": "in today's competitive",
+   "kind": "ngram",
+   "ratio": 216.0,
+   "articles": 108,
+   "human_articles": 0
+  },
+  {
+   "term": "represents",
+   "kind": "ngram",
+   "ratio": 20.9,
+   "articles": 3924,
+   "human_articles": 187
+  },
+  {
+   "term": "this flexibility",
+   "kind": "ngram",
+   "ratio": 64.5,
+   "articles": 419,
+   "human_articles": 6
+  },
+  {
+   "term": "this approach",
+   "kind": "ngram",
+   "ratio": 29.1,
+   "articles": 1703,
+   "human_articles": 58
+  },
+  {
+   "term": "the goal isn't",
+   "kind": "ngram",
+   "ratio": 214.0,
+   "articles": 107,
+   "human_articles": 0
+  },
+  {
+   "term": "this transformation",
+   "kind": "ngram",
+   "ratio": 82.9,
+   "articles": 290,
+   "human_articles": 3
+  },
+  {
+   "term": "significant advancement in",
+   "kind": "ngram",
+   "ratio": 212.0,
+   "articles": 106,
+   "human_articles": 0
+  },
+  {
+   "term": "making informed decisions",
+   "kind": "ngram",
+   "ratio": 212.0,
+   "articles": 106,
+   "human_articles": 0
+  },
+  {
+   "term": "represents a crucial",
+   "kind": "ngram",
+   "ratio": 212.0,
+   "articles": 106,
+   "human_articles": 0
+  },
+  {
+   "term": "create meaningful",
+   "kind": "ngram",
+   "ratio": 212.0,
+   "articles": 106,
+   "human_articles": 0
+  },
+  {
+   "term": "moving beyond",
+   "kind": "ngram",
+   "ratio": 121.3,
+   "articles": 182,
+   "human_articles": 1
+  },
+  {
+   "term": "doesn't require",
+   "kind": "ngram",
+   "ratio": 67.6,
+   "articles": 372,
+   "human_articles": 5
+  },
+  {
+   "term": "play a crucial",
+   "kind": "ngram",
+   "ratio": 67.5,
+   "articles": 371,
+   "human_articles": 5
+  },
+  {
+   "term": "extends beyond simple",
+   "kind": "ngram",
+   "ratio": 210.0,
+   "articles": 105,
+   "human_articles": 0
+  },
+  {
+   "term": "navigate complex",
+   "kind": "ngram",
+   "ratio": 210.0,
+   "articles": 105,
+   "human_articles": 0
+  },
+  {
+   "term": "represent one of",
+   "kind": "ngram",
+   "ratio": 210.0,
+   "articles": 105,
+   "human_articles": 0
+  },
+  {
+   "term": "path forward",
+   "kind": "ngram",
+   "ratio": 42.6,
+   "articles": 746,
+   "human_articles": 17
+  },
+  {
+   "term": "thoughtful approach",
+   "kind": "ngram",
+   "ratio": 208.0,
+   "articles": 104,
+   "human_articles": 0
+  },
+  {
+   "term": "pays dividends through",
+   "kind": "ngram",
+   "ratio": 208.0,
+   "articles": 104,
+   "human_articles": 0
+  },
+  {
+   "term": "a crucial",
+   "kind": "ngram",
+   "ratio": 28.3,
+   "articles": 1626,
+   "human_articles": 57
+  },
+  {
+   "term": "this attention to",
+   "kind": "ngram",
+   "ratio": 206.0,
+   "articles": 103,
+   "human_articles": 0
+  },
+  {
+   "term": "beyond immediate",
+   "kind": "ngram",
+   "ratio": 204.0,
+   "articles": 102,
+   "human_articles": 0
+  },
+  {
+   "term": "reflects a broader",
+   "kind": "ngram",
+   "ratio": 204.0,
+   "articles": 102,
+   "human_articles": 0
+  },
+  {
+   "term": "what's possible",
+   "kind": "ngram",
+   "ratio": 204.0,
+   "articles": 102,
+   "human_articles": 0
+  },
+  {
+   "term": "approach involves",
+   "kind": "ngram",
+   "ratio": 204.0,
+   "articles": 102,
+   "human_articles": 0
+  },
+  {
+   "term": "beyond basic",
+   "kind": "ngram",
+   "ratio": 79.1,
+   "articles": 277,
+   "human_articles": 3
+  },
+  {
+   "term": "emerges as",
+   "kind": "ngram",
+   "ratio": 90.4,
+   "articles": 226,
+   "human_articles": 2
+  },
+  {
+   "term": "forms the foundation",
+   "kind": "ngram",
+   "ratio": 114.7,
+   "articles": 172,
+   "human_articles": 1
+  },
+  {
+   "term": "it's crucial",
+   "kind": "ngram",
+   "ratio": 114.7,
+   "articles": 172,
+   "human_articles": 1
+  },
+  {
+   "term": "comprehensive approach",
+   "kind": "ngram",
+   "ratio": 53.8,
+   "articles": 457,
+   "human_articles": 8
+  },
+  {
+   "term": "research consistently shows",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "this approach ensures",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "extends beyond mere",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "transformed how",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly attractive",
+   "kind": "ngram",
+   "ratio": 200.0,
+   "articles": 100,
+   "human_articles": 0
+  },
+  {
+   "term": "transforms",
+   "kind": "ngram",
+   "ratio": 30.7,
+   "articles": 1242,
+   "human_articles": 40
+  },
+  {
+   "term": "isn't just about",
+   "kind": "ngram",
+   "ratio": 63.6,
+   "articles": 350,
+   "human_articles": 5
+  },
+  {
+   "term": "promises to deliver",
+   "kind": "ngram",
+   "ratio": 198.0,
+   "articles": 99,
+   "human_articles": 0
+  },
+  {
+   "term": "consistently shows that",
+   "kind": "ngram",
+   "ratio": 198.0,
+   "articles": 99,
+   "human_articles": 0
+  },
+  {
+   "term": "provide valuable",
+   "kind": "ngram",
+   "ratio": 68.9,
+   "articles": 310,
+   "human_articles": 4
+  },
+  {
+   "term": "extend far",
+   "kind": "ngram",
+   "ratio": 63.3,
+   "articles": 348,
+   "human_articles": 5
+  },
+  {
+   "term": "requires more than",
+   "kind": "ngram",
+   "ratio": 58.9,
+   "articles": 383,
+   "human_articles": 6
+  },
+  {
+   "term": "extend far beyond",
+   "kind": "ngram",
+   "ratio": 63.1,
+   "articles": 347,
+   "human_articles": 5
+  },
+  {
+   "term": "this integrated",
+   "kind": "ngram",
+   "ratio": 196.0,
+   "articles": 98,
+   "human_articles": 0
+  },
+  {
+   "term": "approach creates",
+   "kind": "ngram",
+   "ratio": 196.0,
+   "articles": 98,
+   "human_articles": 0
+  },
+  {
+   "term": "significantly impact",
+   "kind": "ngram",
+   "ratio": 55.1,
+   "articles": 413,
+   "human_articles": 7
+  },
+  {
+   "term": "it's crucial to",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 165,
+   "human_articles": 1
+  },
+  {
+   "term": "its combination",
+   "kind": "ngram",
+   "ratio": 192.0,
+   "articles": 96,
+   "human_articles": 0
+  },
+  {
+   "term": "its combination of",
+   "kind": "ngram",
+   "ratio": 192.0,
+   "articles": 96,
+   "human_articles": 0
+  },
+  {
+   "term": "proves particularly valuable",
+   "kind": "ngram",
+   "ratio": 192.0,
+   "articles": 96,
+   "human_articles": 0
+  },
+  {
+   "term": "that extends far",
+   "kind": "ngram",
+   "ratio": 192.0,
+   "articles": 96,
+   "human_articles": 0
+  },
+  {
+   "term": "offers numerous",
+   "kind": "ngram",
+   "ratio": 192.0,
+   "articles": 96,
+   "human_articles": 0
+  },
+  {
+   "term": "significant milestone in",
+   "kind": "ngram",
+   "ratio": 192.0,
+   "articles": 96,
+   "human_articles": 0
+  },
+  {
+   "term": "path forward the",
+   "kind": "ngram",
+   "ratio": 192.0,
+   "articles": 96,
+   "human_articles": 0
+  },
+  {
+   "term": "commitment to maintaining",
+   "kind": "ngram",
+   "ratio": 190.0,
+   "articles": 95,
+   "human_articles": 0
+  },
+  {
+   "term": "that extends beyond",
+   "kind": "ngram",
+   "ratio": 190.0,
+   "articles": 95,
+   "human_articles": 0
+  },
+  {
+   "term": "powerful tools for",
+   "kind": "ngram",
+   "ratio": 190.0,
+   "articles": 95,
+   "human_articles": 0
+  },
+  {
+   "term": "this balanced approach",
+   "kind": "ngram",
+   "ratio": 190.0,
+   "articles": 95,
+   "human_articles": 0
+  },
+  {
+   "term": "an increasingly competitive",
+   "kind": "ngram",
+   "ratio": 190.0,
+   "articles": 95,
+   "human_articles": 0
+  },
+  {
+   "term": "might otherwise",
+   "kind": "ngram",
+   "ratio": 50.8,
+   "articles": 432,
+   "human_articles": 8
+  },
+  {
+   "term": "today's digital landscape",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "practical strategies",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "deserves special attention",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "pays dividends in",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "this systematic",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "increasingly valuable",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "this isn't just",
+   "kind": "ngram",
+   "ratio": 107.3,
+   "articles": 161,
+   "human_articles": 1
+  },
+  {
+   "term": "lies",
+   "kind": "ngram",
+   "ratio": 21.1,
+   "articles": 2397,
+   "human_articles": 113
+  },
+  {
+   "term": "success lies",
+   "kind": "ngram",
+   "ratio": 106.7,
+   "articles": 160,
+   "human_articles": 1
+  },
+  {
+   "term": "purposes first it",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "today's fast",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "beyond typical",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "remains crucial",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "guide explores",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "this shift",
+   "kind": "ngram",
+   "ratio": 46.0,
+   "articles": 483,
+   "human_articles": 10
+  },
+  {
+   "term": "serve multiple purposes",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 159,
+   "human_articles": 1
+  },
+  {
+   "term": "than treating",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "ensures consistent",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "practical considerations",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "looking forward as",
+   "kind": "ngram",
+   "ratio": 105.3,
+   "articles": 158,
+   "human_articles": 1
+  },
+  {
+   "term": "far beyond",
+   "kind": "ngram",
+   "ratio": 28.6,
+   "articles": 1101,
+   "human_articles": 38
+  },
+  {
+   "term": "today's fast paced",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "this approach recognizes",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly valuable in",
+   "kind": "ngram",
+   "ratio": 180.0,
+   "articles": 90,
+   "human_articles": 0
+  },
+  {
+   "term": "requires attention",
+   "kind": "ngram",
+   "ratio": 180.0,
+   "articles": 90,
+   "human_articles": 0
+  },
+  {
+   "term": "presents another",
+   "kind": "ngram",
+   "ratio": 180.0,
+   "articles": 90,
+   "human_articles": 0
+  },
+  {
+   "term": "troubleshooting common",
+   "kind": "ngram",
+   "ratio": 180.0,
+   "articles": 90,
+   "human_articles": 0
+  },
+  {
+   "term": "recognizes that",
+   "kind": "ngram",
+   "ratio": 41.8,
+   "articles": 522,
+   "human_articles": 12
+  },
+  {
+   "term": "significant challenges",
+   "kind": "ngram",
+   "ratio": 80.8,
+   "articles": 202,
+   "human_articles": 2
+  },
+  {
+   "term": "crucial for",
+   "kind": "ngram",
+   "ratio": 26.7,
+   "articles": 1190,
+   "human_articles": 44
+  },
+  {
+   "term": "in today's fast",
+   "kind": "ngram",
+   "ratio": 178.0,
+   "articles": 89,
+   "human_articles": 0
+  },
+  {
+   "term": "this approach not",
+   "kind": "ngram",
+   "ratio": 178.0,
+   "articles": 89,
+   "human_articles": 0
+  },
+  {
+   "term": "understanding the",
+   "kind": "ngram",
+   "ratio": 20.5,
+   "articles": 2200,
+   "human_articles": 107
+  },
+  {
+   "term": "presents unique",
+   "kind": "ngram",
+   "ratio": 101.3,
+   "articles": 152,
+   "human_articles": 1
+  },
+  {
+   "term": "informed decisions about",
+   "kind": "ngram",
+   "ratio": 43.9,
+   "articles": 461,
+   "human_articles": 10
+  },
+  {
+   "term": "positions itself",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "positioning itself",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "have revolutionized",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "looking ahead as",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "community connections",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "offers hope",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "a fundamental",
+   "kind": "ngram",
+   "ratio": 29.8,
+   "articles": 908,
+   "human_articles": 30
+  },
+  {
+   "term": "emerged as",
+   "kind": "ngram",
+   "ratio": 34.7,
+   "articles": 676,
+   "human_articles": 19
+  },
+  {
+   "term": "without overwhelming",
+   "kind": "ngram",
+   "ratio": 68.0,
+   "articles": 238,
+   "human_articles": 3
+  },
+  {
+   "term": "invaluable for",
+   "kind": "ngram",
+   "ratio": 68.0,
+   "articles": 238,
+   "human_articles": 3
+  },
+  {
+   "term": "message is clear",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 150,
+   "human_articles": 1
+  },
+  {
+   "term": "than just another",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 150,
+   "human_articles": 1
+  },
+  {
+   "term": "positioned itself",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "shift represents",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than treating",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "often prove",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "this flexibility allows",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "represents a critical",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "maintaining",
+   "kind": "ngram",
+   "ratio": 16.0,
+   "articles": 4045,
+   "human_articles": 252
+  },
+  {
+   "term": "whether you're",
+   "kind": "ngram",
+   "ratio": 25.0,
+   "articles": 1286,
+   "human_articles": 51
+  },
+  {
+   "term": "is crucial for",
+   "kind": "ngram",
+   "ratio": 31.3,
+   "articles": 797,
+   "human_articles": 25
+  },
+  {
+   "term": "looking ahead",
+   "kind": "ngram",
+   "ratio": 33.1,
+   "articles": 712,
+   "human_articles": 21
+  },
+  {
+   "term": "another layer of",
+   "kind": "ngram",
+   "ratio": 46.6,
+   "articles": 396,
+   "human_articles": 8
+  },
+  {
+   "term": "perhaps the most",
+   "kind": "ngram",
+   "ratio": 31.2,
+   "articles": 795,
+   "human_articles": 25
+  },
+  {
+   "term": "valuable lessons",
+   "kind": "ngram",
+   "ratio": 67.1,
+   "articles": 235,
+   "human_articles": 3
+  },
+  {
+   "term": "both opportunities",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "transforms how",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "exemplifies how",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "considerations while",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "can significantly impact",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 270,
+   "human_articles": 4
+  },
+  {
+   "term": "heart of this",
+   "kind": "ngram",
+   "ratio": 77.2,
+   "articles": 193,
+   "human_articles": 2
+  },
+  {
+   "term": "maintaining focus on",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "than attempting",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "ensures even",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "both opportunities and",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "recognizing that",
+   "kind": "ngram",
+   "ratio": 34.8,
+   "articles": 609,
+   "human_articles": 17
+  },
+  {
+   "term": "maintaining the",
+   "kind": "ngram",
+   "ratio": 27.6,
+   "articles": 952,
+   "human_articles": 34
+  },
+  {
+   "term": "it signals",
+   "kind": "ngram",
+   "ratio": 96.7,
+   "articles": 145,
+   "human_articles": 1
+  },
+  {
+   "term": "become increasingly important",
+   "kind": "ngram",
+   "ratio": 96.7,
+   "articles": 145,
+   "human_articles": 1
+  },
+  {
+   "term": "lies not just",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "proves invaluable for",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "enhance rather",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "enhance rather than",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "approach not only",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 144,
+   "human_articles": 1
+  },
+  {
+   "term": "several key",
+   "kind": "ngram",
+   "ratio": 43.1,
+   "articles": 409,
+   "human_articles": 9
+  },
+  {
+   "term": "comprehensive guide",
+   "kind": "ngram",
+   "ratio": 41.4,
+   "articles": 435,
+   "human_articles": 10
+  },
+  {
+   "term": "crucial roles",
+   "kind": "ngram",
+   "ratio": 95.3,
+   "articles": 143,
+   "human_articles": 1
+  },
+  {
+   "term": "becomes not just",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "approach often",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "essential ingredients",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "perhaps most significantly",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "these fundamental",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "purposes beyond",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "in today's digital",
+   "kind": "ngram",
+   "ratio": 74.4,
+   "articles": 186,
+   "human_articles": 2
+  },
+  {
+   "term": "beauty of this",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 224,
+   "human_articles": 3
+  },
+  {
+   "term": "isn't about",
+   "kind": "ngram",
+   "ratio": 57.3,
+   "articles": 258,
+   "human_articles": 4
+  },
+  {
+   "term": "beyond traditional",
+   "kind": "ngram",
+   "ratio": 42.4,
+   "articles": 403,
+   "human_articles": 9
+  },
+  {
+   "term": "this accessibility",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "this enhanced",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "widespread adoption",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "this targeted",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "most significant advantages",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "form the foundation",
+   "kind": "ngram",
+   "ratio": 74.0,
+   "articles": 185,
+   "human_articles": 2
+  },
+  {
+   "term": "this proactive approach",
+   "kind": "ngram",
+   "ratio": 93.3,
+   "articles": 140,
+   "human_articles": 1
+  },
+  {
+   "term": "a carefully",
+   "kind": "ngram",
+   "ratio": 73.2,
+   "articles": 183,
+   "human_articles": 2
+  },
+  {
+   "term": "another critical",
+   "kind": "ngram",
+   "ratio": 73.2,
+   "articles": 183,
+   "human_articles": 2
+  },
+  {
+   "term": "to success lies",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "a comprehensive solution",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "it signals a",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "strategic decision",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "this strategic",
+   "kind": "ngram",
+   "ratio": 56.4,
+   "articles": 254,
+   "human_articles": 4
+  },
+  {
+   "term": "proves especially",
+   "kind": "ngram",
+   "ratio": 160.0,
+   "articles": 80,
+   "human_articles": 0
+  },
+  {
+   "term": "multiple purposes first",
+   "kind": "ngram",
+   "ratio": 160.0,
+   "articles": 80,
+   "human_articles": 0
+  },
+  {
+   "term": "another layer",
+   "kind": "ngram",
+   "ratio": 38.3,
+   "articles": 441,
+   "human_articles": 11
+  },
+  {
+   "term": "this collaborative",
+   "kind": "ngram",
+   "ratio": 62.0,
+   "articles": 217,
+   "human_articles": 3
+  },
+  {
+   "term": "today's",
+   "kind": "ngram",
+   "ratio": 21.9,
+   "articles": 1326,
+   "human_articles": 60
+  },
+  {
+   "term": "reflects a",
+   "kind": "ngram",
+   "ratio": 41.2,
+   "articles": 391,
+   "human_articles": 9
+  },
+  {
+   "term": "demonstrates how",
+   "kind": "ngram",
+   "ratio": 39.5,
+   "articles": 415,
+   "human_articles": 10
+  },
+  {
+   "term": "carefully curated",
+   "kind": "ngram",
+   "ratio": 90.7,
+   "articles": 136,
+   "human_articles": 1
+  },
+  {
+   "term": "creates a powerful",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "for genuine",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "impact extends",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "fundamental truth",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "requires patience and",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "these aren't just",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "this integrated approach",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "fundamental principle",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "three critical",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "through strategic",
+   "kind": "ngram",
+   "ratio": 71.2,
+   "articles": 178,
+   "human_articles": 2
+  },
+  {
+   "term": "they're more",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 135,
+   "human_articles": 1
+  },
+  {
+   "term": "extend beyond",
+   "kind": "ngram",
+   "ratio": 37.7,
+   "articles": 434,
+   "human_articles": 11
+  },
+  {
+   "term": "adds another layer",
+   "kind": "ngram",
+   "ratio": 60.9,
+   "articles": 213,
+   "human_articles": 3
+  },
+  {
+   "term": "translates directly",
+   "kind": "ngram",
+   "ratio": 89.3,
+   "articles": 134,
+   "human_articles": 1
+  },
+  {
+   "term": "this commitment to",
+   "kind": "ngram",
+   "ratio": 89.3,
+   "articles": 134,
+   "human_articles": 1
+  },
+  {
+   "term": "this systematic approach",
+   "kind": "ngram",
+   "ratio": 156.0,
+   "articles": 78,
+   "human_articles": 0
+  },
+  {
+   "term": "often provides",
+   "kind": "ngram",
+   "ratio": 156.0,
+   "articles": 78,
+   "human_articles": 0
+  },
+  {
+   "term": "where traditional",
+   "kind": "ngram",
+   "ratio": 156.0,
+   "articles": 78,
+   "human_articles": 0
+  },
+  {
+   "term": "this shift represents",
+   "kind": "ngram",
+   "ratio": 156.0,
+   "articles": 78,
+   "human_articles": 0
+  },
+  {
+   "term": "maintaining strong",
+   "kind": "ngram",
+   "ratio": 156.0,
+   "articles": 78,
+   "human_articles": 0
+  },
+  {
+   "term": "foundation of any",
+   "kind": "ngram",
+   "ratio": 88.7,
+   "articles": 133,
+   "human_articles": 1
+  },
+  {
+   "term": "aren't just",
+   "kind": "ngram",
+   "ratio": 54.0,
+   "articles": 243,
+   "human_articles": 4
+  },
+  {
+   "term": "isn't merely",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "crucial the",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "key is finding",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "this dual approach",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "for those seeking",
+   "kind": "ngram",
+   "ratio": 49.5,
+   "articles": 272,
+   "human_articles": 5
+  },
+  {
+   "term": "in an era",
+   "kind": "ngram",
+   "ratio": 37.0,
+   "articles": 425,
+   "human_articles": 11
+  },
+  {
+   "term": "demonstrates the",
+   "kind": "ngram",
+   "ratio": 34.8,
+   "articles": 470,
+   "human_articles": 13
+  },
+  {
+   "term": "isn't just a",
+   "kind": "ngram",
+   "ratio": 69.2,
+   "articles": 173,
+   "human_articles": 2
+  },
+  {
+   "term": "apart is its",
+   "kind": "ngram",
+   "ratio": 69.2,
+   "articles": 173,
+   "human_articles": 2
+  },
+  {
+   "term": "maintaining their",
+   "kind": "ngram",
+   "ratio": 49.3,
+   "articles": 271,
+   "human_articles": 5
+  },
+  {
+   "term": "might include",
+   "kind": "ngram",
+   "ratio": 30.5,
+   "articles": 594,
+   "human_articles": 19
+  },
+  {
+   "term": "ensures",
+   "kind": "ngram",
+   "ratio": 15.4,
+   "articles": 2899,
+   "human_articles": 188
+  },
+  {
+   "term": "perhaps most importantly",
+   "kind": "ngram",
+   "ratio": 43.2,
+   "articles": 324,
+   "human_articles": 7
+  },
+  {
+   "term": "before diving into",
+   "kind": "ngram",
+   "ratio": 59.1,
+   "articles": 207,
+   "human_articles": 3
+  },
+  {
+   "term": "it's about creating",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "approach prevents",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "requires not",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "comprehensive guide explores",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "ensures you're",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "requires attention to",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "helps maintain",
+   "kind": "ngram",
+   "ratio": 43.1,
+   "articles": 323,
+   "human_articles": 7
+  },
+  {
+   "term": "emerges",
+   "kind": "ngram",
+   "ratio": 33.5,
+   "articles": 486,
+   "human_articles": 14
+  },
+  {
+   "term": "from initial",
+   "kind": "ngram",
+   "ratio": 68.4,
+   "articles": 171,
+   "human_articles": 2
+  },
+  {
+   "term": "that capture",
+   "kind": "ngram",
+   "ratio": 86.7,
+   "articles": 130,
+   "human_articles": 1
+  },
+  {
+   "term": "crucial roles in",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 129,
+   "human_articles": 1
+  },
+  {
+   "term": "represents another critical",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "multiple purposes they",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "mean sacrificing",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "become essential for",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly powerful",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "this hands",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "ensure smooth",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "troubleshooting common issues",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "thoughtful planning and",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "than relying solely",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "measured approach",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "has become essential",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "enduring appeal",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "goes beyond simply",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "while respecting",
+   "kind": "ngram",
+   "ratio": 58.3,
+   "articles": 204,
+   "human_articles": 3
+  },
+  {
+   "term": "for maintaining",
+   "kind": "ngram",
+   "ratio": 34.0,
+   "articles": 459,
+   "human_articles": 13
+  },
+  {
+   "term": "the foundation of",
+   "kind": "ngram",
+   "ratio": 23.4,
+   "articles": 947,
+   "human_articles": 40
+  },
+  {
+   "term": "represent a significant",
+   "kind": "ngram",
+   "ratio": 85.3,
+   "articles": 128,
+   "human_articles": 1
+  },
+  {
+   "term": "today's digital",
+   "kind": "ngram",
+   "ratio": 58.0,
+   "articles": 203,
+   "human_articles": 3
+  },
+  {
+   "term": "balanced approach",
+   "kind": "ngram",
+   "ratio": 67.2,
+   "articles": 168,
+   "human_articles": 2
+  },
+  {
+   "term": "systematic approach",
+   "kind": "ngram",
+   "ratio": 57.7,
+   "articles": 202,
+   "human_articles": 3
+  },
+  {
+   "term": "the careful",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "transparency about",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "critical role of",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "remains essential",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "it demands a",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "create memorable",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "particularly crucial",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "fundamentally altered",
+   "kind": "ngram",
+   "ratio": 148.0,
+   "articles": 74,
+   "human_articles": 0
+  },
+  {
+   "term": "technology continues",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 126,
+   "human_articles": 1
+  },
+  {
+   "term": "these might include",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 126,
+   "human_articles": 1
+  },
+  {
+   "term": "ensures that",
+   "kind": "ngram",
+   "ratio": 18.8,
+   "articles": 1477,
+   "human_articles": 78
+  },
+  {
+   "term": "delicate balance",
+   "kind": "ngram",
+   "ratio": 66.0,
+   "articles": 165,
+   "human_articles": 2
+  },
+  {
+   "term": "this innovative approach",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "expectations while",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "reflects both",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "you're seeking",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than attempting",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "thoughtful approach to",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "extends well",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "to evolve",
+   "kind": "ngram",
+   "ratio": 24.1,
+   "articles": 830,
+   "human_articles": 34
+  },
+  {
+   "term": "extends to",
+   "kind": "ngram",
+   "ratio": 36.1,
+   "articles": 379,
+   "human_articles": 10
+  },
+  {
+   "term": "through careful",
+   "kind": "ngram",
+   "ratio": 82.7,
+   "articles": 124,
+   "human_articles": 1
+  },
+  {
+   "term": "what began as",
+   "kind": "ngram",
+   "ratio": 82.7,
+   "articles": 124,
+   "human_articles": 1
+  },
+  {
+   "term": "fundamentally",
+   "kind": "ngram",
+   "ratio": 25.6,
+   "articles": 704,
+   "human_articles": 27
+  },
+  {
+   "term": "moving forward the",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "traditional barriers",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "its adaptability",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "unique challenges",
+   "kind": "ngram",
+   "ratio": 31.8,
+   "articles": 461,
+   "human_articles": 14
+  },
+  {
+   "term": "research consistently",
+   "kind": "ngram",
+   "ratio": 82.0,
+   "articles": 123,
+   "human_articles": 1
+  },
+  {
+   "term": "must navigate",
+   "kind": "ngram",
+   "ratio": 82.0,
+   "articles": 123,
+   "human_articles": 1
+  },
+  {
+   "term": "careful consideration",
+   "kind": "ngram",
+   "ratio": 43.1,
+   "articles": 280,
+   "human_articles": 6
+  },
+  {
+   "term": "the emphasis on",
+   "kind": "ngram",
+   "ratio": 55.7,
+   "articles": 195,
+   "human_articles": 3
+  },
+  {
+   "term": "through consistent",
+   "kind": "ngram",
+   "ratio": 81.3,
+   "articles": 122,
+   "human_articles": 1
+  },
+  {
+   "term": "goal isn't",
+   "kind": "ngram",
+   "ratio": 81.3,
+   "articles": 122,
+   "human_articles": 1
+  },
+  {
+   "term": "creating lasting",
+   "kind": "ngram",
+   "ratio": 81.3,
+   "articles": 122,
+   "human_articles": 1
+  },
+  {
+   "term": "the true cost",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "requires intentional",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "approach demonstrates",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "builds trust and",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "this balance between",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "this preparation",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "can significantly reduce",
+   "kind": "ngram",
+   "ratio": 63.6,
+   "articles": 159,
+   "human_articles": 2
+  },
+  {
+   "term": "this proactive",
+   "kind": "ngram",
+   "ratio": 63.6,
+   "articles": 159,
+   "human_articles": 2
+  },
+  {
+   "term": "has emerged as",
+   "kind": "ngram",
+   "ratio": 35.1,
+   "articles": 369,
+   "human_articles": 10
+  },
+  {
+   "term": "provides valuable",
+   "kind": "ngram",
+   "ratio": 45.3,
+   "articles": 249,
+   "human_articles": 5
+  },
+  {
+   "term": "moving forward with",
+   "kind": "ngram",
+   "ratio": 49.1,
+   "articles": 221,
+   "human_articles": 4
+  },
+  {
+   "term": "understanding website",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "extends well beyond",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "the critical importance",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "beyond surface",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "it's a fundamental",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "ultimately depends",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "is positioning",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "an era where",
+   "kind": "ngram",
+   "ratio": 48.9,
+   "articles": 220,
+   "human_articles": 4
+  },
+  {
+   "term": "position themselves",
+   "kind": "ngram",
+   "ratio": 48.7,
+   "articles": 219,
+   "human_articles": 4
+  },
+  {
+   "term": "it demonstrates",
+   "kind": "ngram",
+   "ratio": 54.0,
+   "articles": 189,
+   "human_articles": 3
+  },
+  {
+   "term": "numbers tell a",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "is not merely",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "receive appropriate",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "ultimately depends on",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "features is its",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "creating meaningful",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "this targeted approach",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "concerning is",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "the program's",
+   "kind": "ngram",
+   "ratio": 53.7,
+   "articles": 188,
+   "human_articles": 3
+  },
+  {
+   "term": "a perfect storm",
+   "kind": "ngram",
+   "ratio": 78.7,
+   "articles": 118,
+   "human_articles": 1
+  },
+  {
+   "term": "maintaining high",
+   "kind": "ngram",
+   "ratio": 78.7,
+   "articles": 118,
+   "human_articles": 1
+  },
+  {
+   "term": "fundamental",
+   "kind": "ngram",
+   "ratio": 15.7,
+   "articles": 1935,
+   "human_articles": 123
+  },
+  {
+   "term": "proves",
+   "kind": "ngram",
+   "ratio": 20.2,
+   "articles": 1019,
+   "human_articles": 50
+  },
+  {
+   "term": "creating a more",
+   "kind": "ngram",
+   "ratio": 48.0,
+   "articles": 216,
+   "human_articles": 4
+  },
+  {
+   "term": "emerged as a",
+   "kind": "ngram",
+   "ratio": 34.2,
+   "articles": 359,
+   "human_articles": 10
+  },
+  {
+   "term": "relying solely on",
+   "kind": "ngram",
+   "ratio": 78.0,
+   "articles": 117,
+   "human_articles": 1
+  },
+  {
+   "term": "significant shift in",
+   "kind": "ngram",
+   "ratio": 78.0,
+   "articles": 117,
+   "human_articles": 1
+  },
+  {
+   "term": "relying solely",
+   "kind": "ngram",
+   "ratio": 78.0,
+   "articles": 117,
+   "human_articles": 1
+  },
+  {
+   "term": "while celebrating",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "program represents",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "genuine value",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "a practical solution",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "foundation of",
+   "kind": "ngram",
+   "ratio": 19.4,
+   "articles": 1075,
+   "human_articles": 55
+  },
+  {
+   "term": "prove invaluable",
+   "kind": "ngram",
+   "ratio": 77.3,
+   "articles": 116,
+   "human_articles": 1
+  },
+  {
+   "term": "apart is",
+   "kind": "ngram",
+   "ratio": 36.6,
+   "articles": 311,
+   "human_articles": 8
+  },
+  {
+   "term": "are substantial",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "represents just",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "whether you're planning",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "maintaining proper",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "for maximum impact",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "genuine commitment",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "this timing",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "both immediate",
+   "kind": "ngram",
+   "ratio": 76.7,
+   "articles": 115,
+   "human_articles": 1
+  },
+  {
+   "term": "while contributing to",
+   "kind": "ngram",
+   "ratio": 76.7,
+   "articles": 115,
+   "human_articles": 1
+  },
+  {
+   "term": "a cornerstone",
+   "kind": "ngram",
+   "ratio": 40.3,
+   "articles": 262,
+   "human_articles": 6
+  },
+  {
+   "term": "while building",
+   "kind": "ngram",
+   "ratio": 36.1,
+   "articles": 307,
+   "human_articles": 8
+  },
+  {
+   "term": "innovative approach",
+   "kind": "ngram",
+   "ratio": 51.7,
+   "articles": 181,
+   "human_articles": 3
+  },
+  {
+   "term": "success lies in",
+   "kind": "ngram",
+   "ratio": 76.0,
+   "articles": 114,
+   "human_articles": 1
+  },
+  {
+   "term": "underscores the",
+   "kind": "ngram",
+   "ratio": 39.8,
+   "articles": 259,
+   "human_articles": 6
+  },
+  {
+   "term": "becomes increasingly",
+   "kind": "ngram",
+   "ratio": 37.6,
+   "articles": 282,
+   "human_articles": 7
+  },
+  {
+   "term": "another significant",
+   "kind": "ngram",
+   "ratio": 51.4,
+   "articles": 180,
+   "human_articles": 3
+  },
+  {
+   "term": "traditional approach",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "this documentation",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "addresses one",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "approach reduces",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "this data driven",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "delicate balance between",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "complicated techniques",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "crucial for achieving",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "the delicate balance",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "significant advantages of",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "this immediate",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "timing of this",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "addresses one of",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "this hands on",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "it's about",
+   "kind": "ngram",
+   "ratio": 25.6,
+   "articles": 550,
+   "human_articles": 21
+  },
+  {
+   "term": "a significant shift",
+   "kind": "ngram",
+   "ratio": 59.6,
+   "articles": 149,
+   "human_articles": 2
+  },
+  {
+   "term": "an era",
+   "kind": "ngram",
+   "ratio": 27.4,
+   "articles": 480,
+   "human_articles": 17
+  },
+  {
+   "term": "provides crucial",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 113,
+   "human_articles": 1
+  },
+  {
+   "term": "adapt to changing",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 113,
+   "human_articles": 1
+  },
+  {
+   "term": "emerges as a",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 113,
+   "human_articles": 1
+  },
+  {
+   "term": "shift in",
+   "kind": "ngram",
+   "ratio": 21.6,
+   "articles": 766,
+   "human_articles": 35
+  },
+  {
+   "term": "demands a",
+   "kind": "ngram",
+   "ratio": 59.2,
+   "articles": 148,
+   "human_articles": 2
+  },
+  {
+   "term": "approach helps",
+   "kind": "ngram",
+   "ratio": 42.2,
+   "articles": 232,
+   "human_articles": 5
+  },
+  {
+   "term": "forward the",
+   "kind": "ngram",
+   "ratio": 25.7,
+   "articles": 526,
+   "human_articles": 20
+  }
+ ]
+}

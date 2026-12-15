@@ -1,0 +1,1774 @@
+{
+ "model": "claude-3-5-haiku-20241022-dactyl",
+ "name": "Claude 3.5 Haiku",
+ "source": "dactyl",
+ "citation": "DACTYL (Thorat et al., 2025), MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL",
+ "source_short": "DACTYL 2025 (tweets, reviews, abstracts, news, essays, stories)",
+ "n_tells": 252,
+ "tells": [
+  {
+   "term": "nuanced",
+   "kind": "ngram",
+   "ratio": 472.8,
+   "articles": 645,
+   "human_articles": 31
+  },
+  {
+   "term": "insights into",
+   "kind": "ngram",
+   "ratio": 198.2,
+   "articles": 1551,
+   "human_articles": 137
+  },
+  {
+   "term": "here's a",
+   "kind": "ngram",
+   "ratio": 415.9,
+   "articles": 421,
+   "human_articles": 19
+  },
+  {
+   "term": "here's",
+   "kind": "ngram",
+   "ratio": 201.6,
+   "articles": 876,
+   "human_articles": 91
+  },
+  {
+   "term": "a nuanced",
+   "kind": "ngram",
+   "ratio": 723.9,
+   "articles": 235,
+   "human_articles": 4
+  },
+  {
+   "term": "the intricate",
+   "kind": "ngram",
+   "ratio": 293.7,
+   "articles": 542,
+   "human_articles": 47
+  },
+  {
+   "term": "insights",
+   "kind": "ngram",
+   "ratio": 88.4,
+   "articles": 1669,
+   "human_articles": 385
+  },
+  {
+   "term": "intricate",
+   "kind": "ngram",
+   "ratio": 115.3,
+   "articles": 982,
+   "human_articles": 240
+  },
+  {
+   "term": "style of the",
+   "kind": "ngram",
+   "ratio": 230.9,
+   "articles": 327,
+   "human_articles": 45
+  },
+  {
+   "term": "nuanced understanding",
+   "kind": "ngram",
+   "ratio": 530.5,
+   "articles": 139,
+   "human_articles": 1
+  },
+  {
+   "term": "nuanced understanding of",
+   "kind": "ngram",
+   "ratio": 507.6,
+   "articles": 133,
+   "human_articles": 1
+  },
+  {
+   "term": "more nuanced",
+   "kind": "ngram",
+   "ratio": 309.3,
+   "articles": 183,
+   "human_articles": 9
+  },
+  {
+   "term": "the style of",
+   "kind": "ngram",
+   "ratio": 144.5,
+   "articles": 364,
+   "human_articles": 81
+  },
+  {
+   "term": "a more nuanced",
+   "kind": "ngram",
+   "ratio": 367.0,
+   "articles": 110,
+   "human_articles": 3
+  },
+  {
+   "term": "represents a critical",
+   "kind": "ngram",
+   "ratio": 404.6,
+   "articles": 79,
+   "human_articles": 1
+  },
+  {
+   "term": "a comprehensive",
+   "kind": "ngram",
+   "ratio": 43.7,
+   "articles": 934,
+   "human_articles": 443
+  },
+  {
+   "term": "the style",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 370,
+   "human_articles": 186
+  },
+  {
+   "term": "comprehensive",
+   "kind": "ngram",
+   "ratio": 33.6,
+   "articles": 1391,
+   "human_articles": 862
+  },
+  {
+   "term": "the nuanced",
+   "kind": "ngram",
+   "ratio": 370.4,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "complex dynamics",
+   "kind": "ngram",
+   "ratio": 274.8,
+   "articles": 72,
+   "human_articles": 1
+  },
+  {
+   "term": "more nuanced understanding",
+   "kind": "ngram",
+   "ratio": 358.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "nuanced perspective",
+   "kind": "ngram",
+   "ratio": 351.8,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "landscape of",
+   "kind": "ngram",
+   "ratio": 87.8,
+   "articles": 188,
+   "human_articles": 48
+  },
+  {
+   "term": "beyond traditional",
+   "kind": "ngram",
+   "ratio": 181.7,
+   "articles": 90,
+   "human_articles": 4
+  },
+  {
+   "term": "the complex dynamics",
+   "kind": "ngram",
+   "ratio": 236.6,
+   "articles": 62,
+   "human_articles": 1
+  },
+  {
+   "term": "nuanced perspective on",
+   "kind": "ngram",
+   "ratio": 308.6,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "that challenge",
+   "kind": "ngram",
+   "ratio": 132.2,
+   "articles": 95,
+   "human_articles": 14
+  },
+  {
+   "term": "a nuanced perspective",
+   "kind": "ngram",
+   "ratio": 302.5,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "represents a",
+   "kind": "ngram",
+   "ratio": 36.6,
+   "articles": 474,
+   "human_articles": 237
+  },
+  {
+   "term": "and potential",
+   "kind": "ngram",
+   "ratio": 45.6,
+   "articles": 330,
+   "human_articles": 158
+  },
+  {
+   "term": "landscape",
+   "kind": "ngram",
+   "ratio": 35.0,
+   "articles": 498,
+   "human_articles": 404
+  },
+  {
+   "term": "systematically",
+   "kind": "ngram",
+   "ratio": 31.2,
+   "articles": 612,
+   "human_articles": 248
+  },
+  {
+   "term": "style of",
+   "kind": "ngram",
+   "ratio": 37.7,
+   "articles": 367,
+   "human_articles": 315
+  },
+  {
+   "term": "transformative",
+   "kind": "ngram",
+   "ratio": 76.9,
+   "articles": 134,
+   "human_articles": 41
+  },
+  {
+   "term": "leveraging",
+   "kind": "ngram",
+   "ratio": 48.7,
+   "articles": 212,
+   "human_articles": 61
+  },
+  {
+   "term": "across multiple",
+   "kind": "ngram",
+   "ratio": 85.0,
+   "articles": 108,
+   "human_articles": 17
+  },
+  {
+   "term": "mechanisms",
+   "kind": "ngram",
+   "ratio": 20.2,
+   "articles": 959,
+   "human_articles": 782
+  },
+  {
+   "term": "the complex",
+   "kind": "ngram",
+   "ratio": 25.5,
+   "articles": 578,
+   "human_articles": 352
+  },
+  {
+   "term": "fundamentally",
+   "kind": "ngram",
+   "ratio": 32.6,
+   "articles": 341,
+   "human_articles": 198
+  },
+  {
+   "term": "sophisticated",
+   "kind": "ngram",
+   "ratio": 28.3,
+   "articles": 428,
+   "human_articles": 345
+  },
+  {
+   "term": "offering a",
+   "kind": "ngram",
+   "ratio": 44.0,
+   "articles": 209,
+   "human_articles": 110
+  },
+  {
+   "term": "nuanced approach",
+   "kind": "ngram",
+   "ratio": 240.7,
+   "articles": 39,
+   "human_articles": 0
+  },
+  {
+   "term": "implications for",
+   "kind": "ngram",
+   "ratio": 28.0,
+   "articles": 408,
+   "human_articles": 223
+  },
+  {
+   "term": "represents a significant",
+   "kind": "ngram",
+   "ratio": 115.6,
+   "articles": 66,
+   "human_articles": 6
+  },
+  {
+   "term": "as a critical",
+   "kind": "ngram",
+   "ratio": 62.9,
+   "articles": 113,
+   "human_articles": 37
+  },
+  {
+   "term": "style",
+   "kind": "ngram",
+   "ratio": 17.0,
+   "articles": 958,
+   "human_articles": 1770
+  },
+  {
+   "term": "delicate balance between",
+   "kind": "ngram",
+   "ratio": 152.4,
+   "articles": 45,
+   "human_articles": 2
+  },
+  {
+   "term": "significant implications for",
+   "kind": "ngram",
+   "ratio": 92.8,
+   "articles": 68,
+   "human_articles": 10
+  },
+  {
+   "term": "delicate balance",
+   "kind": "ngram",
+   "ratio": 110.2,
+   "articles": 58,
+   "human_articles": 9
+  },
+  {
+   "term": "highlighting",
+   "kind": "ngram",
+   "ratio": 28.4,
+   "articles": 291,
+   "human_articles": 225
+  },
+  {
+   "term": "highlighting the",
+   "kind": "ngram",
+   "ratio": 35.7,
+   "articles": 200,
+   "human_articles": 118
+  },
+  {
+   "term": "complex",
+   "kind": "ngram",
+   "ratio": 12.7,
+   "articles": 1724,
+   "human_articles": 2425
+  },
+  {
+   "term": "transcends",
+   "kind": "ngram",
+   "ratio": 78.5,
+   "articles": 76,
+   "human_articles": 22
+  },
+  {
+   "term": "extend beyond",
+   "kind": "ngram",
+   "ratio": 85.5,
+   "articles": 68,
+   "human_articles": 12
+  },
+  {
+   "term": "revealing",
+   "kind": "ngram",
+   "ratio": 21.3,
+   "articles": 453,
+   "human_articles": 511
+  },
+  {
+   "term": "pathways for",
+   "kind": "ngram",
+   "ratio": 102.9,
+   "articles": 56,
+   "human_articles": 8
+  },
+  {
+   "term": "significant challenges",
+   "kind": "ngram",
+   "ratio": 70.4,
+   "articles": 80,
+   "human_articles": 23
+  },
+  {
+   "term": "perspectives on",
+   "kind": "ngram",
+   "ratio": 41.0,
+   "articles": 147,
+   "human_articles": 94
+  },
+  {
+   "term": "with potential",
+   "kind": "ngram",
+   "ratio": 45.7,
+   "articles": 126,
+   "human_articles": 46
+  },
+  {
+   "term": "potentially",
+   "kind": "ngram",
+   "ratio": 16.8,
+   "articles": 670,
+   "human_articles": 687
+  },
+  {
+   "term": "advanced",
+   "kind": "ngram",
+   "ratio": 15.9,
+   "articles": 740,
+   "human_articles": 1217
+  },
+  {
+   "term": "the fundamental",
+   "kind": "ngram",
+   "ratio": 18.4,
+   "articles": 509,
+   "human_articles": 443
+  },
+  {
+   "term": "computational",
+   "kind": "ngram",
+   "ratio": 19.6,
+   "articles": 433,
+   "human_articles": 243
+  },
+  {
+   "term": "narratives",
+   "kind": "ngram",
+   "ratio": 34.7,
+   "articles": 159,
+   "human_articles": 108
+  },
+  {
+   "term": "framework for",
+   "kind": "ngram",
+   "ratio": 21.3,
+   "articles": 345,
+   "human_articles": 253
+  },
+  {
+   "term": "profound",
+   "kind": "ngram",
+   "ratio": 22.1,
+   "articles": 308,
+   "human_articles": 351
+  },
+  {
+   "term": "a sophisticated",
+   "kind": "ngram",
+   "ratio": 45.3,
+   "articles": 104,
+   "human_articles": 47
+  },
+  {
+   "term": "a complex and",
+   "kind": "ngram",
+   "ratio": 76.9,
+   "articles": 59,
+   "human_articles": 17
+  },
+  {
+   "term": "understanding",
+   "kind": "ngram",
+   "ratio": 10.9,
+   "articles": 1618,
+   "human_articles": 3417
+  },
+  {
+   "term": "extends beyond",
+   "kind": "ngram",
+   "ratio": 72.7,
+   "articles": 60,
+   "human_articles": 15
+  },
+  {
+   "term": "fundamental",
+   "kind": "ngram",
+   "ratio": 12.2,
+   "articles": 1063,
+   "human_articles": 1402
+  },
+  {
+   "term": "broader",
+   "kind": "ngram",
+   "ratio": 19.2,
+   "articles": 367,
+   "human_articles": 342
+  },
+  {
+   "term": "offering",
+   "kind": "ngram",
+   "ratio": 15.5,
+   "articles": 576,
+   "human_articles": 973
+  },
+  {
+   "term": "significant implications",
+   "kind": "ngram",
+   "ratio": 60.1,
+   "articles": 68,
+   "human_articles": 20
+  },
+  {
+   "term": "understanding of",
+   "kind": "ngram",
+   "ratio": 12.5,
+   "articles": 919,
+   "human_articles": 1650
+  },
+  {
+   "term": "reveals",
+   "kind": "ngram",
+   "ratio": 13.6,
+   "articles": 737,
+   "human_articles": 981
+  },
+  {
+   "term": "demonstrating",
+   "kind": "ngram",
+   "ratio": 19.7,
+   "articles": 314,
+   "human_articles": 269
+  },
+  {
+   "term": "frameworks",
+   "kind": "ngram",
+   "ratio": 21.5,
+   "articles": 267,
+   "human_articles": 254
+  },
+  {
+   "term": "subtle",
+   "kind": "ngram",
+   "ratio": 20.0,
+   "articles": 292,
+   "human_articles": 410
+  },
+  {
+   "term": "the delicate balance",
+   "kind": "ngram",
+   "ratio": 112.6,
+   "articles": 36,
+   "human_articles": 4
+  },
+  {
+   "term": "significantly impact",
+   "kind": "ngram",
+   "ratio": 70.9,
+   "articles": 53,
+   "human_articles": 14
+  },
+  {
+   "term": "pathways",
+   "kind": "ngram",
+   "ratio": 29.3,
+   "articles": 142,
+   "human_articles": 93
+  },
+  {
+   "term": "techniques",
+   "kind": "ngram",
+   "ratio": 11.1,
+   "articles": 1036,
+   "human_articles": 1635
+  },
+  {
+   "term": "systemic",
+   "kind": "ngram",
+   "ratio": 24.7,
+   "articles": 176,
+   "human_articles": 122
+  },
+  {
+   "term": "fundamentally alter",
+   "kind": "ngram",
+   "ratio": 128.6,
+   "articles": 30,
+   "human_articles": 1
+  },
+  {
+   "term": "represents",
+   "kind": "ngram",
+   "ratio": 13.0,
+   "articles": 618,
+   "human_articles": 921
+  },
+  {
+   "term": "critical challenge",
+   "kind": "ngram",
+   "ratio": 103.5,
+   "articles": 34,
+   "human_articles": 3
+  },
+  {
+   "term": "perspective on",
+   "kind": "ngram",
+   "ratio": 25.8,
+   "articles": 148,
+   "human_articles": 141
+  },
+  {
+   "term": "and potentially",
+   "kind": "ngram",
+   "ratio": 27.1,
+   "articles": 138,
+   "human_articles": 78
+  },
+  {
+   "term": "landscapes",
+   "kind": "ngram",
+   "ratio": 30.5,
+   "articles": 109,
+   "human_articles": 90
+  },
+  {
+   "term": "carefully constructed",
+   "kind": "ngram",
+   "ratio": 81.5,
+   "articles": 38,
+   "human_articles": 8
+  },
+  {
+   "term": "characteristics",
+   "kind": "ngram",
+   "ratio": 10.8,
+   "articles": 822,
+   "human_articles": 1559
+  },
+  {
+   "term": "while maintaining",
+   "kind": "ngram",
+   "ratio": 29.6,
+   "articles": 107,
+   "human_articles": 65
+  },
+  {
+   "term": "while simultaneously",
+   "kind": "ngram",
+   "ratio": 36.9,
+   "articles": 80,
+   "human_articles": 38
+  },
+  {
+   "term": "examining",
+   "kind": "ngram",
+   "ratio": 16.1,
+   "articles": 294,
+   "human_articles": 451
+  },
+  {
+   "term": "mathematical",
+   "kind": "ngram",
+   "ratio": 15.3,
+   "articles": 328,
+   "human_articles": 319
+  },
+  {
+   "term": "examining the",
+   "kind": "ngram",
+   "ratio": 20.4,
+   "articles": 186,
+   "human_articles": 223
+  },
+  {
+   "term": "novel",
+   "kind": "ngram",
+   "ratio": 10.0,
+   "articles": 927,
+   "human_articles": 1513
+  },
+  {
+   "term": "with unprecedented",
+   "kind": "ngram",
+   "ratio": 37.8,
+   "articles": 76,
+   "human_articles": 22
+  },
+  {
+   "term": "a complex",
+   "kind": "ngram",
+   "ratio": 14.4,
+   "articles": 356,
+   "human_articles": 456
+  },
+  {
+   "term": "more comprehensive",
+   "kind": "ngram",
+   "ratio": 37.7,
+   "articles": 74,
+   "human_articles": 38
+  },
+  {
+   "term": "implications",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 610,
+   "human_articles": 968
+  },
+  {
+   "term": "a stark",
+   "kind": "ngram",
+   "ratio": 34.2,
+   "articles": 81,
+   "human_articles": 53
+  },
+  {
+   "term": "the profound",
+   "kind": "ngram",
+   "ratio": 50.3,
+   "articles": 52,
+   "human_articles": 25
+  },
+  {
+   "term": "a critical",
+   "kind": "ngram",
+   "ratio": 12.1,
+   "articles": 494,
+   "human_articles": 811
+  },
+  {
+   "term": "navigating",
+   "kind": "ngram",
+   "ratio": 42.0,
+   "articles": 62,
+   "human_articles": 46
+  },
+  {
+   "term": "the broader",
+   "kind": "ngram",
+   "ratio": 27.0,
+   "articles": 106,
+   "human_articles": 77
+  },
+  {
+   "term": "traditional",
+   "kind": "ngram",
+   "ratio": 10.3,
+   "articles": 703,
+   "human_articles": 1661
+  },
+  {
+   "term": "navigate",
+   "kind": "ngram",
+   "ratio": 25.4,
+   "articles": 101,
+   "human_articles": 130
+  },
+  {
+   "term": "platforms",
+   "kind": "ngram",
+   "ratio": 15.9,
+   "articles": 219,
+   "human_articles": 329
+  },
+  {
+   "term": "dynamics and",
+   "kind": "ngram",
+   "ratio": 17.4,
+   "articles": 183,
+   "human_articles": 130
+  },
+  {
+   "term": "rigorous",
+   "kind": "ngram",
+   "ratio": 15.9,
+   "articles": 212,
+   "human_articles": 200
+  },
+  {
+   "term": "unprecedented",
+   "kind": "ngram",
+   "ratio": 12.7,
+   "articles": 337,
+   "human_articles": 424
+  },
+  {
+   "term": "analyzing",
+   "kind": "ngram",
+   "ratio": 11.5,
+   "articles": 432,
+   "human_articles": 840
+  },
+  {
+   "term": "resilience",
+   "kind": "ngram",
+   "ratio": 24.8,
+   "articles": 96,
+   "human_articles": 97
+  },
+  {
+   "term": "a profound",
+   "kind": "ngram",
+   "ratio": 22.7,
+   "articles": 109,
+   "human_articles": 114
+  },
+  {
+   "term": "demonstrates",
+   "kind": "ngram",
+   "ratio": 11.8,
+   "articles": 379,
+   "human_articles": 645
+  },
+  {
+   "term": "platforms and",
+   "kind": "ngram",
+   "ratio": 39.6,
+   "articles": 53,
+   "human_articles": 28
+  },
+  {
+   "term": "remains a critical",
+   "kind": "ngram",
+   "ratio": 88.2,
+   "articles": 26,
+   "human_articles": 4
+  },
+  {
+   "term": "this complex",
+   "kind": "ngram",
+   "ratio": 40.2,
+   "articles": 52,
+   "human_articles": 23
+  },
+  {
+   "term": "the ongoing",
+   "kind": "ngram",
+   "ratio": 17.2,
+   "articles": 168,
+   "human_articles": 184
+  },
+  {
+   "term": "a deeper",
+   "kind": "ngram",
+   "ratio": 18.9,
+   "articles": 139,
+   "human_articles": 169
+  },
+  {
+   "term": "to understanding",
+   "kind": "ngram",
+   "ratio": 23.6,
+   "articles": 98,
+   "human_articles": 78
+  },
+  {
+   "term": "and strategic",
+   "kind": "ngram",
+   "ratio": 26.6,
+   "articles": 82,
+   "human_articles": 79
+  },
+  {
+   "term": "broader implications",
+   "kind": "ngram",
+   "ratio": 73.4,
+   "articles": 29,
+   "human_articles": 3
+  },
+  {
+   "term": "a robust",
+   "kind": "ngram",
+   "ratio": 18.3,
+   "articles": 142,
+   "human_articles": 101
+  },
+  {
+   "term": "that significantly",
+   "kind": "ngram",
+   "ratio": 35.4,
+   "articles": 56,
+   "human_articles": 29
+  },
+  {
+   "term": "could potentially",
+   "kind": "ngram",
+   "ratio": 23.2,
+   "articles": 96,
+   "human_articles": 77
+  },
+  {
+   "term": "framework that",
+   "kind": "ngram",
+   "ratio": 18.8,
+   "articles": 131,
+   "human_articles": 124
+  },
+  {
+   "term": "the delicate",
+   "kind": "ngram",
+   "ratio": 32.9,
+   "articles": 60,
+   "human_articles": 52
+  },
+  {
+   "term": "environments",
+   "kind": "ngram",
+   "ratio": 10.8,
+   "articles": 392,
+   "human_articles": 669
+  },
+  {
+   "term": "from traditional",
+   "kind": "ngram",
+   "ratio": 30.9,
+   "articles": 62,
+   "human_articles": 49
+  },
+  {
+   "term": "complex social",
+   "kind": "ngram",
+   "ratio": 48.6,
+   "articles": 38,
+   "human_articles": 16
+  },
+  {
+   "term": "strategically",
+   "kind": "ngram",
+   "ratio": 20.2,
+   "articles": 104,
+   "human_articles": 133
+  },
+  {
+   "term": "robust",
+   "kind": "ngram",
+   "ratio": 10.2,
+   "articles": 403,
+   "human_articles": 499
+  },
+  {
+   "term": "mechanical",
+   "kind": "ngram",
+   "ratio": 11.2,
+   "articles": 313,
+   "human_articles": 520
+  },
+  {
+   "term": "exploring",
+   "kind": "ngram",
+   "ratio": 12.1,
+   "articles": 259,
+   "human_articles": 496
+  },
+  {
+   "term": "crucial role in",
+   "kind": "ngram",
+   "ratio": 16.6,
+   "articles": 134,
+   "human_articles": 164
+  },
+  {
+   "term": "relationships between",
+   "kind": "ngram",
+   "ratio": 14.1,
+   "articles": 180,
+   "human_articles": 312
+  },
+  {
+   "term": "about potential",
+   "kind": "ngram",
+   "ratio": 32.9,
+   "articles": 49,
+   "human_articles": 23
+  },
+  {
+   "term": "presenting a",
+   "kind": "ngram",
+   "ratio": 25.4,
+   "articles": 67,
+   "human_articles": 51
+  },
+  {
+   "term": "to traditional",
+   "kind": "ngram",
+   "ratio": 23.2,
+   "articles": 74,
+   "human_articles": 61
+  },
+  {
+   "term": "complex challenges",
+   "kind": "ngram",
+   "ratio": 64.7,
+   "articles": 25,
+   "human_articles": 6
+  },
+  {
+   "term": "particularly in",
+   "kind": "ngram",
+   "ratio": 15.3,
+   "articles": 137,
+   "human_articles": 200
+  },
+  {
+   "term": "perspectives",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 295,
+   "human_articles": 747
+  },
+  {
+   "term": "a more comprehensive",
+   "kind": "ngram",
+   "ratio": 34.9,
+   "articles": 43,
+   "human_articles": 23
+  },
+  {
+   "term": "maintaining",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 289,
+   "human_articles": 699
+  },
+  {
+   "term": "protocols",
+   "kind": "ngram",
+   "ratio": 13.4,
+   "articles": 168,
+   "human_articles": 204
+  },
+  {
+   "term": "emerged as a",
+   "kind": "ngram",
+   "ratio": 21.1,
+   "articles": 78,
+   "human_articles": 68
+  },
+  {
+   "term": "interactions between",
+   "kind": "ngram",
+   "ratio": 14.5,
+   "articles": 144,
+   "human_articles": 149
+  },
+  {
+   "term": "narratives that",
+   "kind": "ngram",
+   "ratio": 51.6,
+   "articles": 29,
+   "human_articles": 9
+  },
+  {
+   "term": "connections between",
+   "kind": "ngram",
+   "ratio": 17.1,
+   "articles": 107,
+   "human_articles": 112
+  },
+  {
+   "term": "personalized",
+   "kind": "ngram",
+   "ratio": 20.4,
+   "articles": 81,
+   "human_articles": 122
+  },
+  {
+   "term": "delicate",
+   "kind": "ngram",
+   "ratio": 14.0,
+   "articles": 144,
+   "human_articles": 333
+  },
+  {
+   "term": "stark",
+   "kind": "ngram",
+   "ratio": 14.8,
+   "articles": 124,
+   "human_articles": 207
+  },
+  {
+   "term": "reveals a",
+   "kind": "ngram",
+   "ratio": 15.1,
+   "articles": 120,
+   "human_articles": 120
+  },
+  {
+   "term": "that challenges",
+   "kind": "ngram",
+   "ratio": 41.0,
+   "articles": 33,
+   "human_articles": 14
+  },
+  {
+   "term": "a compelling",
+   "kind": "ngram",
+   "ratio": 26.5,
+   "articles": 52,
+   "human_articles": 45
+  },
+  {
+   "term": "pivotal",
+   "kind": "ngram",
+   "ratio": 15.2,
+   "articles": 117,
+   "human_articles": 181
+  },
+  {
+   "term": "represent a",
+   "kind": "ngram",
+   "ratio": 13.2,
+   "articles": 142,
+   "human_articles": 171
+  },
+  {
+   "term": "a crucial role",
+   "kind": "ngram",
+   "ratio": 13.5,
+   "articles": 136,
+   "human_articles": 187
+  },
+  {
+   "term": "in understanding",
+   "kind": "ngram",
+   "ratio": 13.4,
+   "articles": 137,
+   "human_articles": 227
+  },
+  {
+   "term": "rodriguez",
+   "kind": "ngram",
+   "ratio": 19.3,
+   "articles": 74,
+   "human_articles": 71
+  },
+  {
+   "term": "not without",
+   "kind": "ngram",
+   "ratio": 25.0,
+   "articles": 52,
+   "human_articles": 71
+  },
+  {
+   "term": "interconnected",
+   "kind": "ngram",
+   "ratio": 17.0,
+   "articles": 89,
+   "human_articles": 142
+  },
+  {
+   "term": "collaborative",
+   "kind": "ngram",
+   "ratio": 15.5,
+   "articles": 101,
+   "human_articles": 160
+  },
+  {
+   "term": "the subtle",
+   "kind": "ngram",
+   "ratio": 23.6,
+   "articles": 52,
+   "human_articles": 64
+  },
+  {
+   "term": "a carefully",
+   "kind": "ngram",
+   "ratio": 27.5,
+   "articles": 41,
+   "human_articles": 27
+  },
+  {
+   "term": "crucial role",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 140,
+   "human_articles": 218
+  },
+  {
+   "term": "can effectively",
+   "kind": "ngram",
+   "ratio": 19.0,
+   "articles": 64,
+   "human_articles": 53
+  },
+  {
+   "term": "emerged as",
+   "kind": "ngram",
+   "ratio": 14.0,
+   "articles": 103,
+   "human_articles": 154
+  },
+  {
+   "term": "dramatically",
+   "kind": "ngram",
+   "ratio": 10.8,
+   "articles": 165,
+   "human_articles": 290
+  },
+  {
+   "term": "demonstrate a",
+   "kind": "ngram",
+   "ratio": 13.8,
+   "articles": 102,
+   "human_articles": 103
+  },
+  {
+   "term": "emerges",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 147,
+   "human_articles": 225
+  },
+  {
+   "term": "emphasizing",
+   "kind": "ngram",
+   "ratio": 14.4,
+   "articles": 93,
+   "human_articles": 149
+  },
+  {
+   "term": "the potential for",
+   "kind": "ngram",
+   "ratio": 15.6,
+   "articles": 82,
+   "human_articles": 102
+  },
+  {
+   "term": "and comprehensive",
+   "kind": "ngram",
+   "ratio": 21.0,
+   "articles": 53,
+   "human_articles": 57
+  },
+  {
+   "term": "fundamental principles",
+   "kind": "ngram",
+   "ratio": 26.5,
+   "articles": 39,
+   "human_articles": 27
+  },
+  {
+   "term": "challenges in",
+   "kind": "ngram",
+   "ratio": 11.7,
+   "articles": 131,
+   "human_articles": 271
+  },
+  {
+   "term": "artificial intelligence",
+   "kind": "ngram",
+   "ratio": 17.1,
+   "articles": 68,
+   "human_articles": 125
+  },
+  {
+   "term": "a fundamental",
+   "kind": "ngram",
+   "ratio": 10.4,
+   "articles": 164,
+   "human_articles": 260
+  },
+  {
+   "term": "compelling",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 121,
+   "human_articles": 238
+  },
+  {
+   "term": "landscape the",
+   "kind": "ngram",
+   "ratio": 29.2,
+   "articles": 34,
+   "human_articles": 29
+  },
+  {
+   "term": "a delicate",
+   "kind": "ngram",
+   "ratio": 22.2,
+   "articles": 46,
+   "human_articles": 57
+  },
+  {
+   "term": "demonstrating a",
+   "kind": "ngram",
+   "ratio": 35.9,
+   "articles": 27,
+   "human_articles": 11
+  },
+  {
+   "term": "increasingly complex",
+   "kind": "ngram",
+   "ratio": 33.1,
+   "articles": 29,
+   "human_articles": 14
+  },
+  {
+   "term": "far beyond",
+   "kind": "ngram",
+   "ratio": 16.0,
+   "articles": 70,
+   "human_articles": 107
+  },
+  {
+   "term": "suggesting a",
+   "kind": "ngram",
+   "ratio": 14.1,
+   "articles": 85,
+   "human_articles": 69
+  },
+  {
+   "term": "approach that",
+   "kind": "ngram",
+   "ratio": 11.3,
+   "articles": 126,
+   "human_articles": 221
+  },
+  {
+   "term": "with significant",
+   "kind": "ngram",
+   "ratio": 14.6,
+   "articles": 78,
+   "human_articles": 81
+  },
+  {
+   "term": "serves as a",
+   "kind": "ngram",
+   "ratio": 12.1,
+   "articles": 106,
+   "human_articles": 185
+  },
+  {
+   "term": "several key",
+   "kind": "ngram",
+   "ratio": 20.3,
+   "articles": 46,
+   "human_articles": 46
+  },
+  {
+   "term": "revealing a",
+   "kind": "ngram",
+   "ratio": 15.8,
+   "articles": 65,
+   "human_articles": 119
+  },
+  {
+   "term": "reminder of",
+   "kind": "ngram",
+   "ratio": 17.0,
+   "articles": 57,
+   "human_articles": 81
+  },
+  {
+   "term": "the fundamental principles",
+   "kind": "ngram",
+   "ratio": 31.0,
+   "articles": 28,
+   "human_articles": 16
+  },
+  {
+   "term": "dynamics the",
+   "kind": "ngram",
+   "ratio": 15.5,
+   "articles": 65,
+   "human_articles": 51
+  },
+  {
+   "term": "challenging the",
+   "kind": "ngram",
+   "ratio": 15.5,
+   "articles": 63,
+   "human_articles": 74
+  },
+  {
+   "term": "ecosystem",
+   "kind": "ngram",
+   "ratio": 14.5,
+   "articles": 67,
+   "human_articles": 137
+  },
+  {
+   "term": "mitigate",
+   "kind": "ngram",
+   "ratio": 11.7,
+   "articles": 95,
+   "human_articles": 185
+  },
+  {
+   "term": "as a powerful",
+   "kind": "ngram",
+   "ratio": 17.9,
+   "articles": 48,
+   "human_articles": 51
+  },
+  {
+   "term": "i'd",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 108,
+   "human_articles": 565
+  },
+  {
+   "term": "for potential",
+   "kind": "ngram",
+   "ratio": 17.7,
+   "articles": 46,
+   "human_articles": 46
+  },
+  {
+   "term": "highlights the",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 110,
+   "human_articles": 260
+  },
+  {
+   "term": "fundamental principles of",
+   "kind": "ngram",
+   "ratio": 29.0,
+   "articles": 25,
+   "human_articles": 15
+  },
+  {
+   "term": "testament to",
+   "kind": "ngram",
+   "ratio": 21.6,
+   "articles": 34,
+   "human_articles": 51
+  },
+  {
+   "term": "emerge from",
+   "kind": "ngram",
+   "ratio": 14.1,
+   "articles": 59,
+   "human_articles": 92
+  },
+  {
+   "term": "through multiple",
+   "kind": "ngram",
+   "ratio": 25.2,
+   "articles": 28,
+   "human_articles": 19
+  },
+  {
+   "term": "that directly",
+   "kind": "ngram",
+   "ratio": 20.8,
+   "articles": 34,
+   "human_articles": 35
+  },
+  {
+   "term": "a broader",
+   "kind": "ngram",
+   "ratio": 10.6,
+   "articles": 92,
+   "human_articles": 150
+  },
+  {
+   "term": "and sophisticated",
+   "kind": "ngram",
+   "ratio": 22.3,
+   "articles": 30,
+   "human_articles": 32
+  },
+  {
+   "term": "underscore the",
+   "kind": "ngram",
+   "ratio": 20.6,
+   "articles": 32,
+   "human_articles": 35
+  },
+  {
+   "term": "understanding and",
+   "kind": "ngram",
+   "ratio": 10.9,
+   "articles": 81,
+   "human_articles": 188
+  },
+  {
+   "term": "and the potential",
+   "kind": "ngram",
+   "ratio": 17.2,
+   "articles": 39,
+   "human_articles": 39
+  },
+  {
+   "term": "more robust",
+   "kind": "ngram",
+   "ratio": 12.8,
+   "articles": 58,
+   "human_articles": 60
+  },
+  {
+   "term": "emerging from",
+   "kind": "ngram",
+   "ratio": 13.4,
+   "articles": 53,
+   "human_articles": 72
+  },
+  {
+   "term": "positioning",
+   "kind": "ngram",
+   "ratio": 10.2,
+   "articles": 84,
+   "human_articles": 210
+  },
+  {
+   "term": "exploration of",
+   "kind": "ngram",
+   "ratio": 10.4,
+   "articles": 81,
+   "human_articles": 172
+  },
+  {
+   "term": "and professional",
+   "kind": "ngram",
+   "ratio": 10.4,
+   "articles": 80,
+   "human_articles": 217
+  },
+  {
+   "term": "captures the",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 67,
+   "human_articles": 102
+  },
+  {
+   "term": "intersection of",
+   "kind": "ngram",
+   "ratio": 13.7,
+   "articles": 49,
+   "human_articles": 51
+  },
+  {
+   "term": "has emerged as",
+   "kind": "ngram",
+   "ratio": 14.3,
+   "articles": 45,
+   "human_articles": 61
+  },
+  {
+   "term": "a draft",
+   "kind": "ngram",
+   "ratio": 11.8,
+   "articles": 56,
+   "human_articles": 78
+  },
+  {
+   "term": "critique",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 68,
+   "human_articles": 187
+  },
+  {
+   "term": "demonstrates a",
+   "kind": "ngram",
+   "ratio": 14.6,
+   "articles": 40,
+   "human_articles": 52
+  },
+  {
+   "term": "demonstrating that",
+   "kind": "ngram",
+   "ratio": 12.6,
+   "articles": 48,
+   "human_articles": 49
+  },
+  {
+   "term": "to navigate",
+   "kind": "ngram",
+   "ratio": 14.4,
+   "articles": 39,
+   "human_articles": 89
+  },
+  {
+   "term": "as a fundamental",
+   "kind": "ngram",
+   "ratio": 20.9,
+   "articles": 25,
+   "human_articles": 20
+  },
+  {
+   "term": "machine learning",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 63,
+   "human_articles": 64
+  },
+  {
+   "term": "stark contrast",
+   "kind": "ngram",
+   "ratio": 14.3,
+   "articles": 39,
+   "human_articles": 54
+  },
+  {
+   "term": "particularly those",
+   "kind": "ngram",
+   "ratio": 16.9,
+   "articles": 30,
+   "human_articles": 37
+  },
+  {
+   "term": "is fundamentally",
+   "kind": "ngram",
+   "ratio": 14.5,
+   "articles": 36,
+   "human_articles": 41
+  },
+  {
+   "term": "with limited",
+   "kind": "ngram",
+   "ratio": 12.7,
+   "articles": 43,
+   "human_articles": 83
+  },
+  {
+   "term": "as a significant",
+   "kind": "ngram",
+   "ratio": 17.5,
+   "articles": 28,
+   "human_articles": 37
+  },
+  {
+   "term": "more sophisticated",
+   "kind": "ngram",
+   "ratio": 12.2,
+   "articles": 44,
+   "human_articles": 67
+  },
+  {
+   "term": "in contemporary",
+   "kind": "ngram",
+   "ratio": 11.0,
+   "articles": 51,
+   "human_articles": 123
+  },
+  {
+   "term": "this isn't",
+   "kind": "ngram",
+   "ratio": 15.5,
+   "articles": 31,
+   "human_articles": 106
+  },
+  {
+   "term": "struggle with",
+   "kind": "ngram",
+   "ratio": 10.8,
+   "articles": 52,
+   "human_articles": 135
+  },
+  {
+   "term": "can potentially",
+   "kind": "ngram",
+   "ratio": 11.5,
+   "articles": 46,
+   "human_articles": 70
+  },
+  {
+   "term": "are particularly",
+   "kind": "ngram",
+   "ratio": 11.2,
+   "articles": 47,
+   "human_articles": 72
+  },
+  {
+   "term": "dynamics that",
+   "kind": "ngram",
+   "ratio": 15.3,
+   "articles": 30,
+   "human_articles": 31
+  },
+  {
+   "term": "approximately of",
+   "kind": "ngram",
+   "ratio": 10.6,
+   "articles": 47,
+   "human_articles": 97
+  },
+  {
+   "term": "long been a",
+   "kind": "ngram",
+   "ratio": 14.8,
+   "articles": 28,
+   "human_articles": 25
+  },
+  {
+   "term": "stark contrast to",
+   "kind": "ngram",
+   "ratio": 13.9,
+   "articles": 30,
+   "human_articles": 41
+  },
+  {
+   "term": "challenges for",
+   "kind": "ngram",
+   "ratio": 10.9,
+   "articles": 41,
+   "human_articles": 84
+  },
+  {
+   "term": "the landscape",
+   "kind": "ngram",
+   "ratio": 11.5,
+   "articles": 37,
+   "human_articles": 103
+  },
+  {
+   "term": "and precise",
+   "kind": "ngram",
+   "ratio": 13.5,
+   "articles": 29,
+   "human_articles": 42
+  },
+  {
+   "term": "and challenging",
+   "kind": "ngram",
+   "ratio": 13.5,
+   "articles": 26,
+   "human_articles": 42
+  },
+  {
+   "term": "align with",
+   "kind": "ngram",
+   "ratio": 11.8,
+   "articles": 31,
+   "human_articles": 61
+  },
+  {
+   "term": "mechanisms for",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 39,
+   "human_articles": 55
+  },
+  {
+   "term": "with complex",
+   "kind": "ngram",
+   "ratio": 10.2,
+   "articles": 33,
+   "human_articles": 43
+  },
+  {
+   "term": "the comprehensive",
+   "kind": "ngram",
+   "ratio": 11.7,
+   "articles": 27,
+   "human_articles": 47
+  },
+  {
+   "term": "centers on",
+   "kind": "ngram",
+   "ratio": 10.4,
+   "articles": 29,
+   "human_articles": 69
+  }
+ ]
+}

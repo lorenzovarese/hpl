@@ -1,0 +1,3511 @@
+{
+ "model": "claude-opus-5",
+ "name": "Claude Opus 5",
+ "source": "graphite",
+ "citation": "Graphite, \"AI Tells\" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells",
+ "source_short": "Graphite AI Tells 2026 (7997 training topics, article rewrites)",
+ "split": "training topics: sha1(url) % 5 != 0",
+ "n_tells": 500,
+ "tells": [
+  {
+   "term": "matters enormously",
+   "kind": "ngram",
+   "ratio": 882.0,
+   "articles": 441,
+   "human_articles": 0
+  },
+  {
+   "term": "is genuinely",
+   "kind": "ngram",
+   "ratio": 300.4,
+   "articles": 751,
+   "human_articles": 2
+  },
+  {
+   "term": "genuinely useful",
+   "kind": "ngram",
+   "ratio": 596.0,
+   "articles": 298,
+   "human_articles": 0
+  },
+  {
+   "term": "distinction matters",
+   "kind": "ngram",
+   "ratio": 548.0,
+   "articles": 274,
+   "human_articles": 0
+  },
+  {
+   "term": "is a genuine",
+   "kind": "ngram",
+   "ratio": 530.0,
+   "articles": 265,
+   "human_articles": 0
+  },
+  {
+   "term": "is straightforward",
+   "kind": "ngram",
+   "ratio": 130.7,
+   "articles": 1111,
+   "human_articles": 8
+  },
+  {
+   "term": "earns its",
+   "kind": "ngram",
+   "ratio": 464.0,
+   "articles": 232,
+   "human_articles": 0
+  },
+  {
+   "term": "which matters",
+   "kind": "ngram",
+   "ratio": 462.0,
+   "articles": 231,
+   "human_articles": 0
+  },
+  {
+   "term": "that combination",
+   "kind": "ngram",
+   "ratio": 206.0,
+   "articles": 515,
+   "human_articles": 2
+  },
+  {
+   "term": "practical guide",
+   "kind": "ngram",
+   "ratio": 456.0,
+   "articles": 228,
+   "human_articles": 0
+  },
+  {
+   "term": "matters more than",
+   "kind": "ngram",
+   "ratio": 156.9,
+   "articles": 706,
+   "human_articles": 4
+  },
+  {
+   "term": "a practical guide",
+   "kind": "ngram",
+   "ratio": 440.0,
+   "articles": 220,
+   "human_articles": 0
+  },
+  {
+   "term": "just as importantly",
+   "kind": "ngram",
+   "ratio": 434.0,
+   "articles": 217,
+   "human_articles": 0
+  },
+  {
+   "term": "as importantly",
+   "kind": "ngram",
+   "ratio": 434.0,
+   "articles": 217,
+   "human_articles": 0
+  },
+  {
+   "term": "a genuine",
+   "kind": "ngram",
+   "ratio": 96.6,
+   "articles": 1208,
+   "human_articles": 12
+  },
+  {
+   "term": "than treating",
+   "kind": "ngram",
+   "ratio": 408.0,
+   "articles": 204,
+   "human_articles": 0
+  },
+  {
+   "term": "genuinely",
+   "kind": "ngram",
+   "ratio": 53.9,
+   "articles": 2940,
+   "human_articles": 54
+  },
+  {
+   "term": "a genuinely",
+   "kind": "ngram",
+   "ratio": 154.3,
+   "articles": 540,
+   "human_articles": 3
+  },
+  {
+   "term": "rather than treating",
+   "kind": "ngram",
+   "ratio": 396.0,
+   "articles": 198,
+   "human_articles": 0
+  },
+  {
+   "term": "taken together these",
+   "kind": "ngram",
+   "ratio": 392.0,
+   "articles": 196,
+   "human_articles": 0
+  },
+  {
+   "term": "matters more",
+   "kind": "ngram",
+   "ratio": 100.8,
+   "articles": 756,
+   "human_articles": 7
+  },
+  {
+   "term": "that quietly",
+   "kind": "ngram",
+   "ratio": 350.0,
+   "articles": 175,
+   "human_articles": 0
+  },
+  {
+   "term": "that distinction matters",
+   "kind": "ngram",
+   "ratio": 348.0,
+   "articles": 174,
+   "human_articles": 0
+  },
+  {
+   "term": "that distinction",
+   "kind": "ngram",
+   "ratio": 199.3,
+   "articles": 299,
+   "human_articles": 1
+  },
+  {
+   "term": "enormously",
+   "kind": "ngram",
+   "ratio": 83.0,
+   "articles": 871,
+   "human_articles": 10
+  },
+  {
+   "term": "than it might",
+   "kind": "ngram",
+   "ratio": 322.0,
+   "articles": 161,
+   "human_articles": 0
+  },
+  {
+   "term": "the practical",
+   "kind": "ngram",
+   "ratio": 67.4,
+   "articles": 1044,
+   "human_articles": 15
+  },
+  {
+   "term": "is not merely",
+   "kind": "ngram",
+   "ratio": 308.0,
+   "articles": 154,
+   "human_articles": 0
+  },
+  {
+   "term": "practical takeaway",
+   "kind": "ngram",
+   "ratio": 302.0,
+   "articles": 151,
+   "human_articles": 0
+  },
+  {
+   "term": "the most consequential",
+   "kind": "ngram",
+   "ratio": 302.0,
+   "articles": 151,
+   "human_articles": 0
+  },
+  {
+   "term": "practical guide to",
+   "kind": "ngram",
+   "ratio": 298.0,
+   "articles": 149,
+   "human_articles": 0
+  },
+  {
+   "term": "the practical takeaway",
+   "kind": "ngram",
+   "ratio": 288.0,
+   "articles": 144,
+   "human_articles": 0
+  },
+  {
+   "term": "trade off is",
+   "kind": "ngram",
+   "ratio": 286.0,
+   "articles": 143,
+   "human_articles": 0
+  },
+  {
+   "term": "guide walks",
+   "kind": "ngram",
+   "ratio": 284.0,
+   "articles": 142,
+   "human_articles": 0
+  },
+  {
+   "term": "this guide walks",
+   "kind": "ngram",
+   "ratio": 282.0,
+   "articles": 141,
+   "human_articles": 0
+  },
+  {
+   "term": "that gap",
+   "kind": "ngram",
+   "ratio": 108.6,
+   "articles": 380,
+   "human_articles": 3
+  },
+  {
+   "term": "unglamorous",
+   "kind": "ngram",
+   "ratio": 157.3,
+   "articles": 236,
+   "human_articles": 1
+  },
+  {
+   "term": "genuine",
+   "kind": "ngram",
+   "ratio": 34.0,
+   "articles": 2497,
+   "human_articles": 73
+  },
+  {
+   "term": "result is a",
+   "kind": "ngram",
+   "ratio": 55.4,
+   "articles": 914,
+   "human_articles": 16
+  },
+  {
+   "term": "and genuinely",
+   "kind": "ngram",
+   "ratio": 120.4,
+   "articles": 301,
+   "human_articles": 2
+  },
+  {
+   "term": "separates a",
+   "kind": "ngram",
+   "ratio": 264.0,
+   "articles": 132,
+   "human_articles": 0
+  },
+  {
+   "term": "exactly the kind",
+   "kind": "ngram",
+   "ratio": 260.0,
+   "articles": 130,
+   "human_articles": 0
+  },
+  {
+   "term": "something genuinely",
+   "kind": "ngram",
+   "ratio": 256.0,
+   "articles": 128,
+   "human_articles": 0
+  },
+  {
+   "term": "matters because",
+   "kind": "ngram",
+   "ratio": 97.7,
+   "articles": 342,
+   "human_articles": 3
+  },
+  {
+   "term": "carries real",
+   "kind": "ngram",
+   "ratio": 250.0,
+   "articles": 125,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than a",
+   "kind": "ngram",
+   "ratio": 34.0,
+   "articles": 1852,
+   "human_articles": 54
+  },
+  {
+   "term": "stops being",
+   "kind": "ngram",
+   "ratio": 138.7,
+   "articles": 208,
+   "human_articles": 1
+  },
+  {
+   "term": "is a genuinely",
+   "kind": "ngram",
+   "ratio": 242.0,
+   "articles": 121,
+   "human_articles": 0
+  },
+  {
+   "term": "particular kind",
+   "kind": "ngram",
+   "ratio": 136.7,
+   "articles": 205,
+   "human_articles": 1
+  },
+  {
+   "term": "particular kind of",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 204,
+   "human_articles": 1
+  },
+  {
+   "term": "are genuinely",
+   "kind": "ngram",
+   "ratio": 135.3,
+   "articles": 203,
+   "human_articles": 1
+  },
+  {
+   "term": "guide walks through",
+   "kind": "ngram",
+   "ratio": 230.0,
+   "articles": 115,
+   "human_articles": 0
+  },
+  {
+   "term": "a particular kind",
+   "kind": "ngram",
+   "ratio": 130.7,
+   "articles": 196,
+   "human_articles": 1
+  },
+  {
+   "term": "this matters",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 301,
+   "human_articles": 3
+  },
+  {
+   "term": "it signals",
+   "kind": "ngram",
+   "ratio": 125.3,
+   "articles": 188,
+   "human_articles": 1
+  },
+  {
+   "term": "that framing",
+   "kind": "ngram",
+   "ratio": 218.0,
+   "articles": 109,
+   "human_articles": 0
+  },
+  {
+   "term": "that combination is",
+   "kind": "ngram",
+   "ratio": 216.0,
+   "articles": 108,
+   "human_articles": 0
+  },
+  {
+   "term": "reflects a broader",
+   "kind": "ngram",
+   "ratio": 216.0,
+   "articles": 108,
+   "human_articles": 0
+  },
+  {
+   "term": "quietly",
+   "kind": "ngram",
+   "ratio": 29.9,
+   "articles": 1630,
+   "human_articles": 54
+  },
+  {
+   "term": "enormously in",
+   "kind": "ngram",
+   "ratio": 214.0,
+   "articles": 107,
+   "human_articles": 0
+  },
+  {
+   "term": "than most people",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 183,
+   "human_articles": 1
+  },
+  {
+   "term": "real weight",
+   "kind": "ngram",
+   "ratio": 212.0,
+   "articles": 106,
+   "human_articles": 0
+  },
+  {
+   "term": "most consequential",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 180,
+   "human_articles": 1
+  },
+  {
+   "term": "practical takeaway is",
+   "kind": "ngram",
+   "ratio": 206.0,
+   "articles": 103,
+   "human_articles": 0
+  },
+  {
+   "term": "a practical",
+   "kind": "ngram",
+   "ratio": 33.4,
+   "articles": 1087,
+   "human_articles": 32
+  },
+  {
+   "term": "is refreshingly",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 174,
+   "human_articles": 1
+  },
+  {
+   "term": "the single most",
+   "kind": "ngram",
+   "ratio": 45.4,
+   "articles": 613,
+   "human_articles": 13
+  },
+  {
+   "term": "is a meaningful",
+   "kind": "ngram",
+   "ratio": 90.8,
+   "articles": 227,
+   "human_articles": 2
+  },
+  {
+   "term": "earns its place",
+   "kind": "ngram",
+   "ratio": 196.0,
+   "articles": 98,
+   "human_articles": 0
+  },
+  {
+   "term": "is precisely",
+   "kind": "ngram",
+   "ratio": 46.8,
+   "articles": 538,
+   "human_articles": 11
+  },
+  {
+   "term": "takeaway is",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 220,
+   "human_articles": 2
+  },
+  {
+   "term": "single most",
+   "kind": "ngram",
+   "ratio": 42.6,
+   "articles": 618,
+   "human_articles": 14
+  },
+  {
+   "term": "than any single",
+   "kind": "ngram",
+   "ratio": 194.0,
+   "articles": 97,
+   "human_articles": 0
+  },
+  {
+   "term": "can quietly",
+   "kind": "ngram",
+   "ratio": 194.0,
+   "articles": 97,
+   "human_articles": 0
+  },
+  {
+   "term": "consistency matters",
+   "kind": "ngram",
+   "ratio": 194.0,
+   "articles": 97,
+   "human_articles": 0
+  },
+  {
+   "term": "at once it",
+   "kind": "ngram",
+   "ratio": 194.0,
+   "articles": 97,
+   "human_articles": 0
+  },
+  {
+   "term": "taken together",
+   "kind": "ngram",
+   "ratio": 54.5,
+   "articles": 409,
+   "human_articles": 7
+  },
+  {
+   "term": "is precisely what",
+   "kind": "ngram",
+   "ratio": 109.3,
+   "articles": 164,
+   "human_articles": 1
+  },
+  {
+   "term": "that combination of",
+   "kind": "ngram",
+   "ratio": 108.7,
+   "articles": 163,
+   "human_articles": 1
+  },
+  {
+   "term": "deliberately",
+   "kind": "ngram",
+   "ratio": 36.1,
+   "articles": 777,
+   "human_articles": 21
+  },
+  {
+   "term": "genuinely difficult",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "substantial share",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "refreshingly simple",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "bringing it together",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "a substantial share",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than an",
+   "kind": "ngram",
+   "ratio": 52.3,
+   "articles": 392,
+   "human_articles": 7
+  },
+  {
+   "term": "exactly what a",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "built its reputation",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "what turns a",
+   "kind": "ngram",
+   "ratio": 184.0,
+   "articles": 92,
+   "human_articles": 0
+  },
+  {
+   "term": "reads as",
+   "kind": "ngram",
+   "ratio": 82.8,
+   "articles": 207,
+   "human_articles": 2
+  },
+  {
+   "term": "why it matters",
+   "kind": "ngram",
+   "ratio": 58.7,
+   "articles": 323,
+   "human_articles": 5
+  },
+  {
+   "term": "the result is",
+   "kind": "ngram",
+   "ratio": 25.3,
+   "articles": 1431,
+   "human_articles": 56
+  },
+  {
+   "term": "has built its",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "layered on top",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "into a genuine",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "comes next the",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "second category",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "built its",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 156,
+   "human_articles": 1
+  },
+  {
+   "term": "honest answer",
+   "kind": "ngram",
+   "ratio": 180.0,
+   "articles": 90,
+   "human_articles": 0
+  },
+  {
+   "term": "built around",
+   "kind": "ngram",
+   "ratio": 36.1,
+   "articles": 667,
+   "human_articles": 18
+  },
+  {
+   "term": "what separates a",
+   "kind": "ngram",
+   "ratio": 178.0,
+   "articles": 89,
+   "human_articles": 0
+  },
+  {
+   "term": "practical terms",
+   "kind": "ngram",
+   "ratio": 79.6,
+   "articles": 199,
+   "human_articles": 2
+  },
+  {
+   "term": "single most effective",
+   "kind": "ngram",
+   "ratio": 176.0,
+   "articles": 88,
+   "human_articles": 0
+  },
+  {
+   "term": "in practical terms",
+   "kind": "ngram",
+   "ratio": 78.0,
+   "articles": 195,
+   "human_articles": 2
+  },
+  {
+   "term": "matters",
+   "kind": "ngram",
+   "ratio": 15.8,
+   "articles": 4152,
+   "human_articles": 263
+  },
+  {
+   "term": "its reputation on",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "substantial share of",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "the second category",
+   "kind": "ngram",
+   "ratio": 172.0,
+   "articles": 86,
+   "human_articles": 0
+  },
+  {
+   "term": "result is",
+   "kind": "ngram",
+   "ratio": 22.9,
+   "articles": 1502,
+   "human_articles": 65
+  },
+  {
+   "term": "that genuinely",
+   "kind": "ngram",
+   "ratio": 76.8,
+   "articles": 192,
+   "human_articles": 2
+  },
+  {
+   "term": "genuinely valuable",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "helps to understand",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "the takeaway is",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "refreshingly",
+   "kind": "ngram",
+   "ratio": 59.3,
+   "articles": 267,
+   "human_articles": 4
+  },
+  {
+   "term": "turns a",
+   "kind": "ngram",
+   "ratio": 48.1,
+   "articles": 361,
+   "human_articles": 7
+  },
+  {
+   "term": "matter more than",
+   "kind": "ngram",
+   "ratio": 96.7,
+   "articles": 145,
+   "human_articles": 1
+  },
+  {
+   "term": "practical benefit",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "meaningfully",
+   "kind": "ngram",
+   "ratio": 37.0,
+   "articles": 536,
+   "human_articles": 14
+  },
+  {
+   "term": "worth understanding",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 144,
+   "human_articles": 1
+  },
+  {
+   "term": "any single",
+   "kind": "ngram",
+   "ratio": 53.6,
+   "articles": 295,
+   "human_articles": 5
+  },
+  {
+   "term": "is genuinely useful",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "spent decades",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "the honest answer",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "mattered",
+   "kind": "ngram",
+   "ratio": 57.6,
+   "articles": 259,
+   "human_articles": 4
+  },
+  {
+   "term": "less like a",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 141,
+   "human_articles": 1
+  },
+  {
+   "term": "removes a",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 141,
+   "human_articles": 1
+  },
+  {
+   "term": "its own sake",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "matters because it",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "that arrives",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "it's the kind",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "enormously for",
+   "kind": "ngram",
+   "ratio": 164.0,
+   "articles": 82,
+   "human_articles": 0
+  },
+  {
+   "term": "was straightforward",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "clearest",
+   "kind": "ngram",
+   "ratio": 48.3,
+   "articles": 314,
+   "human_articles": 6
+  },
+  {
+   "term": "rather than merely",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 138,
+   "human_articles": 1
+  },
+  {
+   "term": "and a genuine",
+   "kind": "ngram",
+   "ratio": 160.0,
+   "articles": 80,
+   "human_articles": 0
+  },
+  {
+   "term": "extends well",
+   "kind": "ngram",
+   "ratio": 160.0,
+   "articles": 80,
+   "human_articles": 0
+  },
+  {
+   "term": "sits a",
+   "kind": "ngram",
+   "ratio": 91.3,
+   "articles": 137,
+   "human_articles": 1
+  },
+  {
+   "term": "with genuine",
+   "kind": "ngram",
+   "ratio": 62.0,
+   "articles": 217,
+   "human_articles": 3
+  },
+  {
+   "term": "deliberate",
+   "kind": "ngram",
+   "ratio": 28.5,
+   "articles": 755,
+   "human_articles": 26
+  },
+  {
+   "term": "taken together the",
+   "kind": "ngram",
+   "ratio": 90.7,
+   "articles": 136,
+   "human_articles": 1
+  },
+  {
+   "term": "article walks",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "this article walks",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "article walks through",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "its keep",
+   "kind": "ngram",
+   "ratio": 158.0,
+   "articles": 79,
+   "human_articles": 0
+  },
+  {
+   "term": "which is exactly",
+   "kind": "ngram",
+   "ratio": 42.2,
+   "articles": 359,
+   "human_articles": 8
+  },
+  {
+   "term": "payoff",
+   "kind": "ngram",
+   "ratio": 33.7,
+   "articles": 522,
+   "human_articles": 15
+  },
+  {
+   "term": "has quietly",
+   "kind": "ngram",
+   "ratio": 70.4,
+   "articles": 176,
+   "human_articles": 2
+  },
+  {
+   "term": "is precisely why",
+   "kind": "ngram",
+   "ratio": 70.4,
+   "articles": 176,
+   "human_articles": 2
+  },
+  {
+   "term": "the payoff",
+   "kind": "ngram",
+   "ratio": 43.9,
+   "articles": 329,
+   "human_articles": 7
+  },
+  {
+   "term": "and the practical",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "here's a closer",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "consistently shows",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "what began as",
+   "kind": "ngram",
+   "ratio": 87.3,
+   "articles": 131,
+   "human_articles": 1
+  },
+  {
+   "term": "less like",
+   "kind": "ngram",
+   "ratio": 53.1,
+   "articles": 239,
+   "human_articles": 4
+  },
+  {
+   "term": "reflects a",
+   "kind": "ngram",
+   "ratio": 39.1,
+   "articles": 371,
+   "human_articles": 9
+  },
+  {
+   "term": "that equation",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "that is genuinely",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "the platform's",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "it rewards",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "is tempting",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "is what turns",
+   "kind": "ngram",
+   "ratio": 85.3,
+   "articles": 128,
+   "human_articles": 1
+  },
+  {
+   "term": "built around a",
+   "kind": "ngram",
+   "ratio": 84.7,
+   "articles": 127,
+   "human_articles": 1
+  },
+  {
+   "term": "not merely a",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "which matters enormously",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "there's a particular",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "what remains is",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "as an afterthought",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "in practice that",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "can be genuinely",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "matters for",
+   "kind": "ngram",
+   "ratio": 41.3,
+   "articles": 310,
+   "human_articles": 7
+  },
+  {
+   "term": "well beyond",
+   "kind": "ngram",
+   "ratio": 31.3,
+   "articles": 485,
+   "human_articles": 15
+  },
+  {
+   "term": "be genuinely",
+   "kind": "ngram",
+   "ratio": 82.7,
+   "articles": 124,
+   "human_articles": 1
+  },
+  {
+   "term": "as important is",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "the through line",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "carry real",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "the goal isn't",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "earns its keep",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "is the single",
+   "kind": "ngram",
+   "ratio": 32.7,
+   "articles": 442,
+   "human_articles": 13
+  },
+  {
+   "term": "a modest",
+   "kind": "ngram",
+   "ratio": 31.0,
+   "articles": 481,
+   "human_articles": 15
+  },
+  {
+   "term": "matters just",
+   "kind": "ngram",
+   "ratio": 82.0,
+   "articles": 123,
+   "human_articles": 1
+  },
+  {
+   "term": "matters just as",
+   "kind": "ngram",
+   "ratio": 82.0,
+   "articles": 123,
+   "human_articles": 1
+  },
+  {
+   "term": "the clearest",
+   "kind": "ngram",
+   "ratio": 43.1,
+   "articles": 280,
+   "human_articles": 6
+  },
+  {
+   "term": "rather than simply",
+   "kind": "ngram",
+   "ratio": 40.5,
+   "articles": 304,
+   "human_articles": 7
+  },
+  {
+   "term": "it signals that",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "matters enormously for",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "matters enormously in",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "together these",
+   "kind": "ngram",
+   "ratio": 30.0,
+   "articles": 495,
+   "human_articles": 16
+  },
+  {
+   "term": "is a practical",
+   "kind": "ngram",
+   "ratio": 45.5,
+   "articles": 250,
+   "human_articles": 5
+  },
+  {
+   "term": "defensible",
+   "kind": "ngram",
+   "ratio": 63.6,
+   "articles": 159,
+   "human_articles": 2
+  },
+  {
+   "term": "walks through what",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "precisely because it",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "that turns a",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "close that gap",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "have quietly",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "most people realize",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "modest",
+   "kind": "ngram",
+   "ratio": 21.3,
+   "articles": 950,
+   "human_articles": 44
+  },
+  {
+   "term": "which is precisely",
+   "kind": "ngram",
+   "ratio": 54.3,
+   "articles": 190,
+   "human_articles": 3
+  },
+  {
+   "term": "deserves attention",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "than people expect",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "matters far",
+   "kind": "ngram",
+   "ratio": 138.0,
+   "articles": 69,
+   "human_articles": 0
+  },
+  {
+   "term": "unmistakable",
+   "kind": "ngram",
+   "ratio": 53.7,
+   "articles": 188,
+   "human_articles": 3
+  },
+  {
+   "term": "in practical",
+   "kind": "ngram",
+   "ratio": 48.0,
+   "articles": 216,
+   "human_articles": 4
+  },
+  {
+   "term": "rather than",
+   "kind": "ngram",
+   "ratio": 10.9,
+   "articles": 6079,
+   "human_articles": 558
+  },
+  {
+   "term": "precisely",
+   "kind": "ngram",
+   "ratio": 18.7,
+   "articles": 1190,
+   "human_articles": 63
+  },
+  {
+   "term": "extends well beyond",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "quietly become one",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "the alternative is",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "that shift",
+   "kind": "ngram",
+   "ratio": 43.6,
+   "articles": 240,
+   "human_articles": 5
+  },
+  {
+   "term": "the honest",
+   "kind": "ngram",
+   "ratio": 43.6,
+   "articles": 240,
+   "human_articles": 5
+  },
+  {
+   "term": "deceptively simple",
+   "kind": "ngram",
+   "ratio": 77.3,
+   "articles": 116,
+   "human_articles": 1
+  },
+  {
+   "term": "stops being a",
+   "kind": "ngram",
+   "ratio": 77.3,
+   "articles": 116,
+   "human_articles": 1
+  },
+  {
+   "term": "matter more",
+   "kind": "ngram",
+   "ratio": 52.6,
+   "articles": 184,
+   "human_articles": 3
+  },
+  {
+   "term": "precisely why",
+   "kind": "ngram",
+   "ratio": 52.6,
+   "articles": 184,
+   "human_articles": 3
+  },
+  {
+   "term": "straightforward",
+   "kind": "ngram",
+   "ratio": 15.1,
+   "articles": 2002,
+   "human_articles": 132
+  },
+  {
+   "term": "carries",
+   "kind": "ngram",
+   "ratio": 16.8,
+   "articles": 1487,
+   "human_articles": 88
+  },
+  {
+   "term": "practical effect",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "the encouraging",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "plain language",
+   "kind": "ngram",
+   "ratio": 51.4,
+   "articles": 180,
+   "human_articles": 3
+  },
+  {
+   "term": "it is genuinely",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "that scale",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "is refreshingly simple",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "but genuinely",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "actually matters",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "it is tempting",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "arrive with",
+   "kind": "ngram",
+   "ratio": 59.6,
+   "articles": 149,
+   "human_articles": 2
+  },
+  {
+   "term": "can meaningfully",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 113,
+   "human_articles": 1
+  },
+  {
+   "term": "of the clearest",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 113,
+   "human_articles": 1
+  },
+  {
+   "term": "quietly become",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 113,
+   "human_articles": 1
+  },
+  {
+   "term": "the bottom line",
+   "kind": "ngram",
+   "ratio": 18.3,
+   "articles": 1109,
+   "human_articles": 60
+  },
+  {
+   "term": "precisely what",
+   "kind": "ngram",
+   "ratio": 45.8,
+   "articles": 206,
+   "human_articles": 4
+  },
+  {
+   "term": "the unglamorous",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "is tempting to",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "signals that the",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "deserves special",
+   "kind": "ngram",
+   "ratio": 130.0,
+   "articles": 65,
+   "human_articles": 0
+  },
+  {
+   "term": "matters as much",
+   "kind": "ngram",
+   "ratio": 74.0,
+   "articles": 111,
+   "human_articles": 1
+  },
+  {
+   "term": "distinction matters enormously",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "point rather",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "point rather than",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "than guessing",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "this matters more",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "far harder",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "signals that",
+   "kind": "ngram",
+   "ratio": 36.4,
+   "articles": 273,
+   "human_articles": 7
+  },
+  {
+   "term": "disappears",
+   "kind": "ngram",
+   "ratio": 30.8,
+   "articles": 354,
+   "human_articles": 11
+  },
+  {
+   "term": "comes next",
+   "kind": "ngram",
+   "ratio": 30.7,
+   "articles": 353,
+   "human_articles": 11
+  },
+  {
+   "term": "a meaningful",
+   "kind": "ngram",
+   "ratio": 19.5,
+   "articles": 849,
+   "human_articles": 43
+  },
+  {
+   "term": "leans on",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "carries an",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "meaningful share",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "crucially the",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "is enormously",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "deserves particular",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "translates directly",
+   "kind": "ngram",
+   "ratio": 72.0,
+   "articles": 108,
+   "human_articles": 1
+  },
+  {
+   "term": "reshaped",
+   "kind": "ngram",
+   "ratio": 44.0,
+   "articles": 198,
+   "human_articles": 4
+  },
+  {
+   "term": "genuinely good",
+   "kind": "ngram",
+   "ratio": 71.3,
+   "articles": 107,
+   "human_articles": 1
+  },
+  {
+   "term": "that is precisely",
+   "kind": "ngram",
+   "ratio": 71.3,
+   "articles": 107,
+   "human_articles": 1
+  },
+  {
+   "term": "in practice the",
+   "kind": "ngram",
+   "ratio": 71.3,
+   "articles": 107,
+   "human_articles": 1
+  },
+  {
+   "term": "what separates",
+   "kind": "ngram",
+   "ratio": 43.6,
+   "articles": 196,
+   "human_articles": 4
+  },
+  {
+   "term": "it functions as",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "framing is",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "for genuine",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "and it's worth",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "cannot match",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "than an afterthought",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "a meaningful share",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "the practical effect",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "takeaway is straightforward",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "friction",
+   "kind": "ngram",
+   "ratio": 19.7,
+   "articles": 779,
+   "human_articles": 39
+  },
+  {
+   "term": "a deliberate",
+   "kind": "ngram",
+   "ratio": 34.9,
+   "articles": 262,
+   "human_articles": 7
+  },
+  {
+   "term": "is deliberately",
+   "kind": "ngram",
+   "ratio": 70.0,
+   "articles": 105,
+   "human_articles": 1
+  },
+  {
+   "term": "payoff is",
+   "kind": "ngram",
+   "ratio": 55.2,
+   "articles": 138,
+   "human_articles": 2
+  },
+  {
+   "term": "matters as",
+   "kind": "ngram",
+   "ratio": 55.2,
+   "articles": 138,
+   "human_articles": 2
+  },
+  {
+   "term": "precisely the",
+   "kind": "ngram",
+   "ratio": 33.2,
+   "articles": 282,
+   "human_articles": 8
+  },
+  {
+   "term": "consistently report",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "consistently shows that",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "is exactly why",
+   "kind": "ngram",
+   "ratio": 47.4,
+   "articles": 166,
+   "human_articles": 3
+  },
+  {
+   "term": "exactly that",
+   "kind": "ngram",
+   "ratio": 30.5,
+   "articles": 320,
+   "human_articles": 10
+  },
+  {
+   "term": "what began",
+   "kind": "ngram",
+   "ratio": 54.8,
+   "articles": 137,
+   "human_articles": 2
+  },
+  {
+   "term": "costs nothing",
+   "kind": "ngram",
+   "ratio": 54.4,
+   "articles": 136,
+   "human_articles": 2
+  },
+  {
+   "term": "measurable",
+   "kind": "ngram",
+   "ratio": 21.1,
+   "articles": 623,
+   "human_articles": 29
+  },
+  {
+   "term": "is the practical",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "broader shift",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "that's the whole",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "for exactly this",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "translates directly into",
+   "kind": "ngram",
+   "ratio": 68.7,
+   "articles": 103,
+   "human_articles": 1
+  },
+  {
+   "term": "across dozens",
+   "kind": "ngram",
+   "ratio": 68.7,
+   "articles": 103,
+   "human_articles": 1
+  },
+  {
+   "term": "the overwhelming majority",
+   "kind": "ngram",
+   "ratio": 54.0,
+   "articles": 135,
+   "human_articles": 2
+  },
+  {
+   "term": "real work",
+   "kind": "ngram",
+   "ratio": 68.0,
+   "articles": 102,
+   "human_articles": 1
+  },
+  {
+   "term": "not merely",
+   "kind": "ngram",
+   "ratio": 30.9,
+   "articles": 294,
+   "human_articles": 9
+  },
+  {
+   "term": "sits at the",
+   "kind": "ngram",
+   "ratio": 35.7,
+   "articles": 232,
+   "human_articles": 6
+  },
+  {
+   "term": "none of this",
+   "kind": "ngram",
+   "ratio": 25.7,
+   "articles": 399,
+   "human_articles": 15
+  },
+  {
+   "term": "it shapes",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "carries weight",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "clear eyed",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "a market where",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "single most important",
+   "kind": "ngram",
+   "ratio": 41.3,
+   "articles": 186,
+   "human_articles": 4
+  },
+  {
+   "term": "precisely because",
+   "kind": "ngram",
+   "ratio": 35.5,
+   "articles": 231,
+   "human_articles": 6
+  },
+  {
+   "term": "rounds out the",
+   "kind": "ngram",
+   "ratio": 67.3,
+   "articles": 101,
+   "human_articles": 1
+  },
+  {
+   "term": "resist the urge",
+   "kind": "ngram",
+   "ratio": 40.9,
+   "articles": 184,
+   "human_articles": 4
+  },
+  {
+   "term": "at exactly the",
+   "kind": "ngram",
+   "ratio": 66.7,
+   "articles": 100,
+   "human_articles": 1
+  },
+  {
+   "term": "not simply",
+   "kind": "ngram",
+   "ratio": 23.1,
+   "articles": 473,
+   "human_articles": 20
+  },
+  {
+   "term": "crucially",
+   "kind": "ngram",
+   "ratio": 28.3,
+   "articles": 325,
+   "human_articles": 11
+  },
+  {
+   "term": "walks through",
+   "kind": "ngram",
+   "ratio": 33.2,
+   "articles": 249,
+   "human_articles": 7
+  },
+  {
+   "term": "arrives",
+   "kind": "ngram",
+   "ratio": 16.4,
+   "articles": 1006,
+   "human_articles": 61
+  },
+  {
+   "term": "it matters for",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "significant share",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than guessing",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "honest answer is",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "a significant share",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "across dozens of",
+   "kind": "ngram",
+   "ratio": 66.0,
+   "articles": 99,
+   "human_articles": 1
+  },
+  {
+   "term": "what comes next",
+   "kind": "ngram",
+   "ratio": 28.9,
+   "articles": 303,
+   "human_articles": 10
+  },
+  {
+   "term": "not optional",
+   "kind": "ngram",
+   "ratio": 44.6,
+   "articles": 156,
+   "human_articles": 3
+  },
+  {
+   "term": "the same logic",
+   "kind": "ngram",
+   "ratio": 65.3,
+   "articles": 98,
+   "human_articles": 1
+  },
+  {
+   "term": "a formality",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "precisely the point",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "often produces",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "a genuinely useful",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "it's genuinely",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "worth pausing",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "is worth understanding",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "deserves emphasis",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "is a deliberate",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "that foundation",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "fastest route to",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "never designed",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "is rarely a",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "meaningful share of",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "has practical",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "precisely what makes",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "far more",
+   "kind": "ngram",
+   "ratio": 13.5,
+   "articles": 1581,
+   "human_articles": 117
+  },
+  {
+   "term": "what actually",
+   "kind": "ngram",
+   "ratio": 32.4,
+   "articles": 243,
+   "human_articles": 7
+  },
+  {
+   "term": "rather than one",
+   "kind": "ngram",
+   "ratio": 51.2,
+   "articles": 128,
+   "human_articles": 2
+  },
+  {
+   "term": "lesson is",
+   "kind": "ngram",
+   "ratio": 64.7,
+   "articles": 97,
+   "human_articles": 1
+  },
+  {
+   "term": "follows is",
+   "kind": "ngram",
+   "ratio": 64.7,
+   "articles": 97,
+   "human_articles": 1
+  },
+  {
+   "term": "sharpens",
+   "kind": "ngram",
+   "ratio": 44.0,
+   "articles": 154,
+   "human_articles": 3
+  },
+  {
+   "term": "is precisely the",
+   "kind": "ngram",
+   "ratio": 43.7,
+   "articles": 153,
+   "human_articles": 3
+  },
+  {
+   "term": "the message from",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "a broader shift",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "goal is straightforward",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "far longer than",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "than chasing",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "and remarkably",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "what made the",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "that consistency",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 96,
+   "human_articles": 1
+  },
+  {
+   "term": "matter enormously",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 96,
+   "human_articles": 1
+  },
+  {
+   "term": "and more like",
+   "kind": "ngram",
+   "ratio": 33.7,
+   "articles": 219,
+   "human_articles": 6
+  },
+  {
+   "term": "removes",
+   "kind": "ngram",
+   "ratio": 16.8,
+   "articles": 815,
+   "human_articles": 48
+  },
+  {
+   "term": "rather than assuming",
+   "kind": "ngram",
+   "ratio": 63.3,
+   "articles": 95,
+   "human_articles": 1
+  },
+  {
+   "term": "than assuming",
+   "kind": "ngram",
+   "ratio": 63.3,
+   "articles": 95,
+   "human_articles": 1
+  },
+  {
+   "term": "worth knowing",
+   "kind": "ngram",
+   "ratio": 43.1,
+   "articles": 151,
+   "human_articles": 3
+  },
+  {
+   "term": "this matters because",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "the pairing",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "holds its shape",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "squarely at",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "with modest",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "a defined",
+   "kind": "ngram",
+   "ratio": 33.1,
+   "articles": 215,
+   "human_articles": 6
+  },
+  {
+   "term": "people expect",
+   "kind": "ngram",
+   "ratio": 42.6,
+   "articles": 149,
+   "human_articles": 3
+  },
+  {
+   "term": "for exactly",
+   "kind": "ngram",
+   "ratio": 49.2,
+   "articles": 123,
+   "human_articles": 2
+  },
+  {
+   "term": "the appeal is",
+   "kind": "ngram",
+   "ratio": 62.0,
+   "articles": 93,
+   "human_articles": 1
+  },
+  {
+   "term": "an industry where",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "that instinct",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "life rather",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "are precisely",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "that breadth",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "if you'd rather",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "life rather than",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "translate directly into",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "that never quite",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "single most valuable",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "even a modest",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "that's a meaningful",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "before you commit",
+   "kind": "ngram",
+   "ratio": 61.3,
+   "articles": 92,
+   "human_articles": 1
+  },
+  {
+   "term": "well chosen",
+   "kind": "ngram",
+   "ratio": 61.3,
+   "articles": 92,
+   "human_articles": 1
+  },
+  {
+   "term": "is not optional",
+   "kind": "ngram",
+   "ratio": 48.4,
+   "articles": 121,
+   "human_articles": 2
+  },
+  {
+   "term": "here's where",
+   "kind": "ngram",
+   "ratio": 48.4,
+   "articles": 121,
+   "human_articles": 2
+  },
+  {
+   "term": "remarkably",
+   "kind": "ngram",
+   "ratio": 19.3,
+   "articles": 532,
+   "human_articles": 27
+  },
+  {
+   "term": "is not simply",
+   "kind": "ngram",
+   "ratio": 34.5,
+   "articles": 190,
+   "human_articles": 5
+  },
+  {
+   "term": "twenty minutes",
+   "kind": "ngram",
+   "ratio": 32.2,
+   "articles": 209,
+   "human_articles": 6
+  },
+  {
+   "term": "than a single",
+   "kind": "ngram",
+   "ratio": 32.2,
+   "articles": 209,
+   "human_articles": 6
+  },
+  {
+   "term": "noticeably",
+   "kind": "ngram",
+   "ratio": 20.0,
+   "articles": 489,
+   "human_articles": 24
+  },
+  {
+   "term": "most visible",
+   "kind": "ngram",
+   "ratio": 41.4,
+   "articles": 145,
+   "human_articles": 3
+  },
+  {
+   "term": "is straightforward a",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "becomes genuinely",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "into genuine",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "practical terms that",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "practical result",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "you'll actually",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "the practical result",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "significant share of",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "ripple outward",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "carry weight",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "rhythm of",
+   "kind": "ngram",
+   "ratio": 41.1,
+   "articles": 144,
+   "human_articles": 3
+  },
+  {
+   "term": "the region's",
+   "kind": "ngram",
+   "ratio": 47.6,
+   "articles": 119,
+   "human_articles": 2
+  },
+  {
+   "term": "rather than waiting",
+   "kind": "ngram",
+   "ratio": 36.9,
+   "articles": 166,
+   "human_articles": 4
+  },
+  {
+   "term": "worth being",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 90,
+   "human_articles": 1
+  },
+  {
+   "term": "own sake",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 90,
+   "human_articles": 1
+  },
+  {
+   "term": "that treat",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 90,
+   "human_articles": 1
+  },
+  {
+   "term": "rather than relying",
+   "kind": "ngram",
+   "ratio": 31.7,
+   "articles": 206,
+   "human_articles": 6
+  },
+  {
+   "term": "something closer",
+   "kind": "ngram",
+   "ratio": 47.2,
+   "articles": 118,
+   "human_articles": 2
+  },
+  {
+   "term": "something closer to",
+   "kind": "ngram",
+   "ratio": 47.2,
+   "articles": 118,
+   "human_articles": 2
+  },
+  {
+   "term": "what remains",
+   "kind": "ngram",
+   "ratio": 40.6,
+   "articles": 142,
+   "human_articles": 3
+  },
+  {
+   "term": "and it isn't",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than generic",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "a defensible",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "belongs firmly",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "logic is straightforward",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "process rather than",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "process rather",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "the calculus",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "everything that follows",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "far longer",
+   "kind": "ngram",
+   "ratio": 59.3,
+   "articles": 89,
+   "human_articles": 1
+  },
+  {
+   "term": "in plain language",
+   "kind": "ngram",
+   "ratio": 59.3,
+   "articles": 89,
+   "human_articles": 1
+  },
+  {
+   "term": "is substantial",
+   "kind": "ngram",
+   "ratio": 59.3,
+   "articles": 89,
+   "human_articles": 1
+  },
+  {
+   "term": "is a closer",
+   "kind": "ngram",
+   "ratio": 59.3,
+   "articles": 89,
+   "human_articles": 1
+  },
+  {
+   "term": "actually does",
+   "kind": "ngram",
+   "ratio": 36.2,
+   "articles": 163,
+   "human_articles": 4
+  },
+  {
+   "term": "an afterthought",
+   "kind": "ngram",
+   "ratio": 29.5,
+   "articles": 221,
+   "human_articles": 7
+  },
+  {
+   "term": "whether that is",
+   "kind": "ngram",
+   "ratio": 46.4,
+   "articles": 116,
+   "human_articles": 2
+  },
+  {
+   "term": "and quietly",
+   "kind": "ngram",
+   "ratio": 40.0,
+   "articles": 140,
+   "human_articles": 3
+  },
+  {
+   "term": "bottom line the",
+   "kind": "ngram",
+   "ratio": 40.0,
+   "articles": 140,
+   "human_articles": 3
+  },
+  {
+   "term": "cleanly",
+   "kind": "ngram",
+   "ratio": 25.8,
+   "articles": 271,
+   "human_articles": 10
+  },
+  {
+   "term": "two things at",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "taking seriously",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "changes what",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "research consistently shows",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "carries real weight",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "this matters for",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "the distinction matters",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "arrives the",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "solves that",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "in rather",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "to close that",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "in rather than",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than asking",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "it removes the",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "discipline that",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "is straightforward if",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "than merely",
+   "kind": "ngram",
+   "ratio": 39.7,
+   "articles": 139,
+   "human_articles": 3
+  },
+  {
+   "term": "leans",
+   "kind": "ngram",
+   "ratio": 25.5,
+   "articles": 268,
+   "human_articles": 10
+  },
+  {
+   "term": "work beautifully",
+   "kind": "ngram",
+   "ratio": 45.6,
+   "articles": 114,
+   "human_articles": 2
+  },
+  {
+   "term": "a reminder that",
+   "kind": "ngram",
+   "ratio": 26.4,
+   "articles": 251,
+   "human_articles": 9
+  },
+  {
+   "term": "well beyond the",
+   "kind": "ngram",
+   "ratio": 35.3,
+   "articles": 159,
+   "human_articles": 4
+  },
+  {
+   "term": "across every",
+   "kind": "ngram",
+   "ratio": 28.8,
+   "articles": 216,
+   "human_articles": 7
+  },
+  {
+   "term": "most persistent",
+   "kind": "ngram",
+   "ratio": 57.3,
+   "articles": 86,
+   "human_articles": 1
+  },
+  {
+   "term": "research consistently",
+   "kind": "ngram",
+   "ratio": 57.3,
+   "articles": 86,
+   "human_articles": 1
+  },
+  {
+   "term": "actually looks",
+   "kind": "ngram",
+   "ratio": 57.3,
+   "articles": 86,
+   "human_articles": 1
+  },
+  {
+   "term": "that single",
+   "kind": "ngram",
+   "ratio": 28.7,
+   "articles": 215,
+   "human_articles": 7
+  },
+  {
+   "term": "in practice",
+   "kind": "ngram",
+   "ratio": 15.1,
+   "articles": 763,
+   "human_articles": 50
+  },
+  {
+   "term": "ask whether",
+   "kind": "ngram",
+   "ratio": 45.2,
+   "articles": 113,
+   "human_articles": 2
+  },
+  {
+   "term": "rather than chasing",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "well run",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "that's genuinely",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "matters because the",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "not primarily",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "often the difference",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "the practical benefit",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "it's the one",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "as importantly the",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "who arrive",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "than almost anything",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "rare combination",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "trade off",
+   "kind": "ngram",
+   "ratio": 24.3,
+   "articles": 280,
+   "human_articles": 11
+  },
+  {
+   "term": "and genuine",
+   "kind": "ngram",
+   "ratio": 30.2,
+   "articles": 196,
+   "human_articles": 6
+  },
+  {
+   "term": "and crucially",
+   "kind": "ngram",
+   "ratio": 44.8,
+   "articles": 112,
+   "human_articles": 2
+  },
+  {
+   "term": "through line",
+   "kind": "ngram",
+   "ratio": 56.7,
+   "articles": 85,
+   "human_articles": 1
+  },
+  {
+   "term": "the trade off",
+   "kind": "ngram",
+   "ratio": 32.0,
+   "articles": 176,
+   "human_articles": 5
+  },
+  {
+   "term": "considerably",
+   "kind": "ngram",
+   "ratio": 15.1,
+   "articles": 731,
+   "human_articles": 48
+  },
+  {
+   "term": "far easier",
+   "kind": "ngram",
+   "ratio": 25.8,
+   "articles": 245,
+   "human_articles": 9
+  },
+  {
+   "term": "the payoff is",
+   "kind": "ngram",
+   "ratio": 44.4,
+   "articles": 111,
+   "human_articles": 2
+  },
+  {
+   "term": "stops feeling",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "honest about the",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "ninety seconds",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "the lesson is",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "every extra",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "feels genuinely",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "highest leverage",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "a deceptively",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "than requiring",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "usually comes down",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than requiring",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "is modest",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "a documented",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "plain terms",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "treating it as",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "in plain terms",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "can genuinely",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "that follows",
+   "kind": "ngram",
+   "ratio": 27.9,
+   "articles": 209,
+   "human_articles": 7
+  },
+  {
+   "term": "than relying",
+   "kind": "ngram",
+   "ratio": 27.9,
+   "articles": 209,
+   "human_articles": 7
+  },
+  {
+   "term": "is far more",
+   "kind": "ngram",
+   "ratio": 22.4,
+   "articles": 303,
+   "human_articles": 13
+  },
+  {
+   "term": "the single",
+   "kind": "ngram",
+   "ratio": 12.9,
+   "articles": 1039,
+   "human_articles": 80
+  },
+  {
+   "term": "a straightforward",
+   "kind": "ngram",
+   "ratio": 20.1,
+   "articles": 371,
+   "human_articles": 18
+  },
+  {
+   "term": "the path forward",
+   "kind": "ngram",
+   "ratio": 55.3,
+   "articles": 83,
+   "human_articles": 1
+  },
+  {
+   "term": "shapes how",
+   "kind": "ngram",
+   "ratio": 55.3,
+   "articles": 83,
+   "human_articles": 1
+  },
+  {
+   "term": "at exactly",
+   "kind": "ngram",
+   "ratio": 43.6,
+   "articles": 109,
+   "human_articles": 2
+  },
+  {
+   "term": "most practical",
+   "kind": "ngram",
+   "ratio": 33.8,
+   "articles": 152,
+   "human_articles": 4
+  },
+  {
+   "term": "across an entire",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "this distinction matters",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "practical result is",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "all influence",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "whether that's a",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "belongs firmly in",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "squarely in",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  }
+ ]
+}

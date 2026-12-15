@@ -1,0 +1,15 @@
+# Project settings for hpl, found by walking up from the linted file.
+glossary:
+  code_names:
+    fastpath: the cached renderer
+    nbins: null
+  terms: [p95, cold start, warm pool]
+  symbols: [k]
+  known_acronyms: []
+notation:
+  - forbid: 'T\(n,\s*k\)'
+    use: 'T(k,n)'
+reserved:
+  - symbol: '\lambda'
+    means: the arrival rate
+    conflicts: ['\\lambda\s*=\s*\(']     # lambda set to a tuple of parameters

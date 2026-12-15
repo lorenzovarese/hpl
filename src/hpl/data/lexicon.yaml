@@ -1,0 +1,111 @@
+# Single-word vocabulary rules, matched on spaCy lemma + POS.
+#   replace: auto-fix (inflected to the original tag); null = flag only
+#   suggest: alternatives shown in the report
+#   except:  regexes on the lower-cased sentence; a match skips the token
+#   conf:    fix confidence (fixes below 0.8 are not applied by `fix --safe`)
+# Source: the HPL prompt's vocabulary section. Fixes are conservative: words
+# with common literal or technical senses are flag-only.
+
+# ----------------------------------------------------------------- B1 verbs
+- {rule: B1, lemma: delve, pos: [VERB], replace: dig into, suggest: dig into / examine}
+- {rule: B1, lemma: leverage, pos: [VERB], replace: use, suggest: use / rely on, except: ['financial leverage', 'leveraged (buyout|loan|etf)']}
+- {rule: B1, lemma: utilize, pos: [VERB], replace: use}
+- {rule: B1, lemma: utilise, pos: [VERB], replace: use}
+- {rule: B1, lemma: facilitate, pos: [VERB], replace: help, suggest: help / enable, conf: 0.7}
+- {rule: B1, lemma: bolster, pos: [VERB], replace: strengthen, suggest: strengthen / support}
+- {rule: B1, lemma: showcase, pos: [VERB], replace: show, suggest: show / display}
+- {rule: B1, lemma: garner, pos: [VERB], replace: earn, suggest: earn / attract, conf: 0.7}
+- {rule: B1, lemma: foster, pos: [VERB], replace: encourage, suggest: encourage / build, except: ['foster (care|parent|home|child|famil)']}
+- {rule: B1, lemma: enhance, pos: [VERB], replace: improve, suggest: improve / boost, except: ['enhanced (interrogation|oil recovery)', 'contrast.enhanced']}
+- {rule: B1, lemma: elucidate, pos: [VERB], replace: explain}
+- {rule: B1, lemma: revolutionize, pos: [VERB], replace: change, suggest: change / reshape, conf: 0.7}
+- {rule: B1, lemma: synergize, pos: [VERB], replace: combine}
+- {rule: B1, lemma: underscore, pos: [VERB], replace: show, suggest: show / point to}
+- {rule: B1, lemma: navigate, pos: [VERB], replace: null, suggest: work through / handle (literal navigation is fine)}
+- {rule: B1, lemma: streamline, pos: [VERB], replace: simplify, suggest: simplify / tighten, conf: 0.7}
+- {rule: B1, lemma: endeavor, pos: [VERB], replace: try}
+- {rule: B1, lemma: endeavour, pos: [VERB], replace: try}
+- {rule: B1, lemma: optimize, pos: [VERB], replace: null, suggest: improve / fine-tune (keep in maths and engineering)}
+- {rule: B1, lemma: spearhead, pos: [VERB], replace: lead}
+- {rule: B1, lemma: catalyze, pos: [VERB], replace: null, suggest: trigger / spark (keep in chemistry)}
+- {rule: B1, lemma: incentivize, pos: [VERB], replace: encourage, suggest: encourage / reward, conf: 0.7}
+- {rule: B1, lemma: operationalize, pos: [VERB], replace: null, suggest: put into practice}
+- {rule: B1, lemma: conceptualize, pos: [VERB], replace: null, suggest: think through / frame}
+- {rule: B1, lemma: harness, pos: [VERB], replace: use, suggest: use / tap / draw on}
+- {rule: B1, lemma: illuminate, pos: [VERB], replace: null, suggest: explain / show (literal light is fine)}
+- {rule: B1, lemma: refine, pos: [VERB], replace: null, suggest: improve / tweak (keep for oil, sugar, estimates)}
+- {rule: B1, lemma: surpass, pos: [VERB], replace: beat, suggest: beat / exceed, conf: 0.7}
+- {rule: B1, lemma: nestle, pos: [VERB], replace: null, suggest: sits / stands / is}
+- {rule: B1, lemma: resonate, pos: [VERB], replace: null, suggest: land / stick / ring true (physics is fine)}
+- {rule: B1, lemma: unlock, pos: [VERB], replace: null, suggest: open up / make possible (doors are fine)}
+- {rule: B1, lemma: unleash, pos: [VERB], replace: null, suggest: release / set off}
+- {rule: B1, lemma: embark, pos: [VERB], replace: null, suggest: start / begin}
+- {rule: B1, lemma: empower, pos: [VERB], replace: null, suggest: let / enable / help}
+- {rule: B1, lemma: elevate, pos: [VERB], replace: null, suggest: raise / improve (flag only for 'elevate your X')}
+
+# ------------------------------------------------------------ B2 adjectives
+- {rule: B2, lemma: robust, pos: [ADJ], replace: strong, suggest: strong / solid, except: ['robust (estimat|regression|statistic|standard error|optimi|control|covariance|test|inference|loss|stabilit)', 'robustness']}
+- {rule: B2, lemma: cutting-edge, pos: [ADJ, NOUN], replace: null, suggest: new / advanced (or cut)}
+- {rule: B2, lemma: innovative, pos: [ADJ], replace: null, suggest: new / creative (or cut)}
+- {rule: B2, lemma: seamless, pos: [ADJ], replace: smooth, suggest: smooth / easy}
+- {rule: B2, lemma: seamlessly, pos: [ADV], replace: smoothly}
+- {rule: B2, lemma: pivotal, pos: [ADJ], replace: key, suggest: key / central, except: ['pivotal role']}
+- {rule: B2, lemma: transformative, pos: [ADJ], replace: null, suggest: significant (or cut)}
+- {rule: B2, lemma: game-changing, pos: [ADJ], replace: null, suggest: significant (or cut)}
+- {rule: B2, lemma: crucial, pos: [ADJ], replace: important, suggest: important / essential, except: ['crucial role']}
+- {rule: B2, lemma: crucially, pos: [ADV], replace: null, suggest: cut}
+- {rule: B2, lemma: holistic, pos: [ADJ], replace: null, suggest: complete / integrated}
+- {rule: B2, lemma: groundbreaking, pos: [ADJ], replace: null, suggest: new / first (or say why)}
+- {rule: B2, lemma: unparalleled, pos: [ADJ], replace: null, suggest: rare / exceptional (or cut)}
+- {rule: B2, lemma: renowned, pos: [ADJ, VERB], replace: well-known, suggest: well-known / respected, conf: 0.7}
+- {rule: B2, lemma: comprehensive, pos: [ADJ], replace: null, suggest: full / thorough, except: ['comprehensive (exam|school|insurance|coverage)']}
+- {rule: B2, lemma: multifaceted, pos: [ADJ], replace: complex, suggest: complex / layered}
+- {rule: B2, lemma: noteworthy, pos: [ADJ], replace: null, suggest: worth noting}
+- {rule: B2, lemma: meticulous, pos: [ADJ], replace: careful, suggest: careful / detailed}
+- {rule: B2, lemma: meticulously, pos: [ADV], replace: carefully}
+- {rule: B2, lemma: intricate, pos: [ADJ], replace: complex, suggest: complex / detailed, conf: 0.7}
+- {rule: B2, lemma: commendable, pos: [ADJ], replace: null, suggest: impressive / good}
+- {rule: B2, lemma: paramount, pos: [ADJ], replace: essential, suggest: essential / most important, except: ['paramount pictures']}
+- {rule: B2, lemma: compelling, pos: [ADJ], replace: null, suggest: convincing / strong}
+- {rule: B2, lemma: invaluable, pos: [ADJ], replace: null, suggest: valuable / a big help}
+- {rule: B2, lemma: unwavering, pos: [ADJ], replace: steady, suggest: steady / firm}
+- {rule: B2, lemma: ever-evolving, pos: [ADJ, VERB, NOUN], replace: null, suggest: changing (or cut)}
+- {rule: B2, lemma: palpable, pos: [ADJ], replace: null, suggest: name what people could see or hear}
+- {rule: B2, lemma: unspoken, pos: [ADJ], replace: null, suggest: say what was left unsaid, or cut}
+- {rule: B2, lemma: dependable, pos: [ADJ], replace: null, suggest: reliable, or say what it does every time (Graphite: 23x in Opus 5.5)}
+
+# ----------------------------------------------------------------- B3 nouns
+- {rule: B3, lemma: realm, pos: [NOUN], replace: area, suggest: area / field}
+- {rule: B3, lemma: tapestry, pos: [NOUN], replace: null, suggest: mix / blend}
+- {rule: B3, lemma: landscape, pos: [NOUN], replace: null, suggest: field / scene (when metaphorical)}
+- {rule: B3, lemma: synergy, pos: [NOUN], replace: null, suggest: cooperation}
+- {rule: B3, lemma: paradigm, pos: [NOUN], replace: null, suggest: model / approach (keep 'programming paradigm')}
+- {rule: B3, lemma: cornerstone, pos: [NOUN], replace: foundation, suggest: foundation / basis}
+- {rule: B3, lemma: linchpin, pos: [NOUN], replace: key part}
+- {rule: B3, lemma: testament, pos: [NOUN], replace: null, suggest: proof / sign, except: ['old testament', 'new testament', 'last will and testament']}
+- {rule: B3, lemma: plethora, pos: [NOUN], replace: null, suggest: plenty / many}
+- {rule: B3, lemma: myriad, pos: [NOUN, ADJ], replace: null, suggest: many / countless}
+- {rule: B3, lemma: mosaic, pos: [NOUN], replace: null, suggest: mix / patchwork (tiles are fine)}
+- {rule: B3, lemma: symphony, pos: [NOUN], replace: null, suggest: combination (orchestras are fine)}
+- {rule: B3, lemma: labyrinth, pos: [NOUN], replace: null, suggest: maze / tangle}
+- {rule: B3, lemma: cacophony, pos: [NOUN], replace: null, suggest: noise / din}
+- {rule: B3, lemma: kaleidoscope, pos: [NOUN], replace: null, suggest: shifting mix}
+- {rule: B3, lemma: odyssey, pos: [NOUN], replace: null, suggest: journey / long haul}
+- {rule: B3, lemma: beacon, pos: [NOUN], replace: null, suggest: example / signal (when metaphorical)}
+- {rule: B3, lemma: bedrock, pos: [NOUN], replace: null, suggest: foundation / basis (when metaphorical)}
+- {rule: B3, lemma: crucible, pos: [NOUN], replace: null, suggest: test / proving ground (when metaphorical)}
+- {rule: B3, lemma: camaraderie, pos: [NOUN], replace: null, suggest: friendship / the way they worked together}
+- {rule: B3, lemma: unease, pos: [NOUN], replace: null, suggest: worry / nerves}
+
+# --------------------------------------------------------------- B9 intensifiers
+- {rule: B9, lemma: significantly, pos: [ADV], replace: null, suggest: cut, or give the figure}
+- {rule: B9, lemma: effectively, pos: [ADV], replace: null, suggest: cut, or give the figure}
+- {rule: B9, lemma: incredibly, pos: [ADV], replace: null, suggest: cut}
+- {rule: B9, lemma: remarkably, pos: [ADV], replace: null, suggest: cut}
+- {rule: B9, lemma: profoundly, pos: [ADV], replace: null, suggest: cut}
+
+# --------------------------------------------------------------- F9 brochure
+- {rule: F9, lemma: vibrant, pos: [ADJ], replace: null, suggest: state what is there}
+- {rule: F9, lemma: bustling, pos: [ADJ, VERB], replace: null, suggest: busy, or say what is happening}
+- {rule: F9, lemma: breathtaking, pos: [ADJ], replace: null, suggest: describe the view}
+- {rule: F9, lemma: picturesque, pos: [ADJ], replace: null, suggest: describe it}

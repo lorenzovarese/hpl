@@ -1,0 +1,3511 @@
+{
+ "model": "gpt5",
+ "name": "GPT-5",
+ "source": "graphite",
+ "citation": "Graphite, \"AI Tells\" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells",
+ "source_short": "Graphite AI Tells 2026 (7997 training topics, article rewrites)",
+ "split": "training topics: sha1(url) % 5 != 0",
+ "n_tells": 500,
+ "tells": [
+  {
+   "term": "with clarity",
+   "kind": "ngram",
+   "ratio": 394.0,
+   "articles": 197,
+   "human_articles": 0
+  },
+  {
+   "term": "practical guide",
+   "kind": "ngram",
+   "ratio": 376.0,
+   "articles": 188,
+   "human_articles": 0
+  },
+  {
+   "term": "underscores a",
+   "kind": "ngram",
+   "ratio": 376.0,
+   "articles": 188,
+   "human_articles": 0
+  },
+  {
+   "term": "result is a",
+   "kind": "ngram",
+   "ratio": 73.4,
+   "articles": 1211,
+   "human_articles": 16
+  },
+  {
+   "term": "a practical guide",
+   "kind": "ngram",
+   "ratio": 352.0,
+   "articles": 176,
+   "human_articles": 0
+  },
+  {
+   "term": "why it matters",
+   "kind": "ngram",
+   "ratio": 103.6,
+   "articles": 570,
+   "human_articles": 5
+  },
+  {
+   "term": "underscores",
+   "kind": "ngram",
+   "ratio": 56.7,
+   "articles": 822,
+   "human_articles": 14
+  },
+  {
+   "term": "reframes",
+   "kind": "ngram",
+   "ratio": 248.0,
+   "articles": 124,
+   "human_articles": 0
+  },
+  {
+   "term": "the result is",
+   "kind": "ngram",
+   "ratio": 32.8,
+   "articles": 1855,
+   "human_articles": 56
+  },
+  {
+   "term": "builds trust and",
+   "kind": "ngram",
+   "ratio": 234.0,
+   "articles": 117,
+   "human_articles": 0
+  },
+  {
+   "term": "practical steps",
+   "kind": "ngram",
+   "ratio": 72.5,
+   "articles": 399,
+   "human_articles": 5
+  },
+  {
+   "term": "in practice that",
+   "kind": "ngram",
+   "ratio": 222.0,
+   "articles": 111,
+   "human_articles": 0
+  },
+  {
+   "term": "common pitfalls",
+   "kind": "ngram",
+   "ratio": 76.9,
+   "articles": 346,
+   "human_articles": 4
+  },
+  {
+   "term": "result is",
+   "kind": "ngram",
+   "ratio": 28.8,
+   "articles": 1888,
+   "human_articles": 65
+  },
+  {
+   "term": "common pitfalls to",
+   "kind": "ngram",
+   "ratio": 220.0,
+   "articles": 110,
+   "human_articles": 0
+  },
+  {
+   "term": "practical guide to",
+   "kind": "ngram",
+   "ratio": 218.0,
+   "articles": 109,
+   "human_articles": 0
+  },
+  {
+   "term": "the path forward",
+   "kind": "ngram",
+   "ratio": 124.7,
+   "articles": 187,
+   "human_articles": 1
+  },
+  {
+   "term": "a practical",
+   "kind": "ngram",
+   "ratio": 34.8,
+   "articles": 1132,
+   "human_articles": 32
+  },
+  {
+   "term": "this matters",
+   "kind": "ngram",
+   "ratio": 80.9,
+   "articles": 283,
+   "human_articles": 3
+  },
+  {
+   "term": "builds trust",
+   "kind": "ngram",
+   "ratio": 80.0,
+   "articles": 280,
+   "human_articles": 3
+  },
+  {
+   "term": "why this matters",
+   "kind": "ngram",
+   "ratio": 90.8,
+   "articles": 227,
+   "human_articles": 2
+  },
+  {
+   "term": "is straightforward",
+   "kind": "ngram",
+   "ratio": 52.2,
+   "articles": 444,
+   "human_articles": 8
+  },
+  {
+   "term": "where needed",
+   "kind": "ngram",
+   "ratio": 194.0,
+   "articles": 97,
+   "human_articles": 0
+  },
+  {
+   "term": "plain language",
+   "kind": "ngram",
+   "ratio": 74.9,
+   "articles": 262,
+   "human_articles": 3
+  },
+  {
+   "term": "trade offs",
+   "kind": "ngram",
+   "ratio": 60.7,
+   "articles": 334,
+   "human_articles": 5
+  },
+  {
+   "term": "with clear",
+   "kind": "ngram",
+   "ratio": 38.8,
+   "articles": 679,
+   "human_articles": 17
+  },
+  {
+   "term": "across regions",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "underscores how",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "it matters for",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "anchors the",
+   "kind": "ngram",
+   "ratio": 188.0,
+   "articles": 94,
+   "human_articles": 0
+  },
+  {
+   "term": "repeatable",
+   "kind": "ngram",
+   "ratio": 48.0,
+   "articles": 456,
+   "human_articles": 9
+  },
+  {
+   "term": "that translate",
+   "kind": "ngram",
+   "ratio": 186.0,
+   "articles": 93,
+   "human_articles": 0
+  },
+  {
+   "term": "the bottom line",
+   "kind": "ngram",
+   "ratio": 25.1,
+   "articles": 1519,
+   "human_articles": 60
+  },
+  {
+   "term": "matters for",
+   "kind": "ngram",
+   "ratio": 52.0,
+   "articles": 390,
+   "human_articles": 7
+  },
+  {
+   "term": "this matters for",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "without losing the",
+   "kind": "ngram",
+   "ratio": 182.0,
+   "articles": 91,
+   "human_articles": 0
+  },
+  {
+   "term": "overview a",
+   "kind": "ngram",
+   "ratio": 180.0,
+   "articles": 90,
+   "human_articles": 0
+  },
+  {
+   "term": "practical path",
+   "kind": "ngram",
+   "ratio": 174.0,
+   "articles": 87,
+   "human_articles": 0
+  },
+  {
+   "term": "handoffs",
+   "kind": "ngram",
+   "ratio": 99.3,
+   "articles": 149,
+   "human_articles": 1
+  },
+  {
+   "term": "aligning",
+   "kind": "ngram",
+   "ratio": 32.8,
+   "articles": 706,
+   "human_articles": 21
+  },
+  {
+   "term": "with clarity and",
+   "kind": "ngram",
+   "ratio": 170.0,
+   "articles": 85,
+   "human_articles": 0
+  },
+  {
+   "term": "while preserving",
+   "kind": "ngram",
+   "ratio": 59.1,
+   "articles": 266,
+   "human_articles": 4
+  },
+  {
+   "term": "that signals",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "fewer surprises",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "the lesson is",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "the takeaway is",
+   "kind": "ngram",
+   "ratio": 168.0,
+   "articles": 84,
+   "human_articles": 0
+  },
+  {
+   "term": "and consistent",
+   "kind": "ngram",
+   "ratio": 37.7,
+   "articles": 509,
+   "human_articles": 13
+  },
+  {
+   "term": "a disciplined",
+   "kind": "ngram",
+   "ratio": 95.3,
+   "articles": 143,
+   "human_articles": 1
+  },
+  {
+   "term": "it matters",
+   "kind": "ngram",
+   "ratio": 30.4,
+   "articles": 746,
+   "human_articles": 24
+  },
+  {
+   "term": "reduce friction",
+   "kind": "ngram",
+   "ratio": 64.6,
+   "articles": 226,
+   "human_articles": 3
+  },
+  {
+   "term": "without constant",
+   "kind": "ngram",
+   "ratio": 166.0,
+   "articles": 83,
+   "human_articles": 0
+  },
+  {
+   "term": "anchors",
+   "kind": "ngram",
+   "ratio": 49.7,
+   "articles": 323,
+   "human_articles": 6
+  },
+  {
+   "term": "together these",
+   "kind": "ngram",
+   "ratio": 34.4,
+   "articles": 568,
+   "human_articles": 16
+  },
+  {
+   "term": "practical terms",
+   "kind": "ngram",
+   "ratio": 73.6,
+   "articles": 184,
+   "human_articles": 2
+  },
+  {
+   "term": "touch more",
+   "kind": "ngram",
+   "ratio": 162.0,
+   "articles": 81,
+   "human_articles": 0
+  },
+  {
+   "term": "it signals",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 138,
+   "human_articles": 1
+  },
+  {
+   "term": "the payoff",
+   "kind": "ngram",
+   "ratio": 45.5,
+   "articles": 341,
+   "human_articles": 7
+  },
+  {
+   "term": "a touch more",
+   "kind": "ngram",
+   "ratio": 160.0,
+   "articles": 80,
+   "human_articles": 0
+  },
+  {
+   "term": "in practical terms",
+   "kind": "ngram",
+   "ratio": 72.0,
+   "articles": 180,
+   "human_articles": 2
+  },
+  {
+   "term": "a dependable",
+   "kind": "ngram",
+   "ratio": 61.7,
+   "articles": 216,
+   "human_articles": 3
+  },
+  {
+   "term": "that combination",
+   "kind": "ngram",
+   "ratio": 71.6,
+   "articles": 179,
+   "human_articles": 2
+  },
+  {
+   "term": "steadier",
+   "kind": "ngram",
+   "ratio": 71.6,
+   "articles": 179,
+   "human_articles": 2
+  },
+  {
+   "term": "and predictable",
+   "kind": "ngram",
+   "ratio": 70.0,
+   "articles": 175,
+   "human_articles": 2
+  },
+  {
+   "term": "goal is not",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 210,
+   "human_articles": 3
+  },
+  {
+   "term": "and consider a",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "practice that means",
+   "kind": "ngram",
+   "ratio": 154.0,
+   "articles": 77,
+   "human_articles": 0
+  },
+  {
+   "term": "payoff",
+   "kind": "ngram",
+   "ratio": 33.2,
+   "articles": 515,
+   "human_articles": 15
+  },
+  {
+   "term": "clarity and",
+   "kind": "ngram",
+   "ratio": 31.7,
+   "articles": 555,
+   "human_articles": 17
+  },
+  {
+   "term": "payoff is",
+   "kind": "ngram",
+   "ratio": 68.8,
+   "articles": 172,
+   "human_articles": 2
+  },
+  {
+   "term": "a calmer",
+   "kind": "ngram",
+   "ratio": 152.0,
+   "articles": 76,
+   "human_articles": 0
+  },
+  {
+   "term": "friction",
+   "kind": "ngram",
+   "ratio": 23.8,
+   "articles": 941,
+   "human_articles": 39
+  },
+  {
+   "term": "hinges on",
+   "kind": "ngram",
+   "ratio": 68.0,
+   "articles": 170,
+   "human_articles": 2
+  },
+  {
+   "term": "in plain language",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 129,
+   "human_articles": 1
+  },
+  {
+   "term": "a practical path",
+   "kind": "ngram",
+   "ratio": 150.0,
+   "articles": 75,
+   "human_articles": 0
+  },
+  {
+   "term": "dependable",
+   "kind": "ngram",
+   "ratio": 28.9,
+   "articles": 621,
+   "human_articles": 21
+  },
+  {
+   "term": "clarity",
+   "kind": "ngram",
+   "ratio": 18.6,
+   "articles": 1626,
+   "human_articles": 87
+  },
+  {
+   "term": "timelines and",
+   "kind": "ngram",
+   "ratio": 48.0,
+   "articles": 264,
+   "human_articles": 5
+  },
+  {
+   "term": "spotlighting",
+   "kind": "ngram",
+   "ratio": 84.7,
+   "articles": 127,
+   "human_articles": 1
+  },
+  {
+   "term": "timelines",
+   "kind": "ngram",
+   "ratio": 25.6,
+   "articles": 755,
+   "human_articles": 29
+  },
+  {
+   "term": "that reduce",
+   "kind": "ngram",
+   "ratio": 44.0,
+   "articles": 286,
+   "human_articles": 6
+  },
+  {
+   "term": "positions itself",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "leans on",
+   "kind": "ngram",
+   "ratio": 146.0,
+   "articles": 73,
+   "human_articles": 0
+  },
+  {
+   "term": "with thoughtful",
+   "kind": "ngram",
+   "ratio": 83.3,
+   "articles": 125,
+   "human_articles": 1
+  },
+  {
+   "term": "aim for",
+   "kind": "ngram",
+   "ratio": 24.9,
+   "articles": 760,
+   "human_articles": 30
+  },
+  {
+   "term": "clearer",
+   "kind": "ngram",
+   "ratio": 23.9,
+   "articles": 823,
+   "human_articles": 34
+  },
+  {
+   "term": "the payoff is",
+   "kind": "ngram",
+   "ratio": 65.2,
+   "articles": 163,
+   "human_articles": 2
+  },
+  {
+   "term": "remove friction",
+   "kind": "ngram",
+   "ratio": 144.0,
+   "articles": 72,
+   "human_articles": 0
+  },
+  {
+   "term": "practical steps to",
+   "kind": "ngram",
+   "ratio": 81.3,
+   "articles": 122,
+   "human_articles": 1
+  },
+  {
+   "term": "build a simple",
+   "kind": "ngram",
+   "ratio": 142.0,
+   "articles": 71,
+   "human_articles": 0
+  },
+  {
+   "term": "approach reduces",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "clarity is",
+   "kind": "ngram",
+   "ratio": 140.0,
+   "articles": 70,
+   "human_articles": 0
+  },
+  {
+   "term": "measure what matters",
+   "kind": "ngram",
+   "ratio": 79.3,
+   "articles": 119,
+   "human_articles": 1
+  },
+  {
+   "term": "bottom line",
+   "kind": "ngram",
+   "ratio": 15.5,
+   "articles": 2024,
+   "human_articles": 130
+  },
+  {
+   "term": "disciplined",
+   "kind": "ngram",
+   "ratio": 26.4,
+   "articles": 568,
+   "human_articles": 21
+  },
+  {
+   "term": "that scale",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "a simple truth",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "than chasing",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "troubleshooting common",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "clear communication and",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "without heavy",
+   "kind": "ngram",
+   "ratio": 136.0,
+   "articles": 68,
+   "human_articles": 0
+  },
+  {
+   "term": "momentum",
+   "kind": "ngram",
+   "ratio": 17.1,
+   "articles": 1458,
+   "human_articles": 85
+  },
+  {
+   "term": "without pressure",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "avoid heavy",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "rhythm that",
+   "kind": "ngram",
+   "ratio": 134.0,
+   "articles": 67,
+   "human_articles": 0
+  },
+  {
+   "term": "timing and",
+   "kind": "ngram",
+   "ratio": 32.3,
+   "articles": 372,
+   "human_articles": 11
+  },
+  {
+   "term": "underscores the",
+   "kind": "ngram",
+   "ratio": 40.2,
+   "articles": 261,
+   "human_articles": 6
+  },
+  {
+   "term": "and clearer",
+   "kind": "ngram",
+   "ratio": 76.0,
+   "articles": 114,
+   "human_articles": 1
+  },
+  {
+   "term": "builds confidence",
+   "kind": "ngram",
+   "ratio": 76.0,
+   "articles": 114,
+   "human_articles": 1
+  },
+  {
+   "term": "in practical",
+   "kind": "ngram",
+   "ratio": 46.4,
+   "articles": 209,
+   "human_articles": 4
+  },
+  {
+   "term": "practical steps for",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "offers a practical",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "small consistent",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "and a steady",
+   "kind": "ngram",
+   "ratio": 132.0,
+   "articles": 66,
+   "human_articles": 0
+  },
+  {
+   "term": "serving ideas",
+   "kind": "ngram",
+   "ratio": 75.3,
+   "articles": 113,
+   "human_articles": 1
+  },
+  {
+   "term": "deepens",
+   "kind": "ngram",
+   "ratio": 39.1,
+   "articles": 254,
+   "human_articles": 6
+  },
+  {
+   "term": "signals a",
+   "kind": "ngram",
+   "ratio": 45.1,
+   "articles": 203,
+   "human_articles": 4
+  },
+  {
+   "term": "rhythm",
+   "kind": "ngram",
+   "ratio": 20.1,
+   "articles": 836,
+   "human_articles": 41
+  },
+  {
+   "term": "to watch next",
+   "kind": "ngram",
+   "ratio": 73.3,
+   "articles": 110,
+   "human_articles": 1
+  },
+  {
+   "term": "and a clearer",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "avoid surprises",
+   "kind": "ngram",
+   "ratio": 128.0,
+   "articles": 64,
+   "human_articles": 0
+  },
+  {
+   "term": "without sacrificing",
+   "kind": "ngram",
+   "ratio": 23.1,
+   "articles": 613,
+   "human_articles": 26
+  },
+  {
+   "term": "the goal is",
+   "kind": "ngram",
+   "ratio": 18.6,
+   "articles": 993,
+   "human_articles": 53
+  },
+  {
+   "term": "rigor",
+   "kind": "ngram",
+   "ratio": 38.5,
+   "articles": 250,
+   "human_articles": 6
+  },
+  {
+   "term": "signals",
+   "kind": "ngram",
+   "ratio": 15.7,
+   "articles": 1441,
+   "human_articles": 91
+  },
+  {
+   "term": "maintain momentum",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "is not merely",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "quick checklist",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "consistency matters",
+   "kind": "ngram",
+   "ratio": 126.0,
+   "articles": 63,
+   "human_articles": 0
+  },
+  {
+   "term": "measurable outcomes",
+   "kind": "ngram",
+   "ratio": 72.0,
+   "articles": 108,
+   "human_articles": 1
+  },
+  {
+   "term": "message is clear",
+   "kind": "ngram",
+   "ratio": 72.0,
+   "articles": 108,
+   "human_articles": 1
+  },
+  {
+   "term": "hinge on",
+   "kind": "ngram",
+   "ratio": 71.3,
+   "articles": 107,
+   "human_articles": 1
+  },
+  {
+   "term": "a repeatable",
+   "kind": "ngram",
+   "ratio": 71.3,
+   "articles": 107,
+   "human_articles": 1
+  },
+  {
+   "term": "pitfalls and how",
+   "kind": "ngram",
+   "ratio": 71.3,
+   "articles": 107,
+   "human_articles": 1
+  },
+  {
+   "term": "keep a simple",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "taken together these",
+   "kind": "ngram",
+   "ratio": 124.0,
+   "articles": 62,
+   "human_articles": 0
+  },
+  {
+   "term": "feels both",
+   "kind": "ngram",
+   "ratio": 70.7,
+   "articles": 106,
+   "human_articles": 1
+  },
+  {
+   "term": "decisive",
+   "kind": "ngram",
+   "ratio": 29.0,
+   "articles": 363,
+   "human_articles": 12
+  },
+  {
+   "term": "cadence",
+   "kind": "ngram",
+   "ratio": 28.1,
+   "articles": 380,
+   "human_articles": 13
+  },
+  {
+   "term": "friction and",
+   "kind": "ngram",
+   "ratio": 37.1,
+   "articles": 241,
+   "human_articles": 6
+  },
+  {
+   "term": "reinforcing",
+   "kind": "ngram",
+   "ratio": 26.7,
+   "articles": 414,
+   "human_articles": 15
+  },
+  {
+   "term": "refine",
+   "kind": "ngram",
+   "ratio": 18.3,
+   "articles": 889,
+   "human_articles": 48
+  },
+  {
+   "term": "a simple plan",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "positions itself as",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "keep momentum",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "and pacing",
+   "kind": "ngram",
+   "ratio": 122.0,
+   "articles": 61,
+   "human_articles": 0
+  },
+  {
+   "term": "and clear",
+   "kind": "ngram",
+   "ratio": 20.5,
+   "articles": 688,
+   "human_articles": 33
+  },
+  {
+   "term": "measurable",
+   "kind": "ngram",
+   "ratio": 21.3,
+   "articles": 629,
+   "human_articles": 29
+  },
+  {
+   "term": "mattered",
+   "kind": "ngram",
+   "ratio": 42.2,
+   "articles": 190,
+   "human_articles": 4
+  },
+  {
+   "term": "aligns",
+   "kind": "ngram",
+   "ratio": 18.8,
+   "articles": 801,
+   "human_articles": 42
+  },
+  {
+   "term": "bottom line the",
+   "kind": "ngram",
+   "ratio": 46.9,
+   "articles": 164,
+   "human_articles": 3
+  },
+  {
+   "term": "who it’s",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "small adjustments",
+   "kind": "ngram",
+   "ratio": 120.0,
+   "articles": 60,
+   "human_articles": 0
+  },
+  {
+   "term": "lesson is",
+   "kind": "ngram",
+   "ratio": 68.7,
+   "articles": 103,
+   "human_articles": 1
+  },
+  {
+   "term": "accelerates",
+   "kind": "ngram",
+   "ratio": 27.1,
+   "articles": 366,
+   "human_articles": 13
+  },
+  {
+   "term": "strengthens",
+   "kind": "ngram",
+   "ratio": 20.3,
+   "articles": 640,
+   "human_articles": 31
+  },
+  {
+   "term": "terms that means",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "for crisp",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "without fuss",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "a feedback",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "practical roadmap",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "guide walks",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "deliver consistent",
+   "kind": "ngram",
+   "ratio": 118.0,
+   "articles": 59,
+   "human_articles": 0
+  },
+  {
+   "term": "check ins",
+   "kind": "ngram",
+   "ratio": 32.0,
+   "articles": 272,
+   "human_articles": 8
+  },
+  {
+   "term": "and iterate",
+   "kind": "ngram",
+   "ratio": 45.7,
+   "articles": 160,
+   "human_articles": 3
+  },
+  {
+   "term": "predictable",
+   "kind": "ngram",
+   "ratio": 16.6,
+   "articles": 990,
+   "human_articles": 59
+  },
+  {
+   "term": "common pitfalls and",
+   "kind": "ngram",
+   "ratio": 52.8,
+   "articles": 132,
+   "human_articles": 2
+  },
+  {
+   "term": "rather than chasing",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "practical path to",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "make ahead storage",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "ahead storage",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "a whisper of",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "ahead storage and",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "that reinforce",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "on clear",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "trade off is",
+   "kind": "ngram",
+   "ratio": 116.0,
+   "articles": 58,
+   "human_articles": 0
+  },
+  {
+   "term": "the result",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 2361,
+   "human_articles": 197
+  },
+  {
+   "term": "grounded in",
+   "kind": "ngram",
+   "ratio": 25.8,
+   "articles": 374,
+   "human_articles": 14
+  },
+  {
+   "term": "a decisive",
+   "kind": "ngram",
+   "ratio": 52.0,
+   "articles": 130,
+   "human_articles": 2
+  },
+  {
+   "term": "amplifies",
+   "kind": "ngram",
+   "ratio": 36.9,
+   "articles": 203,
+   "human_articles": 5
+  },
+  {
+   "term": "for crunch",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "that resists",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "this guide walks",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "even modest",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "scale what",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "trade offs and",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "define success",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "practical takeaways",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "celebrate progress",
+   "kind": "ngram",
+   "ratio": 114.0,
+   "articles": 57,
+   "human_articles": 0
+  },
+  {
+   "term": "and a clear",
+   "kind": "ngram",
+   "ratio": 32.5,
+   "articles": 244,
+   "human_articles": 7
+  },
+  {
+   "term": "reinforces",
+   "kind": "ngram",
+   "ratio": 26.8,
+   "articles": 335,
+   "human_articles": 12
+  },
+  {
+   "term": "reshaped",
+   "kind": "ngram",
+   "ratio": 39.8,
+   "articles": 179,
+   "human_articles": 4
+  },
+  {
+   "term": "when appropriate",
+   "kind": "ngram",
+   "ratio": 39.6,
+   "articles": 178,
+   "human_articles": 4
+  },
+  {
+   "term": "takeaway is",
+   "kind": "ngram",
+   "ratio": 50.8,
+   "articles": 127,
+   "human_articles": 2
+  },
+  {
+   "term": "is steady",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "its own sake",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "practical terms that",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "crucially the",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "all together a",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "supports both",
+   "kind": "ngram",
+   "ratio": 112.0,
+   "articles": 56,
+   "human_articles": 0
+  },
+  {
+   "term": "quick wins",
+   "kind": "ngram",
+   "ratio": 64.0,
+   "articles": 96,
+   "human_articles": 1
+  },
+  {
+   "term": "looking ahead",
+   "kind": "ngram",
+   "ratio": 21.9,
+   "articles": 470,
+   "human_articles": 21
+  },
+  {
+   "term": "and next steps",
+   "kind": "ngram",
+   "ratio": 50.4,
+   "articles": 126,
+   "human_articles": 2
+  },
+  {
+   "term": "matters the",
+   "kind": "ngram",
+   "ratio": 31.7,
+   "articles": 238,
+   "human_articles": 7
+  },
+  {
+   "term": "leans",
+   "kind": "ngram",
+   "ratio": 27.9,
+   "articles": 293,
+   "human_articles": 10
+  },
+  {
+   "term": "iterate",
+   "kind": "ngram",
+   "ratio": 27.9,
+   "articles": 293,
+   "human_articles": 10
+  },
+  {
+   "term": "pacing",
+   "kind": "ngram",
+   "ratio": 27.8,
+   "articles": 292,
+   "human_articles": 10
+  },
+  {
+   "term": "signals that",
+   "kind": "ngram",
+   "ratio": 31.5,
+   "articles": 236,
+   "human_articles": 7
+  },
+  {
+   "term": "reheat gently",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "site cannot",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "simple habits",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "the path is",
+   "kind": "ngram",
+   "ratio": 110.0,
+   "articles": 55,
+   "human_articles": 0
+  },
+  {
+   "term": "the aim is",
+   "kind": "ngram",
+   "ratio": 42.9,
+   "articles": 150,
+   "human_articles": 3
+  },
+  {
+   "term": "unmistakable",
+   "kind": "ngram",
+   "ratio": 42.6,
+   "articles": 149,
+   "human_articles": 3
+  },
+  {
+   "term": "by aligning",
+   "kind": "ngram",
+   "ratio": 35.3,
+   "articles": 194,
+   "human_articles": 5
+  },
+  {
+   "term": "for clarity",
+   "kind": "ngram",
+   "ratio": 38.2,
+   "articles": 172,
+   "human_articles": 4
+  },
+  {
+   "term": "without overwhelming",
+   "kind": "ngram",
+   "ratio": 42.3,
+   "articles": 148,
+   "human_articles": 3
+  },
+  {
+   "term": "a tidy",
+   "kind": "ngram",
+   "ratio": 62.0,
+   "articles": 93,
+   "human_articles": 1
+  },
+  {
+   "term": "the outcome is",
+   "kind": "ngram",
+   "ratio": 62.0,
+   "articles": 93,
+   "human_articles": 1
+  },
+  {
+   "term": "pacing and",
+   "kind": "ngram",
+   "ratio": 62.0,
+   "articles": 93,
+   "human_articles": 1
+  },
+  {
+   "term": "and helps the",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "that clarity",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "it’s a practical",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "to steady",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "the site cannot",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "a practical roadmap",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "with disciplined",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "for real world",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "why they matter",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "into measurable",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "looking ahead with",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "outcomes not",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "that expand",
+   "kind": "ngram",
+   "ratio": 108.0,
+   "articles": 54,
+   "human_articles": 0
+  },
+  {
+   "term": "stabilizes",
+   "kind": "ngram",
+   "ratio": 48.8,
+   "articles": 122,
+   "human_articles": 2
+  },
+  {
+   "term": "thoughtfully",
+   "kind": "ngram",
+   "ratio": 19.7,
+   "articles": 522,
+   "human_articles": 26
+  },
+  {
+   "term": "preserves",
+   "kind": "ngram",
+   "ratio": 22.1,
+   "articles": 408,
+   "human_articles": 18
+  },
+  {
+   "term": "matters because",
+   "kind": "ngram",
+   "ratio": 41.7,
+   "articles": 146,
+   "human_articles": 3
+  },
+  {
+   "term": "guardrails",
+   "kind": "ngram",
+   "ratio": 34.5,
+   "articles": 190,
+   "human_articles": 5
+  },
+  {
+   "term": "a shared",
+   "kind": "ngram",
+   "ratio": 17.2,
+   "articles": 680,
+   "human_articles": 39
+  },
+  {
+   "term": "who benefits",
+   "kind": "ngram",
+   "ratio": 48.0,
+   "articles": 120,
+   "human_articles": 2
+  },
+  {
+   "term": "pitfalls to avoid",
+   "kind": "ngram",
+   "ratio": 48.0,
+   "articles": 120,
+   "human_articles": 2
+  },
+  {
+   "term": "that feels both",
+   "kind": "ngram",
+   "ratio": 60.7,
+   "articles": 91,
+   "human_articles": 1
+  },
+  {
+   "term": "and disciplined",
+   "kind": "ngram",
+   "ratio": 60.7,
+   "articles": 91,
+   "human_articles": 1
+  },
+  {
+   "term": "practical strategies",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "without guesswork",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "who benefits most",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "with structured",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "time window",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "use the site",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "can anchor",
+   "kind": "ngram",
+   "ratio": 106.0,
+   "articles": 53,
+   "human_articles": 0
+  },
+  {
+   "term": "cleanly",
+   "kind": "ngram",
+   "ratio": 26.7,
+   "articles": 280,
+   "human_articles": 10
+  },
+  {
+   "term": "putting it all",
+   "kind": "ngram",
+   "ratio": 37.1,
+   "articles": 167,
+   "human_articles": 4
+  },
+  {
+   "term": "shortens",
+   "kind": "ngram",
+   "ratio": 34.0,
+   "articles": 187,
+   "human_articles": 5
+  },
+  {
+   "term": "clear guidance",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 90,
+   "human_articles": 1
+  },
+  {
+   "term": "this guide explains",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 90,
+   "human_articles": 1
+  },
+  {
+   "term": "into practical",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 90,
+   "human_articles": 1
+  },
+  {
+   "term": "matter more than",
+   "kind": "ngram",
+   "ratio": 60.0,
+   "articles": 90,
+   "human_articles": 1
+  },
+  {
+   "term": "aligning with",
+   "kind": "ngram",
+   "ratio": 40.9,
+   "articles": 143,
+   "human_articles": 3
+  },
+  {
+   "term": "a concise",
+   "kind": "ngram",
+   "ratio": 33.8,
+   "articles": 186,
+   "human_articles": 5
+  },
+  {
+   "term": "anchored by",
+   "kind": "ngram",
+   "ratio": 47.2,
+   "articles": 118,
+   "human_articles": 2
+  },
+  {
+   "term": "that balance",
+   "kind": "ngram",
+   "ratio": 31.5,
+   "articles": 205,
+   "human_articles": 6
+  },
+  {
+   "term": "translate into",
+   "kind": "ngram",
+   "ratio": 25.4,
+   "articles": 292,
+   "human_articles": 11
+  },
+  {
+   "term": "measuring what",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "cycle times",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "build resilience",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "success metrics",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "celebrate wins",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "into tangible",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "across sites",
+   "kind": "ngram",
+   "ratio": 104.0,
+   "articles": 52,
+   "human_articles": 0
+  },
+  {
+   "term": "and why it",
+   "kind": "ngram",
+   "ratio": 29.7,
+   "articles": 223,
+   "human_articles": 7
+  },
+  {
+   "term": "small set",
+   "kind": "ngram",
+   "ratio": 59.3,
+   "articles": 89,
+   "human_articles": 1
+  },
+  {
+   "term": "matters more than",
+   "kind": "ngram",
+   "ratio": 36.2,
+   "articles": 163,
+   "human_articles": 4
+  },
+  {
+   "term": "clarifies",
+   "kind": "ngram",
+   "ratio": 31.2,
+   "articles": 203,
+   "human_articles": 6
+  },
+  {
+   "term": "practical tips",
+   "kind": "ngram",
+   "ratio": 26.0,
+   "articles": 273,
+   "human_articles": 10
+  },
+  {
+   "term": "by pairing",
+   "kind": "ngram",
+   "ratio": 36.0,
+   "articles": 162,
+   "human_articles": 4
+  },
+  {
+   "term": "success looks like",
+   "kind": "ngram",
+   "ratio": 58.7,
+   "articles": 88,
+   "human_articles": 1
+  },
+  {
+   "term": "success looks",
+   "kind": "ngram",
+   "ratio": 58.7,
+   "articles": 88,
+   "human_articles": 1
+  },
+  {
+   "term": "without losing",
+   "kind": "ngram",
+   "ratio": 22.0,
+   "articles": 363,
+   "human_articles": 16
+  },
+  {
+   "term": "clearer path",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "is fewer",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "ripple through",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "matters by",
+   "kind": "ngram",
+   "ratio": 102.0,
+   "articles": 51,
+   "human_articles": 0
+  },
+  {
+   "term": "deepen",
+   "kind": "ngram",
+   "ratio": 19.2,
+   "articles": 470,
+   "human_articles": 24
+  },
+  {
+   "term": "small wins",
+   "kind": "ngram",
+   "ratio": 39.7,
+   "articles": 139,
+   "human_articles": 3
+  },
+  {
+   "term": "common mistakes to",
+   "kind": "ngram",
+   "ratio": 58.0,
+   "articles": 87,
+   "human_articles": 1
+  },
+  {
+   "term": "keeps the",
+   "kind": "ngram",
+   "ratio": 16.3,
+   "articles": 661,
+   "human_articles": 40
+  },
+  {
+   "term": "with intention",
+   "kind": "ngram",
+   "ratio": 35.6,
+   "articles": 160,
+   "human_articles": 4
+  },
+  {
+   "term": "central to",
+   "kind": "ngram",
+   "ratio": 21.6,
+   "articles": 357,
+   "human_articles": 16
+  },
+  {
+   "term": "emphasizes",
+   "kind": "ngram",
+   "ratio": 16.6,
+   "articles": 622,
+   "human_articles": 37
+  },
+  {
+   "term": "practical tips for",
+   "kind": "ngram",
+   "ratio": 39.1,
+   "articles": 137,
+   "human_articles": 3
+  },
+  {
+   "term": "the trade offs",
+   "kind": "ngram",
+   "ratio": 57.3,
+   "articles": 86,
+   "human_articles": 1
+  },
+  {
+   "term": "familiar and",
+   "kind": "ngram",
+   "ratio": 57.3,
+   "articles": 86,
+   "human_articles": 1
+  },
+  {
+   "term": "clear rules",
+   "kind": "ngram",
+   "ratio": 57.3,
+   "articles": 86,
+   "human_articles": 1
+  },
+  {
+   "term": "is clear the",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "that means fewer",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "who it’s for",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "a feedback loop",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "respects your",
+   "kind": "ngram",
+   "ratio": 100.0,
+   "articles": 50,
+   "human_articles": 0
+  },
+  {
+   "term": "aligns with",
+   "kind": "ngram",
+   "ratio": 17.5,
+   "articles": 535,
+   "human_articles": 30
+  },
+  {
+   "term": "blends",
+   "kind": "ngram",
+   "ratio": 15.3,
+   "articles": 728,
+   "human_articles": 47
+  },
+  {
+   "term": "feedback loop",
+   "kind": "ngram",
+   "ratio": 38.9,
+   "articles": 136,
+   "human_articles": 3
+  },
+  {
+   "term": "track progress",
+   "kind": "ngram",
+   "ratio": 38.9,
+   "articles": 136,
+   "human_articles": 3
+  },
+  {
+   "term": "is a practical",
+   "kind": "ngram",
+   "ratio": 32.2,
+   "articles": 177,
+   "human_articles": 5
+  },
+  {
+   "term": "a small set",
+   "kind": "ngram",
+   "ratio": 56.7,
+   "articles": 85,
+   "human_articles": 1
+  },
+  {
+   "term": "and momentum",
+   "kind": "ngram",
+   "ratio": 38.6,
+   "articles": 135,
+   "human_articles": 3
+  },
+  {
+   "term": "measure what",
+   "kind": "ngram",
+   "ratio": 34.7,
+   "articles": 156,
+   "human_articles": 4
+  },
+  {
+   "term": "sacrificing",
+   "kind": "ngram",
+   "ratio": 16.0,
+   "articles": 632,
+   "human_articles": 39
+  },
+  {
+   "term": "without adding",
+   "kind": "ngram",
+   "ratio": 34.4,
+   "articles": 155,
+   "human_articles": 4
+  },
+  {
+   "term": "nuance",
+   "kind": "ngram",
+   "ratio": 29.7,
+   "articles": 193,
+   "human_articles": 6
+  },
+  {
+   "term": "adapt quickly",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "tailor content",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "the rhythms",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "and a squeeze",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "than treating",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "small steady",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "a clearer path",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "introduction when",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "not erase",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "rather than treating",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "short focused",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "your clinician",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "just as importantly",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "as importantly",
+   "kind": "ngram",
+   "ratio": 98.0,
+   "articles": 49,
+   "human_articles": 0
+  },
+  {
+   "term": "small set of",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "plain terms",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "what success looks",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "and preserves",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "in plain terms",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "where it matters",
+   "kind": "ngram",
+   "ratio": 56.0,
+   "articles": 84,
+   "human_articles": 1
+  },
+  {
+   "term": "that feel",
+   "kind": "ngram",
+   "ratio": 21.0,
+   "articles": 346,
+   "human_articles": 16
+  },
+  {
+   "term": "rhythms",
+   "kind": "ngram",
+   "ratio": 25.4,
+   "articles": 241,
+   "human_articles": 9
+  },
+  {
+   "term": "can accelerate",
+   "kind": "ngram",
+   "ratio": 37.7,
+   "articles": 132,
+   "human_articles": 3
+  },
+  {
+   "term": "and steady",
+   "kind": "ngram",
+   "ratio": 27.6,
+   "articles": 207,
+   "human_articles": 7
+  },
+  {
+   "term": "is clear",
+   "kind": "ngram",
+   "ratio": 14.8,
+   "articles": 705,
+   "human_articles": 47
+  },
+  {
+   "term": "smart swaps",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "designed to reduce",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "key dates",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "a steadier",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "message is simple",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "clear labeling",
+   "kind": "ngram",
+   "ratio": 96.0,
+   "articles": 48,
+   "human_articles": 0
+  },
+  {
+   "term": "reduce risk",
+   "kind": "ngram",
+   "ratio": 26.2,
+   "articles": 223,
+   "human_articles": 8
+  },
+  {
+   "term": "endures",
+   "kind": "ngram",
+   "ratio": 37.4,
+   "articles": 131,
+   "human_articles": 3
+  },
+  {
+   "term": "without extra",
+   "kind": "ngram",
+   "ratio": 37.1,
+   "articles": 130,
+   "human_articles": 3
+  },
+  {
+   "term": "reflects a",
+   "kind": "ngram",
+   "ratio": 24.9,
+   "articles": 237,
+   "human_articles": 9
+  },
+  {
+   "term": "often called",
+   "kind": "ngram",
+   "ratio": 20.9,
+   "articles": 324,
+   "human_articles": 15
+  },
+  {
+   "term": "standout",
+   "kind": "ngram",
+   "ratio": 16.4,
+   "articles": 533,
+   "human_articles": 32
+  },
+  {
+   "term": "a hallmark of",
+   "kind": "ngram",
+   "ratio": 42.8,
+   "articles": 107,
+   "human_articles": 2
+  },
+  {
+   "term": "that rewards",
+   "kind": "ngram",
+   "ratio": 36.9,
+   "articles": 129,
+   "human_articles": 3
+  },
+  {
+   "term": "into meaningful",
+   "kind": "ngram",
+   "ratio": 54.0,
+   "articles": 81,
+   "human_articles": 1
+  },
+  {
+   "term": "that capture",
+   "kind": "ngram",
+   "ratio": 54.0,
+   "articles": 81,
+   "human_articles": 1
+  },
+  {
+   "term": "and watch for",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "and translate",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "clear value",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "clear eyed",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "measure outcomes",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "step method",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "community ties",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "looking ahead as",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "by centering",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "forward is clear",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "and a practical",
+   "kind": "ngram",
+   "ratio": 94.0,
+   "articles": 47,
+   "human_articles": 0
+  },
+  {
+   "term": "resists",
+   "kind": "ngram",
+   "ratio": 26.9,
+   "articles": 202,
+   "human_articles": 7
+  },
+  {
+   "term": "a focused",
+   "kind": "ngram",
+   "ratio": 24.6,
+   "articles": 234,
+   "human_articles": 9
+  },
+  {
+   "term": "path forward",
+   "kind": "ngram",
+   "ratio": 19.8,
+   "articles": 347,
+   "human_articles": 17
+  },
+  {
+   "term": "and reduces",
+   "kind": "ngram",
+   "ratio": 18.5,
+   "articles": 398,
+   "human_articles": 21
+  },
+  {
+   "term": "for consistent",
+   "kind": "ngram",
+   "ratio": 36.6,
+   "articles": 128,
+   "human_articles": 3
+  },
+  {
+   "term": "sustains",
+   "kind": "ngram",
+   "ratio": 32.9,
+   "articles": 148,
+   "human_articles": 4
+  },
+  {
+   "term": "why this",
+   "kind": "ngram",
+   "ratio": 13.2,
+   "articles": 865,
+   "human_articles": 65
+  },
+  {
+   "term": "matters in",
+   "kind": "ngram",
+   "ratio": 28.3,
+   "articles": 184,
+   "human_articles": 6
+  },
+  {
+   "term": "can move from",
+   "kind": "ngram",
+   "ratio": 53.3,
+   "articles": 80,
+   "human_articles": 1
+  },
+  {
+   "term": "anchored",
+   "kind": "ngram",
+   "ratio": 19.4,
+   "articles": 358,
+   "human_articles": 18
+  },
+  {
+   "term": "path from",
+   "kind": "ngram",
+   "ratio": 30.2,
+   "articles": 166,
+   "human_articles": 5
+  },
+  {
+   "term": "cues",
+   "kind": "ngram",
+   "ratio": 16.8,
+   "articles": 479,
+   "human_articles": 28
+  },
+  {
+   "term": "calibrate",
+   "kind": "ngram",
+   "ratio": 36.3,
+   "articles": 127,
+   "human_articles": 3
+  },
+  {
+   "term": "matters more",
+   "kind": "ngram",
+   "ratio": 26.7,
+   "articles": 200,
+   "human_articles": 7
+  },
+  {
+   "term": "still matters",
+   "kind": "ngram",
+   "ratio": 42.0,
+   "articles": 105,
+   "human_articles": 2
+  },
+  {
+   "term": "elevates",
+   "kind": "ngram",
+   "ratio": 21.5,
+   "articles": 290,
+   "human_articles": 13
+  },
+  {
+   "term": "rhythm of",
+   "kind": "ngram",
+   "ratio": 36.0,
+   "articles": 126,
+   "human_articles": 3
+  },
+  {
+   "term": "character driven",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "measuring what matters",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "a test of",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "temperature swings",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "squeeze of lime",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "to measurable",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "signals that the",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "handoffs and",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "clear roles",
+   "kind": "ngram",
+   "ratio": 92.0,
+   "articles": 46,
+   "human_articles": 0
+  },
+  {
+   "term": "that respects",
+   "kind": "ngram",
+   "ratio": 35.7,
+   "articles": 125,
+   "human_articles": 3
+  },
+  {
+   "term": "that build",
+   "kind": "ngram",
+   "ratio": 29.6,
+   "articles": 163,
+   "human_articles": 5
+  },
+  {
+   "term": "who value",
+   "kind": "ngram",
+   "ratio": 29.6,
+   "articles": 163,
+   "human_articles": 5
+  },
+  {
+   "term": "standardize",
+   "kind": "ngram",
+   "ratio": 20.1,
+   "articles": 312,
+   "human_articles": 15
+  },
+  {
+   "term": "aim for a",
+   "kind": "ngram",
+   "ratio": 24.9,
+   "articles": 212,
+   "human_articles": 8
+  },
+  {
+   "term": "clear communication",
+   "kind": "ngram",
+   "ratio": 23.9,
+   "articles": 227,
+   "human_articles": 9
+  },
+  {
+   "term": "a pragmatic",
+   "kind": "ngram",
+   "ratio": 52.0,
+   "articles": 78,
+   "human_articles": 1
+  },
+  {
+   "term": "across time",
+   "kind": "ngram",
+   "ratio": 52.0,
+   "articles": 78,
+   "human_articles": 1
+  },
+  {
+   "term": "reduce friction and",
+   "kind": "ngram",
+   "ratio": 52.0,
+   "articles": 78,
+   "human_articles": 1
+  },
+  {
+   "term": "and timing",
+   "kind": "ngram",
+   "ratio": 20.1,
+   "articles": 311,
+   "human_articles": 15
+  },
+  {
+   "term": "offs",
+   "kind": "ngram",
+   "ratio": 17.0,
+   "articles": 434,
+   "human_articles": 25
+  },
+  {
+   "term": "signaling",
+   "kind": "ngram",
+   "ratio": 18.5,
+   "articles": 361,
+   "human_articles": 19
+  },
+  {
+   "term": "that balances",
+   "kind": "ngram",
+   "ratio": 31.8,
+   "articles": 143,
+   "human_articles": 4
+  },
+  {
+   "term": "matters now",
+   "kind": "ngram",
+   "ratio": 25.9,
+   "articles": 194,
+   "human_articles": 7
+  },
+  {
+   "term": "net effect",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "without rushing",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "clear explanations",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "real world use",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "and more predictable",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "reduces friction and",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "together they create",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "set alerts",
+   "kind": "ngram",
+   "ratio": 90.0,
+   "articles": 45,
+   "human_articles": 0
+  },
+  {
+   "term": "and timelines",
+   "kind": "ngram",
+   "ratio": 35.1,
+   "articles": 123,
+   "human_articles": 3
+  },
+  {
+   "term": "tied to",
+   "kind": "ngram",
+   "ratio": 12.9,
+   "articles": 816,
+   "human_articles": 63
+  },
+  {
+   "term": "to refine",
+   "kind": "ngram",
+   "ratio": 21.4,
+   "articles": 267,
+   "human_articles": 12
+  },
+  {
+   "term": "that reflect",
+   "kind": "ngram",
+   "ratio": 20.3,
+   "articles": 294,
+   "human_articles": 14
+  },
+  {
+   "term": "matter most",
+   "kind": "ngram",
+   "ratio": 23.6,
+   "articles": 224,
+   "human_articles": 9
+  },
+  {
+   "term": "use clear",
+   "kind": "ngram",
+   "ratio": 40.4,
+   "articles": 101,
+   "human_articles": 2
+  },
+  {
+   "term": "and tailor",
+   "kind": "ngram",
+   "ratio": 40.4,
+   "articles": 101,
+   "human_articles": 2
+  },
+  {
+   "term": "audit trails",
+   "kind": "ngram",
+   "ratio": 40.4,
+   "articles": 101,
+   "human_articles": 2
+  },
+  {
+   "term": "offers a clear",
+   "kind": "ngram",
+   "ratio": 40.4,
+   "articles": 101,
+   "human_articles": 2
+  },
+  {
+   "term": "map your",
+   "kind": "ngram",
+   "ratio": 34.9,
+   "articles": 122,
+   "human_articles": 3
+  },
+  {
+   "term": "with confidence",
+   "kind": "ngram",
+   "ratio": 13.6,
+   "articles": 687,
+   "human_articles": 50
+  },
+  {
+   "term": "the path from",
+   "kind": "ngram",
+   "ratio": 50.7,
+   "articles": 76,
+   "human_articles": 1
+  },
+  {
+   "term": "can align",
+   "kind": "ngram",
+   "ratio": 50.7,
+   "articles": 76,
+   "human_articles": 1
+  },
+  {
+   "term": "reduce risk and",
+   "kind": "ngram",
+   "ratio": 50.7,
+   "articles": 76,
+   "human_articles": 1
+  },
+  {
+   "term": "with purpose",
+   "kind": "ngram",
+   "ratio": 21.7,
+   "articles": 249,
+   "human_articles": 11
+  },
+  {
+   "term": "a balanced",
+   "kind": "ngram",
+   "ratio": 16.5,
+   "articles": 422,
+   "human_articles": 25
+  },
+  {
+   "term": "that keep",
+   "kind": "ngram",
+   "ratio": 16.3,
+   "articles": 433,
+   "human_articles": 26
+  },
+  {
+   "term": "it means for",
+   "kind": "ngram",
+   "ratio": 25.3,
+   "articles": 190,
+   "human_articles": 7
+  },
+  {
+   "term": "strong value",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "scales with",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "clear pathways",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "bottom line by",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "is positioning",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "with calm",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "the net effect",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "remove barriers",
+   "kind": "ngram",
+   "ratio": 88.0,
+   "articles": 44,
+   "human_articles": 0
+  },
+  {
+   "term": "reduces friction",
+   "kind": "ngram",
+   "ratio": 34.3,
+   "articles": 120,
+   "human_articles": 3
+  },
+  {
+   "term": "a clear plan",
+   "kind": "ngram",
+   "ratio": 34.3,
+   "articles": 120,
+   "human_articles": 3
+  },
+  {
+   "term": "a reliable",
+   "kind": "ngram",
+   "ratio": 14.0,
+   "articles": 609,
+   "human_articles": 43
+  },
+  {
+   "term": "aligned with your",
+   "kind": "ngram",
+   "ratio": 39.6,
+   "articles": 99,
+   "human_articles": 2
+  },
+  {
+   "term": "verification and",
+   "kind": "ngram",
+   "ratio": 39.6,
+   "articles": 99,
+   "human_articles": 2
+  },
+  {
+   "term": "predictability",
+   "kind": "ngram",
+   "ratio": 24.0,
+   "articles": 204,
+   "human_articles": 8
+  },
+  {
+   "term": "a clear message",
+   "kind": "ngram",
+   "ratio": 50.0,
+   "articles": 75,
+   "human_articles": 1
+  },
+  {
+   "term": "pathways that",
+   "kind": "ngram",
+   "ratio": 50.0,
+   "articles": 75,
+   "human_articles": 1
+  },
+  {
+   "term": "reduce confusion",
+   "kind": "ngram",
+   "ratio": 50.0,
+   "articles": 75,
+   "human_articles": 1
+  },
+  {
+   "term": "thrives on",
+   "kind": "ngram",
+   "ratio": 26.5,
+   "articles": 172,
+   "human_articles": 6
+  },
+  {
+   "term": "hallmark of",
+   "kind": "ngram",
+   "ratio": 28.2,
+   "articles": 155,
+   "human_articles": 5
+  },
+  {
+   "term": "with minimal",
+   "kind": "ngram",
+   "ratio": 15.3,
+   "articles": 481,
+   "human_articles": 31
+  },
+  {
+   "term": "normalize",
+   "kind": "ngram",
+   "ratio": 24.9,
+   "articles": 187,
+   "human_articles": 7
+  },
+  {
+   "term": "at a glance",
+   "kind": "ngram",
+   "ratio": 14.7,
+   "articles": 521,
+   "human_articles": 35
+  },
+  {
+   "term": "reduces risk",
+   "kind": "ngram",
+   "ratio": 49.3,
+   "articles": 74,
+   "human_articles": 1
+  },
+  {
+   "term": "framed as",
+   "kind": "ngram",
+   "ratio": 49.3,
+   "articles": 74,
+   "human_articles": 1
+  },
+  {
+   "term": "what to watch",
+   "kind": "ngram",
+   "ratio": 23.6,
+   "articles": 201,
+   "human_articles": 8
+  },
+  {
+   "term": "and clarity",
+   "kind": "ngram",
+   "ratio": 19.5,
+   "articles": 283,
+   "human_articles": 14
+  },
+  {
+   "term": "it shapes",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "these realities",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "to a clear",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "what’s changing",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "underscore a",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "ads but they",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "close gaps",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "exactly the kind",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "outcome is a",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "trust when",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "into lasting",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "earns its",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "consistency beats",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "result is more",
+   "kind": "ngram",
+   "ratio": 86.0,
+   "articles": 43,
+   "human_articles": 0
+  },
+  {
+   "term": "thrives",
+   "kind": "ngram",
+   "ratio": 17.3,
+   "articles": 355,
+   "human_articles": 20
+  },
+  {
+   "term": "with practical",
+   "kind": "ngram",
+   "ratio": 24.7,
+   "articles": 185,
+   "human_articles": 7
+  },
+  {
+   "term": "this means for",
+   "kind": "ngram",
+   "ratio": 27.8,
+   "articles": 153,
+   "human_articles": 5
+  },
+  {
+   "term": "centers on",
+   "kind": "ngram",
+   "ratio": 21.0,
+   "articles": 242,
+   "human_articles": 11
+  },
+  {
+   "term": "goal is simple",
+   "kind": "ngram",
+   "ratio": 33.4,
+   "articles": 117,
+   "human_articles": 3
+  },
+  {
+   "term": "points to a",
+   "kind": "ngram",
+   "ratio": 33.4,
+   "articles": 117,
+   "human_articles": 3
+  },
+  {
+   "term": "sharper",
+   "kind": "ngram",
+   "ratio": 20.4,
+   "articles": 255,
+   "human_articles": 12
+  },
+  {
+   "term": "and confirm",
+   "kind": "ngram",
+   "ratio": 21.0,
+   "articles": 241,
+   "human_articles": 11
+  },
+  {
+   "term": "conditions change",
+   "kind": "ngram",
+   "ratio": 48.7,
+   "articles": 73,
+   "human_articles": 1
+  },
+  {
+   "term": "troubleshooting",
+   "kind": "ngram",
+   "ratio": 15.1,
+   "articles": 461,
+   "human_articles": 30
+  },
+  {
+   "term": "what success",
+   "kind": "ngram",
+   "ratio": 38.4,
+   "articles": 96,
+   "human_articles": 2
+  },
+  {
+   "term": "narrows",
+   "kind": "ngram",
+   "ratio": 29.8,
+   "articles": 134,
+   "human_articles": 4
+  },
+  {
+   "term": "a squeeze of",
+   "kind": "ngram",
+   "ratio": 29.8,
+   "articles": 134,
+   "human_articles": 4
+  },
+  {
+   "term": "prioritizes",
+   "kind": "ngram",
+   "ratio": 17.9,
+   "articles": 313,
+   "human_articles": 17
+  },
+  {
+   "term": "a confident",
+   "kind": "ngram",
+   "ratio": 32.9,
+   "articles": 115,
+   "human_articles": 3
+  },
+  {
+   "term": "matters as",
+   "kind": "ngram",
+   "ratio": 38.0,
+   "articles": 95,
+   "human_articles": 2
+  },
+  {
+   "term": "more predictable",
+   "kind": "ngram",
+   "ratio": 23.1,
+   "articles": 196,
+   "human_articles": 8
+  },
+  {
+   "term": "catch issues",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "throughput and",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "well run",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "that foundation",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "by step method",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "point is not",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "you refine",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "with neighbors",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "be cautious with",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "can ripple",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "trust grows",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "transparent reporting",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "the business case",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "reduces errors",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "underscored a",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "brightens the",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  },
+  {
+   "term": "see ads but",
+   "kind": "ngram",
+   "ratio": 84.0,
+   "articles": 42,
+   "human_articles": 0
+  }
+ ]
+}

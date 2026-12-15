@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpl"
+version = "0.1.0"
+description = "Static linter and fixer for AI writing patterns (Human-Patterned Language rules)"
+readme = "README.md"
+license = "MIT"
+keywords = ["linter", "writing", "style", "llm", "ai-detection", "spacy"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Text Processing :: Linguistic", "Environment :: Console"]
+requires-python = ">=3.10"
+dependencies = ["spacy>=3.7", "lemminflect>=0.2.3", "pyyaml>=6"]
+
+[project.optional-dependencies]
+build = ["pandas", "pyarrow"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/lorenzovarese/hpl"
+
+[project.scripts]
+hpl = "hpl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hpl = ["data/*.yaml", "data/*.json", "data/profiles/*.json"]

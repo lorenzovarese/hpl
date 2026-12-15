@@ -1,0 +1,647 @@
+{
+ "model": "claude-3-5-sonnet-20241022-dactyl",
+ "name": "Claude 3.5 Sonnet",
+ "source": "dactyl",
+ "citation": "DACTYL (Thorat et al., 2025), MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL",
+ "source_short": "DACTYL 2025 (tweets, reviews, abstracts, news, essays, stories)",
+ "n_tells": 91,
+ "tells": [
+  {
+   "term": "insights into the",
+   "kind": "ngram",
+   "ratio": 151.8,
+   "articles": 710,
+   "human_articles": 76
+  },
+  {
+   "term": "insights into",
+   "kind": "ngram",
+   "ratio": 109.0,
+   "articles": 853,
+   "human_articles": 137
+  },
+  {
+   "term": "insights",
+   "kind": "ngram",
+   "ratio": 51.3,
+   "articles": 968,
+   "human_articles": 385
+  },
+  {
+   "term": "while maintaining",
+   "kind": "ngram",
+   "ratio": 79.0,
+   "articles": 286,
+   "human_articles": 65
+  },
+  {
+   "term": "provide crucial",
+   "kind": "ngram",
+   "ratio": 230.3,
+   "articles": 92,
+   "human_articles": 6
+  },
+  {
+   "term": "a comprehensive",
+   "kind": "ngram",
+   "ratio": 30.4,
+   "articles": 649,
+   "human_articles": 443
+  },
+  {
+   "term": "implications for",
+   "kind": "ngram",
+   "ratio": 31.9,
+   "articles": 466,
+   "human_articles": 223
+  },
+  {
+   "term": "comprehensive",
+   "kind": "ngram",
+   "ratio": 19.5,
+   "articles": 805,
+   "human_articles": 862
+  },
+  {
+   "term": "represents a significant",
+   "kind": "ngram",
+   "ratio": 106.8,
+   "articles": 61,
+   "human_articles": 6
+  },
+  {
+   "term": "several key",
+   "kind": "ngram",
+   "ratio": 51.5,
+   "articles": 117,
+   "human_articles": 46
+  },
+  {
+   "term": "represents one of",
+   "kind": "ngram",
+   "ratio": 88.1,
+   "articles": 60,
+   "human_articles": 12
+  },
+  {
+   "term": "stands as",
+   "kind": "ngram",
+   "ratio": 64.5,
+   "articles": 75,
+   "human_articles": 30
+  },
+  {
+   "term": "we're",
+   "kind": "ngram",
+   "ratio": 27.5,
+   "articles": 223,
+   "human_articles": 201
+  },
+  {
+   "term": "our understanding of",
+   "kind": "ngram",
+   "ratio": 25.8,
+   "articles": 244,
+   "human_articles": 114
+  },
+  {
+   "term": "represents one",
+   "kind": "ngram",
+   "ratio": 74.9,
+   "articles": 61,
+   "human_articles": 14
+  },
+  {
+   "term": "our understanding",
+   "kind": "ngram",
+   "ratio": 23.6,
+   "articles": 244,
+   "human_articles": 127
+  },
+  {
+   "term": "particularly in",
+   "kind": "ngram",
+   "ratio": 24.9,
+   "articles": 223,
+   "human_articles": 200
+  },
+  {
+   "term": "maintaining",
+   "kind": "ngram",
+   "ratio": 16.9,
+   "articles": 464,
+   "human_articles": 699
+  },
+  {
+   "term": "significantly impact",
+   "kind": "ngram",
+   "ratio": 73.6,
+   "articles": 55,
+   "human_articles": 14
+  },
+  {
+   "term": "watched",
+   "kind": "ngram",
+   "ratio": 13.8,
+   "articles": 603,
+   "human_articles": 1728
+  },
+  {
+   "term": "across multiple",
+   "kind": "ngram",
+   "ratio": 51.2,
+   "articles": 65,
+   "human_articles": 17
+  },
+  {
+   "term": "stands as a",
+   "kind": "ngram",
+   "ratio": 75.1,
+   "articles": 43,
+   "human_articles": 9
+  },
+  {
+   "term": "implications",
+   "kind": "ngram",
+   "ratio": 11.8,
+   "articles": 631,
+   "human_articles": 968
+  },
+  {
+   "term": "careful",
+   "kind": "ngram",
+   "ratio": 13.4,
+   "articles": 449,
+   "human_articles": 1017
+  },
+  {
+   "term": "today's",
+   "kind": "ngram",
+   "ratio": 28.0,
+   "articles": 106,
+   "human_articles": 71
+  },
+  {
+   "term": "findings",
+   "kind": "ngram",
+   "ratio": 10.7,
+   "articles": 674,
+   "human_articles": 1246
+  },
+  {
+   "term": "a crucial",
+   "kind": "ngram",
+   "ratio": 14.1,
+   "articles": 331,
+   "human_articles": 474
+  },
+  {
+   "term": "represents a",
+   "kind": "ngram",
+   "ratio": 17.1,
+   "articles": 222,
+   "human_articles": 237
+  },
+  {
+   "term": "the city's",
+   "kind": "ngram",
+   "ratio": 96.2,
+   "articles": 28,
+   "human_articles": 4
+  },
+  {
+   "term": "reveals",
+   "kind": "ngram",
+   "ratio": 10.7,
+   "articles": 581,
+   "human_articles": 981
+  },
+  {
+   "term": "we've",
+   "kind": "ngram",
+   "ratio": 22.1,
+   "articles": 109,
+   "human_articles": 181
+  },
+  {
+   "term": "while simultaneously",
+   "kind": "ngram",
+   "ratio": 30.0,
+   "articles": 65,
+   "human_articles": 38
+  },
+  {
+   "term": "broader",
+   "kind": "ngram",
+   "ratio": 13.1,
+   "articles": 250,
+   "human_articles": 342
+  },
+  {
+   "term": "become increasingly",
+   "kind": "ngram",
+   "ratio": 26.5,
+   "articles": 73,
+   "human_articles": 62
+  },
+  {
+   "term": "they're",
+   "kind": "ngram",
+   "ratio": 13.5,
+   "articles": 221,
+   "human_articles": 692
+  },
+  {
+   "term": "delicate balance",
+   "kind": "ngram",
+   "ratio": 58.9,
+   "articles": 31,
+   "human_articles": 9
+  },
+  {
+   "term": "martinez",
+   "kind": "ngram",
+   "ratio": 26.9,
+   "articles": 70,
+   "human_articles": 51
+  },
+  {
+   "term": "sarah",
+   "kind": "ngram",
+   "ratio": 13.2,
+   "articles": 218,
+   "human_articles": 394
+  },
+  {
+   "term": "the broader",
+   "kind": "ngram",
+   "ratio": 21.2,
+   "articles": 83,
+   "human_articles": 77
+  },
+  {
+   "term": "reveal that",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 172,
+   "human_articles": 233
+  },
+  {
+   "term": "role in shaping",
+   "kind": "ngram",
+   "ratio": 26.2,
+   "articles": 49,
+   "human_articles": 43
+  },
+  {
+   "term": "a fundamental",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 180,
+   "human_articles": 260
+  },
+  {
+   "term": "marcus",
+   "kind": "ngram",
+   "ratio": 18.3,
+   "articles": 76,
+   "human_articles": 106
+  },
+  {
+   "term": "fundamentally",
+   "kind": "ngram",
+   "ratio": 12.6,
+   "articles": 132,
+   "human_articles": 198
+  },
+  {
+   "term": "serves as a",
+   "kind": "ngram",
+   "ratio": 13.4,
+   "articles": 117,
+   "human_articles": 185
+  },
+  {
+   "term": "protocols",
+   "kind": "ngram",
+   "ratio": 11.7,
+   "articles": 147,
+   "human_articles": 204
+  },
+  {
+   "term": "thompson",
+   "kind": "ngram",
+   "ratio": 14.1,
+   "articles": 93,
+   "human_articles": 156
+  },
+  {
+   "term": "serves as",
+   "kind": "ngram",
+   "ratio": 10.3,
+   "articles": 167,
+   "human_articles": 349
+  },
+  {
+   "term": "from multiple",
+   "kind": "ngram",
+   "ratio": 16.1,
+   "articles": 72,
+   "human_articles": 75
+  },
+  {
+   "term": "reveals that",
+   "kind": "ngram",
+   "ratio": 10.0,
+   "articles": 172,
+   "human_articles": 326
+  },
+  {
+   "term": "the ongoing",
+   "kind": "ngram",
+   "ratio": 11.9,
+   "articles": 116,
+   "human_articles": 184
+  },
+  {
+   "term": "landscape",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 149,
+   "human_articles": 404
+  },
+  {
+   "term": "protocols and",
+   "kind": "ngram",
+   "ratio": 28.0,
+   "articles": 34,
+   "human_articles": 23
+  },
+  {
+   "term": "in shaping",
+   "kind": "ngram",
+   "ratio": 14.9,
+   "articles": 75,
+   "human_articles": 120
+  },
+  {
+   "term": "challenges and",
+   "kind": "ngram",
+   "ratio": 11.8,
+   "articles": 99,
+   "human_articles": 223
+  },
+  {
+   "term": "as a crucial",
+   "kind": "ngram",
+   "ratio": 23.9,
+   "articles": 35,
+   "human_articles": 32
+  },
+  {
+   "term": "couldn't",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 119,
+   "human_articles": 586
+  },
+  {
+   "term": "intersection of",
+   "kind": "ngram",
+   "ratio": 15.9,
+   "articles": 57,
+   "human_articles": 51
+  },
+  {
+   "term": "questions about the",
+   "kind": "ngram",
+   "ratio": 13.2,
+   "articles": 75,
+   "human_articles": 103
+  },
+  {
+   "term": "intricate",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 97,
+   "human_articles": 240
+  },
+  {
+   "term": "maintains",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 106,
+   "human_articles": 226
+  },
+  {
+   "term": "through various",
+   "kind": "ngram",
+   "ratio": 13.8,
+   "articles": 65,
+   "human_articles": 136
+  },
+  {
+   "term": "from traditional",
+   "kind": "ngram",
+   "ratio": 19.4,
+   "articles": 39,
+   "human_articles": 49
+  },
+  {
+   "term": "i'd",
+   "kind": "ngram",
+   "ratio": 10.2,
+   "articles": 105,
+   "human_articles": 565
+  },
+  {
+   "term": "struggle with",
+   "kind": "ngram",
+   "ratio": 13.3,
+   "articles": 64,
+   "human_articles": 135
+  },
+  {
+   "term": "what's",
+   "kind": "ngram",
+   "ratio": 10.5,
+   "articles": 95,
+   "human_articles": 249
+  },
+  {
+   "term": "connections to",
+   "kind": "ngram",
+   "ratio": 12.8,
+   "articles": 67,
+   "human_articles": 92
+  },
+  {
+   "term": "she's",
+   "kind": "ngram",
+   "ratio": 11.7,
+   "articles": 75,
+   "human_articles": 211
+  },
+  {
+   "term": "marking",
+   "kind": "ngram",
+   "ratio": 12.5,
+   "articles": 65,
+   "human_articles": 132
+  },
+  {
+   "term": "as a powerful",
+   "kind": "ngram",
+   "ratio": 16.0,
+   "articles": 43,
+   "human_articles": 51
+  },
+  {
+   "term": "patterns in",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 62,
+   "human_articles": 99
+  },
+  {
+   "term": "the intersection of",
+   "kind": "ngram",
+   "ratio": 16.2,
+   "articles": 39,
+   "human_articles": 37
+  },
+  {
+   "term": "across various",
+   "kind": "ngram",
+   "ratio": 18.0,
+   "articles": 34,
+   "human_articles": 35
+  },
+  {
+   "term": "perspectives on",
+   "kind": "ngram",
+   "ratio": 13.7,
+   "articles": 49,
+   "human_articles": 94
+  },
+  {
+   "term": "and potential",
+   "kind": "ngram",
+   "ratio": 10.2,
+   "articles": 74,
+   "human_articles": 158
+  },
+  {
+   "term": "in maintaining",
+   "kind": "ngram",
+   "ratio": 14.9,
+   "articles": 40,
+   "human_articles": 70
+  },
+  {
+   "term": "and their impact",
+   "kind": "ngram",
+   "ratio": 18.0,
+   "articles": 31,
+   "human_articles": 41
+  },
+  {
+   "term": "highlighting the",
+   "kind": "ngram",
+   "ratio": 10.9,
+   "articles": 61,
+   "human_articles": 118
+  },
+  {
+   "term": "patterns that",
+   "kind": "ngram",
+   "ratio": 13.9,
+   "articles": 39,
+   "human_articles": 64
+  },
+  {
+   "term": "the delicate",
+   "kind": "ngram",
+   "ratio": 16.4,
+   "articles": 30,
+   "human_articles": 52
+  },
+  {
+   "term": "their impact on",
+   "kind": "ngram",
+   "ratio": 13.9,
+   "articles": 37,
+   "human_articles": 60
+  },
+  {
+   "term": "approximately of",
+   "kind": "ngram",
+   "ratio": 11.3,
+   "articles": 50,
+   "human_articles": 97
+  },
+  {
+   "term": "but that's",
+   "kind": "ngram",
+   "ratio": 13.1,
+   "articles": 37,
+   "human_articles": 134
+  },
+  {
+   "term": "its implications",
+   "kind": "ngram",
+   "ratio": 15.7,
+   "articles": 29,
+   "human_articles": 38
+  },
+  {
+   "term": "for maintaining",
+   "kind": "ngram",
+   "ratio": 14.6,
+   "articles": 30,
+   "human_articles": 44
+  },
+  {
+   "term": "when you're",
+   "kind": "ngram",
+   "ratio": 14.0,
+   "articles": 29,
+   "human_articles": 72
+  },
+  {
+   "term": "i couldn't",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 45,
+   "human_articles": 276
+  },
+  {
+   "term": "their impact",
+   "kind": "ngram",
+   "ratio": 10.9,
+   "articles": 39,
+   "human_articles": 86
+  },
+  {
+   "term": "significantly to",
+   "kind": "ngram",
+   "ratio": 10.3,
+   "articles": 41,
+   "human_articles": 72
+  },
+  {
+   "term": "reminder of",
+   "kind": "ngram",
+   "ratio": 11.0,
+   "articles": 37,
+   "human_articles": 81
+  },
+  {
+   "term": "for modern",
+   "kind": "ngram",
+   "ratio": 11.5,
+   "articles": 25,
+   "human_articles": 52
+  }
+ ]
+}

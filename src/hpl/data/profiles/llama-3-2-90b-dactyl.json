@@ -1,0 +1,920 @@
+{
+ "model": "llama-3-2-90b-dactyl",
+ "name": "Llama 3.2 90B",
+ "source": "dactyl",
+ "citation": "DACTYL (Thorat et al., 2025), MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL",
+ "source_short": "DACTYL 2025 (tweets, reviews, abstracts, news, essays, stories)",
+ "n_tells": 130,
+ "tells": [
+  {
+   "term": "and i'm",
+   "kind": "ngram",
+   "ratio": 114.2,
+   "articles": 462,
+   "human_articles": 197
+  },
+  {
+   "term": "i'm still",
+   "kind": "ngram",
+   "ratio": 166.3,
+   "articles": 202,
+   "human_articles": 57
+  },
+  {
+   "term": "the city's",
+   "kind": "ngram",
+   "ratio": 182.2,
+   "articles": 53,
+   "human_articles": 4
+  },
+  {
+   "term": "the complexities of",
+   "kind": "ngram",
+   "ratio": 89.0,
+   "articles": 69,
+   "human_articles": 19
+  },
+  {
+   "term": "role in shaping",
+   "kind": "ngram",
+   "ratio": 57.8,
+   "articles": 108,
+   "human_articles": 43
+  },
+  {
+   "term": "in shaping",
+   "kind": "ngram",
+   "ratio": 36.4,
+   "articles": 183,
+   "human_articles": 120
+  },
+  {
+   "term": "still trying to",
+   "kind": "ngram",
+   "ratio": 42.2,
+   "articles": 139,
+   "human_articles": 101
+  },
+  {
+   "term": "i'm",
+   "kind": "ngram",
+   "ratio": 15.1,
+   "articles": 876,
+   "human_articles": 2590
+  },
+  {
+   "term": "still trying",
+   "kind": "ngram",
+   "ratio": 39.9,
+   "articles": 140,
+   "human_articles": 110
+  },
+  {
+   "term": "saw a",
+   "kind": "ngram",
+   "ratio": 21.3,
+   "articles": 353,
+   "human_articles": 668
+  },
+  {
+   "term": "reminder of the",
+   "kind": "ngram",
+   "ratio": 58.2,
+   "articles": 78,
+   "human_articles": 28
+  },
+  {
+   "term": "more nuanced",
+   "kind": "ngram",
+   "ratio": 87.9,
+   "articles": 52,
+   "human_articles": 9
+  },
+  {
+   "term": "complexities of",
+   "kind": "ngram",
+   "ratio": 59.6,
+   "articles": 72,
+   "human_articles": 28
+  },
+  {
+   "term": "significant implications for",
+   "kind": "ngram",
+   "ratio": 76.4,
+   "articles": 56,
+   "human_articles": 10
+  },
+  {
+   "term": "nuanced",
+   "kind": "ngram",
+   "ratio": 55.7,
+   "articles": 76,
+   "human_articles": 31
+  },
+  {
+   "term": "the complexities",
+   "kind": "ngram",
+   "ratio": 52.7,
+   "articles": 79,
+   "human_articles": 36
+  },
+  {
+   "term": "a more nuanced",
+   "kind": "ngram",
+   "ratio": 116.8,
+   "articles": 35,
+   "human_articles": 3
+  },
+  {
+   "term": "a testament to",
+   "kind": "ngram",
+   "ratio": 60.4,
+   "articles": 61,
+   "human_articles": 31
+  },
+  {
+   "term": "what's",
+   "kind": "ngram",
+   "ratio": 22.1,
+   "articles": 200,
+   "human_articles": 249
+  },
+  {
+   "term": "the intricate",
+   "kind": "ngram",
+   "ratio": 42.3,
+   "articles": 78,
+   "human_articles": 47
+  },
+  {
+   "term": "a testament",
+   "kind": "ngram",
+   "ratio": 52.8,
+   "articles": 61,
+   "human_articles": 35
+  },
+  {
+   "term": "sparked",
+   "kind": "ngram",
+   "ratio": 19.0,
+   "articles": 239,
+   "human_articles": 247
+  },
+  {
+   "term": "significant implications",
+   "kind": "ngram",
+   "ratio": 52.1,
+   "articles": 59,
+   "human_articles": 20
+  },
+  {
+   "term": "it's been",
+   "kind": "ngram",
+   "ratio": 39.0,
+   "articles": 75,
+   "human_articles": 88
+  },
+  {
+   "term": "in shaping the",
+   "kind": "ngram",
+   "ratio": 33.7,
+   "articles": 86,
+   "human_articles": 54
+  },
+  {
+   "term": "it's time",
+   "kind": "ngram",
+   "ratio": 39.0,
+   "articles": 67,
+   "human_articles": 27
+  },
+  {
+   "term": "a complex and",
+   "kind": "ngram",
+   "ratio": 57.4,
+   "articles": 44,
+   "human_articles": 17
+  },
+  {
+   "term": "i'm so",
+   "kind": "ngram",
+   "ratio": 36.7,
+   "articles": 69,
+   "human_articles": 58
+  },
+  {
+   "term": "testament to",
+   "kind": "ngram",
+   "ratio": 38.7,
+   "articles": 61,
+   "human_articles": 51
+  },
+  {
+   "term": "a profound impact",
+   "kind": "ngram",
+   "ratio": 42.4,
+   "articles": 55,
+   "human_articles": 23
+  },
+  {
+   "term": "reminder of",
+   "kind": "ngram",
+   "ratio": 27.4,
+   "articles": 92,
+   "human_articles": 81
+  },
+  {
+   "term": "shaping",
+   "kind": "ngram",
+   "ratio": 16.4,
+   "articles": 202,
+   "human_articles": 308
+  },
+  {
+   "term": "a sense of",
+   "kind": "ngram",
+   "ratio": 14.2,
+   "articles": 254,
+   "human_articles": 566
+  },
+  {
+   "term": "testament to the",
+   "kind": "ngram",
+   "ratio": 46.9,
+   "articles": 44,
+   "human_articles": 26
+  },
+  {
+   "term": "insights into",
+   "kind": "ngram",
+   "ratio": 18.5,
+   "articles": 145,
+   "human_articles": 137
+  },
+  {
+   "term": "profound impact on",
+   "kind": "ngram",
+   "ratio": 37.6,
+   "articles": 54,
+   "human_articles": 26
+  },
+  {
+   "term": "they're",
+   "kind": "ngram",
+   "ratio": 14.1,
+   "articles": 230,
+   "human_articles": 692
+  },
+  {
+   "term": "a comprehensive",
+   "kind": "ngram",
+   "ratio": 12.8,
+   "articles": 274,
+   "human_articles": 443
+  },
+  {
+   "term": "profound impact",
+   "kind": "ngram",
+   "ratio": 35.1,
+   "articles": 55,
+   "human_articles": 28
+  },
+  {
+   "term": "watched",
+   "kind": "ngram",
+   "ratio": 10.3,
+   "articles": 449,
+   "human_articles": 1728
+  },
+  {
+   "term": "crucial role in",
+   "kind": "ngram",
+   "ratio": 17.3,
+   "articles": 139,
+   "human_articles": 164
+  },
+  {
+   "term": "shaping the",
+   "kind": "ngram",
+   "ratio": 20.9,
+   "articles": 99,
+   "human_articles": 109
+  },
+  {
+   "term": "a sense",
+   "kind": "ngram",
+   "ratio": 12.4,
+   "articles": 256,
+   "human_articles": 626
+  },
+  {
+   "term": "the world's",
+   "kind": "ngram",
+   "ratio": 39.4,
+   "articles": 44,
+   "human_articles": 22
+  },
+  {
+   "term": "complexities",
+   "kind": "ngram",
+   "ratio": 21.1,
+   "articles": 92,
+   "human_articles": 101
+  },
+  {
+   "term": "we're",
+   "kind": "ngram",
+   "ratio": 16.6,
+   "articles": 135,
+   "human_articles": 201
+  },
+  {
+   "term": "intricate",
+   "kind": "ngram",
+   "ratio": 16.2,
+   "articles": 138,
+   "human_articles": 240
+  },
+  {
+   "term": "he's",
+   "kind": "ngram",
+   "ratio": 15.6,
+   "articles": 145,
+   "human_articles": 308
+  },
+  {
+   "term": "couldn't",
+   "kind": "ngram",
+   "ratio": 14.5,
+   "articles": 164,
+   "human_articles": 586
+  },
+  {
+   "term": "and it's",
+   "kind": "ngram",
+   "ratio": 15.5,
+   "articles": 143,
+   "human_articles": 446
+  },
+  {
+   "term": "sense of purpose",
+   "kind": "ngram",
+   "ratio": 59.2,
+   "articles": 27,
+   "human_articles": 13
+  },
+  {
+   "term": "with many",
+   "kind": "ngram",
+   "ratio": 12.2,
+   "articles": 216,
+   "human_articles": 428
+  },
+  {
+   "term": "a crucial role",
+   "kind": "ngram",
+   "ratio": 14.5,
+   "articles": 147,
+   "human_articles": 187
+  },
+  {
+   "term": "it's a",
+   "kind": "ngram",
+   "ratio": 11.5,
+   "articles": 235,
+   "human_articles": 1072
+  },
+  {
+   "term": "implications for",
+   "kind": "ngram",
+   "ratio": 12.4,
+   "articles": 181,
+   "human_articles": 223
+  },
+  {
+   "term": "and we're",
+   "kind": "ngram",
+   "ratio": 47.4,
+   "articles": 29,
+   "human_articles": 16
+  },
+  {
+   "term": "crucial role",
+   "kind": "ngram",
+   "ratio": 13.1,
+   "articles": 153,
+   "human_articles": 218
+  },
+  {
+   "term": "i've been",
+   "kind": "ngram",
+   "ratio": 16.6,
+   "articles": 96,
+   "human_articles": 305
+  },
+  {
+   "term": "far reaching",
+   "kind": "ngram",
+   "ratio": 18.0,
+   "articles": 83,
+   "human_articles": 99
+  },
+  {
+   "term": "navigate",
+   "kind": "ngram",
+   "ratio": 19.1,
+   "articles": 76,
+   "human_articles": 130
+  },
+  {
+   "term": "particularly in",
+   "kind": "ngram",
+   "ratio": 14.0,
+   "articles": 125,
+   "human_articles": 200
+  },
+  {
+   "term": "but it's",
+   "kind": "ngram",
+   "ratio": 13.4,
+   "articles": 133,
+   "human_articles": 544
+  },
+  {
+   "term": "particularly in the",
+   "kind": "ngram",
+   "ratio": 19.4,
+   "articles": 72,
+   "human_articles": 77
+  },
+  {
+   "term": "reminder",
+   "kind": "ngram",
+   "ratio": 12.9,
+   "articles": 141,
+   "human_articles": 252
+  },
+  {
+   "term": "navigate the",
+   "kind": "ngram",
+   "ratio": 28.6,
+   "articles": 43,
+   "human_articles": 42
+  },
+  {
+   "term": "have significant implications",
+   "kind": "ngram",
+   "ratio": 37.0,
+   "articles": 32,
+   "human_articles": 14
+  },
+  {
+   "term": "and they're",
+   "kind": "ngram",
+   "ratio": 31.6,
+   "articles": 35,
+   "human_articles": 45
+  },
+  {
+   "term": "the implications of",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 139,
+   "human_articles": 193
+  },
+  {
+   "term": "highlighting the",
+   "kind": "ngram",
+   "ratio": 15.0,
+   "articles": 84,
+   "human_articles": 118
+  },
+  {
+   "term": "a reminder",
+   "kind": "ngram",
+   "ratio": 16.1,
+   "articles": 75,
+   "human_articles": 109
+  },
+  {
+   "term": "not just about",
+   "kind": "ngram",
+   "ratio": 30.2,
+   "articles": 33,
+   "human_articles": 20
+  },
+  {
+   "term": "reaching implications",
+   "kind": "ngram",
+   "ratio": 38.0,
+   "articles": 25,
+   "human_articles": 11
+  },
+  {
+   "term": "far reaching implications",
+   "kind": "ngram",
+   "ratio": 38.0,
+   "articles": 25,
+   "human_articles": 11
+  },
+  {
+   "term": "what's the",
+   "kind": "ngram",
+   "ratio": 29.8,
+   "articles": 31,
+   "human_articles": 29
+  },
+  {
+   "term": "to navigate the",
+   "kind": "ngram",
+   "ratio": 32.9,
+   "articles": 28,
+   "human_articles": 24
+  },
+  {
+   "term": "i'm not",
+   "kind": "ngram",
+   "ratio": 11.2,
+   "articles": 120,
+   "human_articles": 525
+  },
+  {
+   "term": "it's about",
+   "kind": "ngram",
+   "ratio": 25.5,
+   "articles": 35,
+   "human_articles": 40
+  },
+  {
+   "term": "that's not",
+   "kind": "ngram",
+   "ratio": 18.0,
+   "articles": 52,
+   "human_articles": 112
+  },
+  {
+   "term": "highlighting",
+   "kind": "ngram",
+   "ratio": 11.1,
+   "articles": 114,
+   "human_articles": 225
+  },
+  {
+   "term": "a profound",
+   "kind": "ngram",
+   "ratio": 14.4,
+   "articles": 69,
+   "human_articles": 114
+  },
+  {
+   "term": "now i'm",
+   "kind": "ngram",
+   "ratio": 25.2,
+   "articles": 32,
+   "human_articles": 44
+  },
+  {
+   "term": "we've",
+   "kind": "ngram",
+   "ratio": 14.0,
+   "articles": 69,
+   "human_articles": 181
+  },
+  {
+   "term": "it's like",
+   "kind": "ngram",
+   "ratio": 17.8,
+   "articles": 48,
+   "human_articles": 103
+  },
+  {
+   "term": "testament",
+   "kind": "ngram",
+   "ratio": 14.7,
+   "articles": 63,
+   "human_articles": 141
+  },
+  {
+   "term": "to navigate",
+   "kind": "ngram",
+   "ratio": 17.4,
+   "articles": 47,
+   "human_articles": 89
+  },
+  {
+   "term": "significant challenges",
+   "kind": "ngram",
+   "ratio": 25.5,
+   "articles": 29,
+   "human_articles": 23
+  },
+  {
+   "term": "you're not",
+   "kind": "ngram",
+   "ratio": 18.1,
+   "articles": 43,
+   "human_articles": 71
+  },
+  {
+   "term": "highlighted the",
+   "kind": "ngram",
+   "ratio": 14.1,
+   "articles": 60,
+   "human_articles": 89
+  },
+  {
+   "term": "but i'm",
+   "kind": "ngram",
+   "ratio": 14.8,
+   "articles": 53,
+   "human_articles": 182
+  },
+  {
+   "term": "a mix of",
+   "kind": "ngram",
+   "ratio": 13.2,
+   "articles": 62,
+   "human_articles": 127
+  },
+  {
+   "term": "implications for the",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 71,
+   "human_articles": 83
+  },
+  {
+   "term": "it's just",
+   "kind": "ngram",
+   "ratio": 12.8,
+   "articles": 61,
+   "human_articles": 268
+  },
+  {
+   "term": "a reminder of",
+   "kind": "ngram",
+   "ratio": 21.4,
+   "articles": 30,
+   "human_articles": 34
+  },
+  {
+   "term": "but that's",
+   "kind": "ngram",
+   "ratio": 15.6,
+   "articles": 44,
+   "human_articles": 134
+  },
+  {
+   "term": "a mix",
+   "kind": "ngram",
+   "ratio": 12.3,
+   "articles": 63,
+   "human_articles": 147
+  },
+  {
+   "term": "the potential for",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 63,
+   "human_articles": 102
+  },
+  {
+   "term": "and the potential",
+   "kind": "ngram",
+   "ratio": 16.8,
+   "articles": 38,
+   "human_articles": 39
+  },
+  {
+   "term": "what's going",
+   "kind": "ngram",
+   "ratio": 22.4,
+   "articles": 27,
+   "human_articles": 27
+  },
+  {
+   "term": "a topic of",
+   "kind": "ngram",
+   "ratio": 20.3,
+   "articles": 29,
+   "human_articles": 32
+  },
+  {
+   "term": "they're not",
+   "kind": "ngram",
+   "ratio": 17.9,
+   "articles": 33,
+   "human_articles": 87
+  },
+  {
+   "term": "of purpose",
+   "kind": "ngram",
+   "ratio": 20.2,
+   "articles": 28,
+   "human_articles": 43
+  },
+  {
+   "term": "a significant impact",
+   "kind": "ngram",
+   "ratio": 11.0,
+   "articles": 63,
+   "human_articles": 131
+  },
+  {
+   "term": "revealing a",
+   "kind": "ngram",
+   "ratio": 12.4,
+   "articles": 51,
+   "human_articles": 119
+  },
+  {
+   "term": "it wasn't",
+   "kind": "ngram",
+   "ratio": 12.1,
+   "articles": 52,
+   "human_articles": 230
+  },
+  {
+   "term": "not just a",
+   "kind": "ngram",
+   "ratio": 11.5,
+   "articles": 54,
+   "human_articles": 125
+  },
+  {
+   "term": "a focus",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 64,
+   "human_articles": 135
+  },
+  {
+   "term": "excited to",
+   "kind": "ngram",
+   "ratio": 10.6,
+   "articles": 58,
+   "human_articles": 272
+  },
+  {
+   "term": "have a profound",
+   "kind": "ngram",
+   "ratio": 19.6,
+   "articles": 25,
+   "human_articles": 24
+  },
+  {
+   "term": "making it difficult",
+   "kind": "ngram",
+   "ratio": 16.3,
+   "articles": 30,
+   "human_articles": 45
+  },
+  {
+   "term": "significant impact on",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 60,
+   "human_articles": 138
+  },
+  {
+   "term": "these challenges",
+   "kind": "ngram",
+   "ratio": 10.7,
+   "articles": 54,
+   "human_articles": 112
+  },
+  {
+   "term": "i'm just",
+   "kind": "ngram",
+   "ratio": 17.3,
+   "articles": 27,
+   "human_articles": 61
+  },
+  {
+   "term": "have significant",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 47,
+   "human_articles": 77
+  },
+  {
+   "term": "we can't",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 42,
+   "human_articles": 84
+  },
+  {
+   "term": "is a complex",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 54,
+   "human_articles": 132
+  },
+  {
+   "term": "about the world",
+   "kind": "ngram",
+   "ratio": 13.9,
+   "articles": 33,
+   "human_articles": 68
+  },
+  {
+   "term": "landscape of",
+   "kind": "ngram",
+   "ratio": 14.5,
+   "articles": 31,
+   "human_articles": 48
+  },
+  {
+   "term": "but it's not",
+   "kind": "ngram",
+   "ratio": 14.3,
+   "articles": 30,
+   "human_articles": 108
+  },
+  {
+   "term": "another example of",
+   "kind": "ngram",
+   "ratio": 10.6,
+   "articles": 46,
+   "human_articles": 87
+  },
+  {
+   "term": "perspective on the",
+   "kind": "ngram",
+   "ratio": 13.2,
+   "articles": 30,
+   "human_articles": 51
+  },
+  {
+   "term": "a significant increase",
+   "kind": "ngram",
+   "ratio": 12.0,
+   "articles": 33,
+   "human_articles": 42
+  },
+  {
+   "term": "i'm a",
+   "kind": "ngram",
+   "ratio": 10.7,
+   "articles": 39,
+   "human_articles": 169
+  },
+  {
+   "term": "be held accountable",
+   "kind": "ngram",
+   "ratio": 12.9,
+   "articles": 28,
+   "human_articles": 33
+  },
+  {
+   "term": "than just a",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 32,
+   "human_articles": 68
+  },
+  {
+   "term": "significant increase",
+   "kind": "ngram",
+   "ratio": 10.6,
+   "articles": 34,
+   "human_articles": 52
+  },
+  {
+   "term": "it's also",
+   "kind": "ngram",
+   "ratio": 12.4,
+   "articles": 27,
+   "human_articles": 98
+  },
+  {
+   "term": "to address these",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 36,
+   "human_articles": 59
+  },
+  {
+   "term": "significant increase in",
+   "kind": "ngram",
+   "ratio": 11.4,
+   "articles": 29,
+   "human_articles": 42
+  },
+  {
+   "term": "that's a",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 32,
+   "human_articles": 111
+  },
+  {
+   "term": "that i'm",
+   "kind": "ngram",
+   "ratio": 10.1,
+   "articles": 25,
+   "human_articles": 96
+  }
+ ]
+}
