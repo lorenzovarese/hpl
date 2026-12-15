@@ -48,7 +48,8 @@ def lint(text: str, genre: str = "general", profile: str | None = "auto", calibr
     if profile and profiles.load_all():
         # Graphite profiles are topic-controlled long-form; DACTYL scores are on another scale
         detected = profiles.detect(doc, source="graphite")
-        slug = detected[0][0] if profile == "auto" else profile
+        # auto picks a profile only when some tell matched; with no evidence, no profile
+        slug = (detected[0][0] if detected and detected[0][1] > 0 else None) if profile == "auto" else profile
         found += profiles.run(doc, slug)
         if calibrate:
             # severity follows how much more the profile's model uses each rule than humans do

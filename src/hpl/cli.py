@@ -59,7 +59,8 @@ def cmd_lint(a) -> int:
           f"{sum(1 for f in fs if f.fix is not None and f.confidence >= fixer.SAFE_CONFIDENCE)} safe fixes")
     print("by rule: " + ", ".join(f"{r} {n}" for r, n in by_rule.most_common()))
     if res.detected:
-        print("closest model profiles: " + ", ".join(f"{s} ({v:.1f})" for s, v in res.detected) + f"; using {res.profile}")
+        print("closest model profiles: " + ", ".join(f"{s} ({v:.1f})" for s, v in res.detected)
+              + f"; using {res.profile or 'none (no model tells found)'}")
     ev = _evidence(res.profile, by_rule)
     if ev:
         print("rules that separate this profile from human text (calibration ratio): " + ev)
