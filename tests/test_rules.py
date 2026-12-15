@@ -336,6 +336,15 @@ def test_reader_rules_skip_common_forms(text):
 def test_r3_symbol():
     assert rr("The model uses $m$ often. Here $m(t,s)=E[V]$ is the mean.", "R3")
     assert not rr("Let $m(t,s)=E[V]$. Then $m$ is small.", "R3")
+    (f,) = rr("The model uses $q+m$ often.", "R3")
+    assert (f.start, f.end) == (18, 19)                 # the symbol, not the whole formula
+
+
+def test_r2_defers_to_r3_on_the_same_word():
+    from hpl import config
+    cfg = config.normalise({"glossary": {"terms": ["p95"]}})
+    found = lint("The p95 latency fell.", profile=None, settings=cfg).findings
+    assert [f.rule for f in found if f.rule.startswith("R")] == ["R3"]
 
 
 def test_r4_notation_and_reserved():

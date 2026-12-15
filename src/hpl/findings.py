@@ -105,7 +105,7 @@ RULES: dict[str, tuple[str, str]] = {
     "G2": ("repeated section opener", "Sections open with the same transition; start each on its subject."),
     "G3": ("uniform sentence length", "Sentence lengths sit in a narrow band. Let length follow content; do not add fragments for rhythm."),
     # ---------------------------------------------------------------- reader (someone who was not there)
-    "R1": ("private date label", "Replace a date used as a name (the 03-14 build, since 2026-05-02) with what it refers to: the meeting of 15 December, the network trained in December."),
+    "R1": ("private date label", "Replace a date used as a name (the 03-14 build, since 2026-05-02) with what it refers to: the build that added the cache, the meeting on 2 May."),
     "R2": ("code name in prose", "Replace identifiers used as words (snake_case, camelCase, names with digits, project code names) with what the thing is in plain English."),
     "R3": ("term used before it is defined", "Define each term, unit and symbol in a few plain words at its first use. Spell out an acronym the first time, with the short form in parentheses."),
     "R4": ("project notation", "Write symbols the way the project does. Keep reserved symbols for their one meaning."),

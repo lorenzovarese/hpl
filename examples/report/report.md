@@ -12,7 +12,7 @@ title: "Render latency after the cache change"
 
 The response time is $T(n,k)=k/\lambda+n/\mu$ for $n$ queued requests, with $\lambda$ and $\mu$ written as $\lambda=(\mu,2)$ in the load test. We set nbins to 64 for the histograms and the SLO stays at 200 ms.
 
-![Latency per request. The loop feeds the renderer, which trains the cache and sends pages on.](latency.png)
+![Latency per request. The loop feeds the renderer, which trains the cache and sends pages on.](latency.svg)
 
 # Next
 

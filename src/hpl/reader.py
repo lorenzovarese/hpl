@@ -41,7 +41,7 @@ _DIRECTION = re.compile(r"\b(?:from|to|then|left|right|arrows?|top|bottom|above|
 _DEF_SECTION = re.compile(r"(?i)\b(?:definitions?|glossary|notation|terms|abbreviations)\b")
 _REF_SECTION = re.compile(r"(?i)\b(?:references|bibliography|sources|literature)\b")
 _SOURCE_LINE = re.compile(r"^\W*(?:sources?|data|credit)\s*:", re.I)
-DATE_NAME_ADVICE = "say what it refers to (the meeting of 15 December, the network trained in December)"
+DATE_NAME_ADVICE = "say what it refers to (the build that added the cache, the meeting on 2 May)"
 
 
 def _F(rule, s, e, msg, sev="warn", fix=None, conf=1.0, suggest=None, **data):
@@ -230,7 +230,7 @@ def r3(doc, cfg) -> tuple[list[Finding], dict[str, int | None]]:
     spans = math_spans(doc)
     for sym in cfg["glossary"]["symbols"]:
         srx = rf"(?<![\\A-Za-z]){re.escape(sym)}(?![A-Za-z])"
-        first = next(((a, b) for a, b, t in spans if re.search(srx, t)), None)
+        first = next(((a + m.start(), a + m.end()) for a, b, t in spans if (m := re.search(srx, t))), None)
         if first is None:
             continue
         ok = _symbol_defined(doc, sym, spans, first[1])
@@ -349,7 +349,9 @@ _RAISE = {"info": "warn", "warn": "error", "error": "error"}
 def run(doc, cfg) -> tuple[list[Finding], dict, list[tuple[int, int]]]:
     leads = bold_leads(doc)
     r3_found, status = r3(doc, cfg)
-    out = r1(doc) + r2(doc, cfg) + r3_found + r4(doc, cfg) + r5(doc) + r6(doc, cfg, status)
+    r3_spans = {(f.start, f.end) for f in r3_found}
+    r2_found = [f for f in r2(doc, cfg) if (f.start, f.end) not in r3_spans]   # "p95": one finding, the R3 one
+    out = r1(doc) + r2_found + r3_found + r4(doc, cfg) + r5(doc) + r6(doc, cfg, status)
     r7_found, metrics = r7(doc, leads)
     if doc.genre == "report":
         for f in out:
