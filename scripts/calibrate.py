@@ -5,6 +5,7 @@ model. Output: data/calibration.json and a table on stdout.
 
 Usage: python -I scripts/calibrate.py data/raw 150
 """
+
 from __future__ import annotations
 
 import gzip
@@ -17,8 +18,19 @@ from pathlib import Path
 
 from hpl.lint import lint
 
-CORPORA = ["human", "gpt41", "gpt5", "gpt-5-6-sol", "gpt-6-astra", "claude-opus-4-20250514",
-           "claude-opus-4-6", "claude-opus-5", "claude-opus-5-5", "gemini-2-5-pro", "gemini-3-1-pro-preview"]
+CORPORA = [
+    "human",
+    "gpt41",
+    "gpt5",
+    "gpt-5-6-sol",
+    "gpt-6-astra",
+    "claude-opus-4-20250514",
+    "claude-opus-4-6",
+    "claude-opus-5",
+    "claude-opus-5-5",
+    "gemini-2-5-pro",
+    "gemini-3-1-pro-preview",
+]
 
 
 def work(item):
@@ -57,12 +69,25 @@ def main(raw: Path, n: int):
         out["per1k"][c] = {r: round(1000 * hits[c][r] / max(words[c], 1), 3) for r in rules}
         out["doc_rate"][c] = {r: round(docs_hit[c][r] / len(rows), 3) for r in rules}
     eps = 0.01
-    out["ratio_vs_human"] = {c: {r: round((out["per1k"][c][r] + eps) / (out["per1k"]["human"][r] + eps), 2) for r in rules}
-                             for c in CORPORA if c != "human"}
+    out["ratio_vs_human"] = {
+        c: {r: round((out["per1k"][c][r] + eps) / (out["per1k"]["human"][r] + eps), 2) for r in rules}
+        for c in CORPORA
+        if c != "human"
+    }
     out["source"] = "Graphite AI Tells (2026) paired articles, CC BY 4.0; hits per 1,000 words"
     dest = Path(__file__).resolve().parents[1] / "src/hpl/data/calibration.json"
     dest.write_text(json.dumps(out, indent=1))
-    short = {c: c.replace("claude-opus-", "op").replace("-20250514", "").replace("gemini-", "gem").replace("-pro-preview", "").replace("-pro", "").replace("gpt-", "gpt").replace("-sol", "").replace("-astra", "") for c in CORPORA}
+    short = {
+        c: c.replace("claude-opus-", "op")
+        .replace("-20250514", "")
+        .replace("gemini-", "gem")
+        .replace("-pro-preview", "")
+        .replace("-pro", "")
+        .replace("gpt-", "gpt")
+        .replace("-sol", "")
+        .replace("-astra", "")
+        for c in CORPORA
+    }
     print(f"{len(rows)} topics, {errors} errors; hits per 1k words")
     print("rule  " + " ".join(f"{short[c]:>8}" for c in CORPORA))
     for r in rules:

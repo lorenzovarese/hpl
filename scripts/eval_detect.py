@@ -6,6 +6,7 @@ scored for comparison (no held-out Graphite text exists).
 
 Usage: python -I scripts/eval_detect.py data/raw 200
 """
+
 import re
 import sys
 from collections import Counter, defaultdict
@@ -28,7 +29,8 @@ def family(slug):
 def main(raw, n):
     df = pd.read_parquet(Path(raw) / "dactyl/train.parquet", columns=["text", "model", "domain"])
     dactyl_only = {s: p for s, p in profiles.load_all().items() if s.endswith("-dactyl")}
-    exact = Counter(); fam = Counter(); total = Counter(); conf = defaultdict(Counter)
+    exact, fam, total = Counter(), Counter(), Counter()
+    conf = defaultdict(Counter)
     for raw_model in df.model.unique():
         slug = re.sub(r"[^a-z0-9]+", "-", raw_model.lower()).strip("-") + "-dactyl"
         if slug not in dactyl_only:
@@ -50,9 +52,11 @@ def main(raw, n):
     print(f"{'model':40} {'n':>4} {'exact':>6} {'family':>7}  most common guess")
     for s in sorted(total):
         g, c = conf[s].most_common(1)[0]
-        print(f"{s:40} {total[s]:4} {exact[s]/total[s]:6.0%} {fam[s]/total[s]:7.0%}  {g} ({c})")
+        print(f"{s:40} {total[s]:4} {exact[s] / total[s]:6.0%} {fam[s] / total[s]:7.0%}  {g} ({c})")
     T = sum(total.values())
-    print(f"{'ALL':40} {T:4} {sum(exact.values())/T:6.0%} {sum(fam.values())/T:7.0%}   chance: {1/len(total):.0%} exact")
+    print(
+        f"{'ALL':40} {T:4} {sum(exact.values()) / T:6.0%} {sum(fam.values()) / T:7.0%}   chance: {1 / len(total):.0%} exact"
+    )
 
 
 if __name__ == "__main__":

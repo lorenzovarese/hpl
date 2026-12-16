@@ -6,6 +6,7 @@ never saw.
 
 Usage: python -I scripts/eval_graphite_holdout.py data/raw 500
 """
+
 from __future__ import annotations
 
 import re
@@ -56,7 +57,9 @@ def main(raw: Path, n_test: int):
         w = f"{wrong[0][0]} ({wrong[0][1]})" if wrong else "-"
         print(f"{m:28} {exact[m] / total[m]:6.0%} {fam[m] / total[m]:7.0%}  {w}")
     T = sum(total.values())
-    print(f"{'ALL':28} {sum(exact.values()) / T:6.0%} {sum(fam.values()) / T:7.0%}   chance {1 / len(MODELS):.0%} exact")
+    print(
+        f"{'ALL':28} {sum(exact.values()) / T:6.0%} {sum(fam.values()) / T:7.0%}   chance {1 / len(MODELS):.0%} exact"
+    )
 
 
 if __name__ == "__main__":

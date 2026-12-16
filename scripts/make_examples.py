@@ -1,7 +1,8 @@
 """Write examples/README.md: what hpl reports on each example, as a page GitHub can show.
 
-    python -I scripts/make_examples.py
+python -I scripts/make_examples.py
 """
+
 from __future__ import annotations
 
 import difflib
@@ -14,9 +15,15 @@ from hpl.lint import lint
 
 EX = Path(__file__).resolve().parent.parent / "examples"
 SEV = {"error": "🔴 error", "warn": "🟠 warn", "info": "🔵 info"}
-CASES = [("ai_draft.md", "general", "A paragraph written the way language models tend to write."),
-         ("report/report.md", "report", "A short engineering note with its own `report/.hpl.yaml`. "
-                                        "It is linted with `--genre report`, so the reader rules count as errors.")]
+CASES = [
+    ("ai_draft.md", "general", "A paragraph written the way language models tend to write."),
+    (
+        "report/report.md",
+        "report",
+        "A short engineering note with its own `report/.hpl.yaml`. "
+        "It is linted with `--genre report`, so the reader rules count as errors.",
+    ),
+]
 
 
 def shown(text: str, f) -> tuple[int, int]:
@@ -35,7 +42,7 @@ def annotate(text: str, findings) -> str:
     """The text in a <pre> block: flagged spans in bold, rule ids in superscript after each span."""
     bold, taken = [], set()
     spans = [(shown(text, f), f.rule) for f in findings]
-    for (a, b), _ in sorted(spans, key=lambda x: x[0][1] - x[0][0]):   # shortest spans win where they overlap
+    for (a, b), _ in sorted(spans, key=lambda x: x[0][1] - x[0][0]):  # shortest spans win where they overlap
         if not set(range(a, b)) & taken:
             bold.append((a, b))
             taken |= set(range(a, b))
@@ -64,15 +71,19 @@ def table(res) -> str:
     for f in res.findings:
         line = text.count("\n", 0, f.start) + 1
         col = f.start - (text.rfind("\n", 0, f.start) + 1) + 1
-        excerpt = text[f.start:f.end]
+        excerpt = text[f.start : f.end]
         excerpt = excerpt if len(excerpt) <= 60 else excerpt[:57] + "..."
         if f.fix is not None:
-            fix = ("delete" if not f.fix.strip() else f"`{f.fix.strip()}`") + (" (safe)" if f.confidence >= fixer.SAFE_CONFIDENCE else " (needs a look)")
+            fix = ("delete" if not f.fix.strip() else f"`{f.fix.strip()}`") + (
+                " (safe)" if f.confidence >= fixer.SAFE_CONFIDENCE else " (needs a look)"
+            )
         else:
             fix = cell(f.suggestion or "")
         name = rule_name(f.rule)
-        rows.append(f"| {line}:{col} | {SEV[f.severity]} | **{f.rule}** {cell(name)} | {cell(f.message)} "
-                    f"| <code>{cell(excerpt)}</code> | {fix} |")
+        rows.append(
+            f"| {line}:{col} | {SEV[f.severity]} | **{f.rule}** {cell(name)} | {cell(f.message)} "
+            f"| <code>{cell(excerpt)}</code> | {fix} |"
+        )
     return "\n".join(rows)
 
 
@@ -82,27 +93,58 @@ def section(path: str, genre: str, blurb: str) -> str:
     res = lint(text, genre=genre, path=file)
     counts = {s: sum(f.severity == s for f in res.findings) for s in SEV}
     flag = "" if genre == "general" else f" --genre {genre}"
-    parts = [f"## [`{path}`]({path})", "", blurb, "",
-             "```console", f"$ hpl lint {path}{flag}", "```", "",
-             f"**{len(res.findings)} findings**: {counts['error']} error, {counts['warn']} warn, {counts['info']} info. "
-             f"Model profile: {res.profile or 'none (no model tells found)'}.", "",
-             "### The text, with each finding marked", "", annotate(text, res.findings), "",
-             "### Findings", "", table(res), ""]
+    parts = [
+        f"## [`{path}`]({path})",
+        "",
+        blurb,
+        "",
+        "```console",
+        f"$ hpl lint {path}{flag}",
+        "```",
+        "",
+        f"**{len(res.findings)} findings**: {counts['error']} error, {counts['warn']} warn, {counts['info']} info. "
+        f"Model profile: {res.profile or 'none (no model tells found)'}.",
+        "",
+        "### The text, with each finding marked",
+        "",
+        annotate(text, res.findings),
+        "",
+        "### Findings",
+        "",
+        table(res),
+        "",
+    ]
     new, applied = fixer.apply(text, res.findings, doc=res.doc)
     if applied:
         diff = "".join(difflib.unified_diff(text.splitlines(True), new.splitlines(True), path, path + " (fixed)"))
-        parts += ["### Safe fixes", "", "```console", f"$ hpl fix {path} --diff", "```", "",
-                  "```diff", diff.rstrip("\n"), "```", "",
-                  f"{len(applied)} fixes applied. The rest need a person or the prompt from `hpl prompt {path}`.", ""]
+        parts += [
+            "### Safe fixes",
+            "",
+            "```console",
+            f"$ hpl fix {path} --diff",
+            "```",
+            "",
+            "```diff",
+            diff.rstrip("\n"),
+            "```",
+            "",
+            f"{len(applied)} fixes applied. The rest need a person or the prompt from `hpl prompt {path}`.",
+            "",
+        ]
     return "\n".join(parts)
 
 
 if __name__ == "__main__":
-    page = ["# Examples", "",
-            "What `hpl` reports on the two example files. This page is generated by `scripts/make_examples.py`, "
-            "so it matches the current rules.", "",
-            "Severity: 🔴 error, 🟠 warn, 🔵 info. A fix marked *safe* is applied by `hpl fix`. "
-            "The others are applied only with `hpl fix --all`.", ""]
+    page = [
+        "# Examples",
+        "",
+        "What `hpl` reports on the two example files. This page is generated by `scripts/make_examples.py`, "
+        "so it matches the current rules.",
+        "",
+        "Severity: 🔴 error, 🟠 warn, 🔵 info. A fix marked *safe* is applied by `hpl fix`. "
+        "The others are applied only with `hpl fix --all`.",
+        "",
+    ]
     page += [section(*c) for c in CASES]
     (EX / "README.md").write_text("\n".join(page))
     print("examples/README.md written")

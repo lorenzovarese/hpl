@@ -11,6 +11,7 @@ weigh() moves each finding's severity one step along that evidence:
 Rules in WEAK are heuristics that only separate a few models from humans; at
 ratio <= DOWN their info findings are dropped.
 """
+
 from __future__ import annotations
 
 import functools
@@ -22,7 +23,7 @@ from .findings import Finding, Severity
 
 UP = 5.0
 DOWN = 0.67
-MIN_HITS = 10           # model + human hits behind a ratio before it moves a severity
+MIN_HITS = 10  # model + human hits behind a ratio before it moves a severity
 WEAK = {"E4", "B11"}
 ALIASES = {"claude-opus-4": "claude-opus-4-20250514"}
 

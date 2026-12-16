@@ -1,4 +1,5 @@
 """Apply deterministic fixes."""
+
 from __future__ import annotations
 
 import bisect
@@ -8,15 +9,14 @@ from collections import Counter
 from .findings import Finding
 
 SAFE_CONFIDENCE = 0.8
-TIDY_REACH = 3      # characters on each side of a fix that tidy() may touch
+TIDY_REACH = 3  # characters on each side of a fix that tidy() may touch
 
 
 class FixInvariantError(RuntimeError):
     """Applying the fixes would change protected text that no fix was allowed to touch."""
 
 
-def apply(text: str, findings: list[Finding], min_conf: float = SAFE_CONFIDENCE,
-          doc=None) -> tuple[str, list[Finding]]:
+def apply(text: str, findings: list[Finding], min_conf: float = SAFE_CONFIDENCE, doc=None) -> tuple[str, list[Finding]]:
     """Apply every fix with confidence >= min_conf that does not overlap an earlier one.
 
     With `doc` (the Document the findings came from), tidying never reaches into
@@ -38,7 +38,7 @@ def apply(text: str, findings: list[Finding], min_conf: float = SAFE_CONFIDENCE,
     for f in reversed(accepted):
         # tidy only a small window around each fix, never the whole text, and never protected text
         a, b = _window(protected, f.start, f.end, len(out))
-        window = out[a:f.start] + f.fix + out[f.end:b]
+        window = out[a : f.start] + f.fix + out[f.end : b]
         out = out[:a] + tidy(window) + out[b:]
     if accepted:
         out = _collapse_blank_lines(out, text)
@@ -54,7 +54,7 @@ def _window(protected: list[tuple[int, int]], start: int, end: int, n: int) -> t
     a, b = max(0, start - TIDY_REACH), min(n, end + TIDY_REACH)
     lo = max(0, bisect.bisect_left(protected, (a, -1)) - 1)
     hi = bisect.bisect_left(protected, (start, -1))
-    for s, e in protected[lo:hi]:
+    for _, e in protected[lo:hi]:
         if a < e <= start:
             a = e
     j = bisect.bisect_left(protected, (end, -1))
@@ -65,8 +65,7 @@ def _window(protected: list[tuple[int, int]], start: int, end: int, n: int) -> t
 
 def _check_protected(old: str, new: str, protected, accepted: list[Finding]) -> None:
     fixed = [(f.start, f.end) for f in accepted]
-    kept = Counter(old[s:e] for s, e in protected
-                   if not any(a < e and s < b for a, b in fixed) and old[s:e].strip())
+    kept = Counter(old[s:e] for s, e in protected if not any(a < e and s < b for a, b in fixed) and old[s:e].strip())
     for span, n in kept.items():
         if new.count(span) < n:
             raise FixInvariantError(f"a fix changed protected text {span[:60]!r}; no fix was applied")

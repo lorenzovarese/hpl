@@ -5,6 +5,7 @@ played back as frames of a looping SVG animation. No dependencies beyond Python.
 
     python -I scripts/make_demo.py
 """
+
 from __future__ import annotations
 
 import os
@@ -14,11 +15,9 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-COMMANDS = ["hpl lint ai_draft.md",
-            "hpl fix ai_draft.md --diff",
-            "hpl lint report/report.md --genre report"]
+COMMANDS = ["hpl lint ai_draft.md", "hpl fix ai_draft.md --diff", "hpl lint report/report.md --genre report"]
 COLS, ROWS = 120, 30
-CW, LH, PAD, TOP = 8.4, 18, 16, 40          # char width, line height, padding, title bar
+CW, LH, PAD, TOP = 8.4, 18, 16, 40  # char width, line height, padding, title bar
 FG, BG = "#d4d4d4", "#1e1e1e"
 SGR = {"31": "#f87171", "33": "#facc15", "36": "#22d3ee", "32": "#4ade80"}
 TYPE_MS, LINE_MS, AFTER_TYPE_MS, HOLD_MS = 45, 30, 500, 7000
@@ -26,8 +25,9 @@ TYPE_MS, LINE_MS, AFTER_TYPE_MS, HOLD_MS = 45, 30, 500, 7000
 
 def run(cmd: str) -> str:
     env = dict(os.environ, PATH=f"{ROOT / '.venv/bin'}:{os.environ['PATH']}", COLUMNS=str(COLS))
-    out = subprocess.run(["script", "-qec", cmd, "/dev/null"], cwd=ROOT / "examples",
-                         env=env, capture_output=True, text=True).stdout
+    out = subprocess.run(
+        ["script", "-qec", cmd, "/dev/null"], cwd=ROOT / "examples", env=env, capture_output=True, text=True
+    ).stdout
     return out.replace("\r", "")
 
 
@@ -46,10 +46,10 @@ def wrap(segs: list[tuple[str, str]]) -> list[list[tuple[str, str]]]:
     rows, row, n = [], [], 0
     for text, color in segs:
         while text:
-            take = text[:COLS - n]
+            take = text[: COLS - n]
             row.append((take, color))
             n += len(take)
-            text = text[len(take):]
+            text = text[len(take) :]
             if n == COLS:
                 rows.append(row)
                 row, n = [], 0
@@ -67,7 +67,7 @@ def frames() -> list[tuple[list, int]]:
     for cmd in COMMANDS:
         screen.append([("$ ", SGR["32"])])
         for i in range(0, len(cmd), 2):
-            screen[-1] = [("$ ", SGR["32"]), (cmd[:i + 2], "#ffffff")]
+            screen[-1] = [("$ ", SGR["32"]), (cmd[: i + 2], "#ffffff")]
             snap(TYPE_MS * 2)
         out[-1] = (out[-1][0], AFTER_TYPE_MS)
         for line in run(cmd).rstrip("\n").split("\n"):
@@ -120,4 +120,6 @@ if __name__ == "__main__":
     dest.parent.mkdir(exist_ok=True)
     fr = frames()
     dest.write_text(svg(fr))
-    print(f"{dest.relative_to(ROOT)}: {len(fr)} frames, {sum(ms for _, ms in fr) / 1000:.1f}s, {dest.stat().st_size // 1024} KB")
+    print(
+        f"{dest.relative_to(ROOT)}: {len(fr)} frames, {sum(ms for _, ms in fr) / 1000:.1f}s, {dest.stat().st_size // 1024} KB"
+    )

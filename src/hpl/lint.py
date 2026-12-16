@@ -6,11 +6,12 @@ returns new ones (dataclasses.replace). How rules interact (which gives way to
 which, which may delete protected text, what calibration and genres do) is
 read from each rule's RuleSpec in findings.py, so no stage names a rule.
 """
+
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from enum import Enum
-from typing import Callable, Union
 
 from . import calibration, config, discourse, patterns, profiles, reader, syntax
 from .config import Settings
@@ -22,11 +23,11 @@ SEV_ORDER = {s.value: s.rank for s in Severity}
 
 
 class ProfileMode(Enum):
-    AUTO = "auto"   # pick the closest profile, or none when no tell matched
-    NONE = "none"   # no model profile, no calibration
+    AUTO = "auto"  # pick the closest profile, or none when no tell matched
+    NONE = "none"  # no model profile, no calibration
 
 
-Profile = Union[ProfileMode, str]
+Profile = ProfileMode | str
 
 
 class UnknownProfile(ValueError):
@@ -52,8 +53,8 @@ class LintOptions:
     genre: str = "general"
     profile: Profile = ProfileMode.AUTO
     calibrate: bool = True
-    path: str | None = None             # locates the project's .hpl.yaml
-    settings: Settings | dict | None = None   # overrides the .hpl.yaml
+    path: str | None = None  # locates the project's .hpl.yaml
+    settings: Settings | dict | None = None  # overrides the .hpl.yaml
 
     def __post_init__(self):
         if self.genre not in GENRES:
@@ -82,7 +83,7 @@ class Result:
 class Context:
     doc: Document
     options: LintOptions
-    profile: str | None     # the profile in use, after auto-detection
+    profile: str | None  # the profile in use, after auto-detection
 
 
 Stage = Callable[[list[Finding], Context], list[Finding]]
@@ -161,15 +162,18 @@ def demote_protected_fixes(found: list[Finding], ctx: Context) -> list[Finding]:
 
 def resolve_overlaps(found: list[Finding], ctx: Context) -> list[Finding]:
     """Drop findings that overlap a finding of a rule their spec yields to."""
+
     def yields(f: Finding) -> bool:
         spec = f.spec
         if not spec.yields_to:
             return False
         anyone = "*" in spec.yields_to
-        return any(o.start < f.end and f.start < o.end + spec.yield_slack
-                   for o in found
-                   if o.rule.base != spec.id and (anyone or o.rule.base in spec.yields_to)
-                   and not o.spec.yields_to)
+        return any(
+            o.start < f.end and f.start < o.end + spec.yield_slack
+            for o in found
+            if o.rule.base != spec.id and (anyone or o.rule.base in spec.yields_to) and not o.spec.yields_to
+        )
+
     return [f for f in found if not yields(f)]
 
 
@@ -190,5 +194,12 @@ def order(found: list[Finding], ctx: Context) -> list[Finding]:
     return sorted(found, key=lambda f: (f.start, f.severity.rank, f.rule))
 
 
-STAGES: tuple[Stage, ...] = (raise_for_genre, calibrate, drop_quoted, demote_protected_fixes,
-                             resolve_overlaps, dedupe, order)
+STAGES: tuple[Stage, ...] = (
+    raise_for_genre,
+    calibrate,
+    drop_quoted,
+    demote_protected_fixes,
+    resolve_overlaps,
+    dedupe,
+    order,
+)
