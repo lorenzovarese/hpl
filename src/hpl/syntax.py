@@ -6,7 +6,6 @@ import re
 from importlib import resources
 
 import yaml
-from lemminflect import getInflection
 
 from .document import _MATH
 from .findings import Finding
@@ -91,6 +90,7 @@ def _is_be_root(tok):
 
 
 def _inflect(word: str, tag: str) -> str:
+    from lemminflect import getInflection   # lemminflect imports spaCy; load it only when linting
     head, _, rest = word.partition(" ")
     if tag in ("VBD", "VBZ", "VBG", "VBN", "NNS", "VBP", "VB", "JJR", "JJS", "RBR"):
         inf = getInflection(head, tag=tag)

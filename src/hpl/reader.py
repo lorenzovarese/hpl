@@ -12,8 +12,6 @@ import bisect
 import re
 from collections import Counter
 
-from lemminflect import getAllLemmas
-
 from .config import Settings
 from .document import _MATH
 from .findings import Finding
@@ -120,6 +118,8 @@ def r2(doc, cfg) -> list[Finding]:
     # non-words ("nbins", "perday") are code leaking into prose
     def allowed(word: str) -> bool:
         return any(p.fullmatch(word) for p in cfg.allow)
+
+    from lemminflect import getAllLemmas    # lemminflect imports spaCy; load it only when linting
 
     backticked = {m.group(1) for m in _BACKTICK_WORD.finditer(doc.text)
                   if ("_" in m.group(1) or not getAllLemmas(m.group(1).lower())) and not allowed(m.group(1))}
