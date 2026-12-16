@@ -1,8 +1,8 @@
-# hpl
+# hpl (Human-Patterned Language)
 
 ![hpl lint, fix and the reader rules running in a terminal](docs/demo.svg)
 
-A static linter and fixer for AI writing patterns. It flags the habits that make text read as machine-written (stock vocabulary, contrast reflexes, announced importance, uniform rhythm) and the habits that lose a reader who was not in the room (private labels, undefined terms, code names in prose). It runs offline with no LLM: regular expressions, spaCy part-of-speech tags, dependency parses and named entities, plus n-gram profiles measured from model output.
+A static linter and fixer for AI writing patterns. It flags the habits that make text read as machine-written (stock vocabulary, contrast reflexes, announced importance, uniform rhythm) and the habits that lose a reader who was not in the room. Picture AI-generated meeting notes sent to someone who missed the meeting: they refer to "the March fix" as if everyone knows what it was, use acronyms nobody defined and name projects by internal code names. It runs offline with no LLM: regular expressions, spaCy part-of-speech tags, dependency parses and named entities, plus n-gram profiles measured from model output.
 
 The rules come from the Human-Patterned Language (HPL) editing prompt. What can be checked mechanically is checked here. What needs judgment goes into a trimmed prompt that `hpl prompt` writes for an LLM.
 
