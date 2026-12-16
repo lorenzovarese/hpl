@@ -181,8 +181,14 @@ python -I scripts/precision.py data/raw                 # labels in data/labels/
 ## Development
 
 ```bash
-pip install -e ".[test]"
+pip install -e ".[dev]"
+pre-commit install          # runs the checks below on every commit
 python -I -m pytest -q tests
+ruff check . && ruff format --check .
 ```
+
+The pre-commit hooks fix trailing whitespace, end-of-file newlines and line endings, check YAML, TOML and JSON files, block merge-conflict markers and files over 1 MB, then run `ruff check --fix` and `ruff format`. `pre-commit run --all-files` runs them on the whole repository.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and on every pull request into `main`. One job runs `ruff check` and `ruff format --check`. The other runs pytest on Python 3.10 to 3.14.
 
 `python -I scripts/make_demo.py` rebuilds the terminal demo at the top of this page and `python -I scripts/make_examples.py` rebuilds `examples/README.md`, both from the current output.

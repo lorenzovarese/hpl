@@ -5,6 +5,7 @@ Each lintable block is parsed with spaCy on a *masked* copy of its text: inline
 markdown is blanked out character for character, so every offset in the parse
 is also an offset in the original text.
 """
+
 from __future__ import annotations
 
 import bisect
@@ -14,9 +15,24 @@ import re
 from dataclasses import dataclass, field
 
 PROTECTED_ENTS = {
-    "PERSON", "ORG", "GPE", "LOC", "FAC", "NORP", "PRODUCT", "EVENT",
-    "WORK_OF_ART", "LAW", "DATE", "TIME", "MONEY", "PERCENT", "QUANTITY",
-    "CARDINAL", "ORDINAL", "LANGUAGE",
+    "PERSON",
+    "ORG",
+    "GPE",
+    "LOC",
+    "FAC",
+    "NORP",
+    "PRODUCT",
+    "EVENT",
+    "WORK_OF_ART",
+    "LAW",
+    "DATE",
+    "TIME",
+    "MONEY",
+    "PERCENT",
+    "QUANTITY",
+    "CARDINAL",
+    "ORDINAL",
+    "LANGUAGE",
 }
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -25,7 +41,7 @@ _QUOTE = re.compile(r"^\s*>")
 _FENCE = re.compile(r"^\s*(```|~~~)")
 _TABLE = re.compile(r"^\s*\|")
 _HR = re.compile(r"^\s*([-*_])(\s*\1){2,}\s*$")
-_DIV = re.compile(r"^\s*:{3,}")             # Pandoc/Quarto fenced div: ::: notes, ::::
+_DIV = re.compile(r"^\s*:{3,}")  # Pandoc/Quarto fenced div: ::: notes, ::::
 _FRONT_END = re.compile(r"^(?:---|\.\.\.)\s*$")
 
 _INLINE_CODE = re.compile(r"`[^`\n]+`")
@@ -35,8 +51,10 @@ _DISPLAY_MATH = re.compile(r"^\s*(?:\$\$|\\\[)")
 _URL = re.compile(r"https?://\S+")
 _LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
 # inline HTML: a tag needs a letter right after "<" and well-formed attributes, so "a < b > c" stays text
-_HTML = re.compile(r"<!--.*?-->|</?[A-Za-z][A-Za-z0-9-]*"
-                   r"(?:\s+[A-Za-z_:][\w:.-]*(?:\s*=\s*(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s\"'=<>`]+))?)*\s*/?>")
+_HTML = re.compile(
+    r"<!--.*?-->|</?[A-Za-z][A-Za-z0-9-]*"
+    r"(?:\s+[A-Za-z_:][\w:.-]*(?:\s*=\s*(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s\"'=<>`]+))?)*\s*/?>"
+)
 _EMPH = re.compile(r"(\*\*|__|(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*]))")
 _WORD_AT = re.compile(r"[^\W\d_][\w'’-]*")
 _QUOTED = re.compile(r"\"[^\"\n]{1,400}\"|“[^”\n]{1,400}”")
@@ -46,18 +64,19 @@ _QUOTED = re.compile(r"\"[^\"\n]{1,400}\"|“[^”\n]{1,400}”")
 def nlp():
     # imported here so that `hpl rules`, `--help` and option checks never load spaCy
     import spacy
+
     # HPL_SPACY_MODEL=en_core_web_trf for better parses, at roughly 20x the time
     return spacy.load(os.environ.get("HPL_SPACY_MODEL", "en_core_web_sm"))
 
 
 @dataclass
 class Block:
-    kind: str          # heading | para | item | quote | code | table
-    start: int         # absolute offset of the content (markup prefix excluded)
+    kind: str  # heading | para | item | quote | code | table
+    start: int  # absolute offset of the content (markup prefix excluded)
     end: int
-    level: int = 0     # heading level
-    section: int = 0   # index of the heading-delimited section
-    para: int = -1     # running index over para/item blocks
+    level: int = 0  # heading level
+    section: int = 0  # index of the heading-delimited section
+    para: int = -1  # running index over para/item blocks
     doc: object = None  # spaCy Doc of the masked block text
 
     @property
@@ -67,9 +86,9 @@ class Block:
 
 @dataclass
 class Sentence:
-    span: object       # spaCy Span
+    span: object  # spaCy Span
     block: Block
-    index: int         # running index over all prose sentences
+    index: int  # running index over all prose sentences
 
     @property
     def start(self) -> int:
@@ -107,18 +126,18 @@ def mask_inline(text: str) -> str:
         # replace code with a neutral noun-like placeholder of the same length
         n = m.end() - m.start()
         word = ("code" + "x" * n)[:n]
-        chars[m.start():m.end()] = list(word)
+        chars[m.start() : m.end()] = list(word)
     for m in _MATH.finditer(text):
         # a formula reads as a noun phrase: "so $m=1.2$" -> "so mathx"
         n = m.end() - m.start()
-        chars[m.start():m.end()] = list(("math" + "x" * n)[:n])
+        chars[m.start() : m.end()] = list(("math" + "x" * n)[:n])
     for m in _HTML.finditer(text):
         blank(m.start(), m.end())
     for m in _EMPH.finditer(text):
         blank(m.start(), m.end())
     for m in _URL.finditer(text):
         n = m.end() - m.start()
-        chars[m.start():m.end()] = list(("url" + "x" * n)[:n])
+        chars[m.start() : m.end()] = list(("url" + "x" * n)[:n])
     return "".join(chars).replace("\n", " ")
 
 
@@ -130,13 +149,13 @@ class Document:
     sentences: list[Sentence] = field(default_factory=list)
     protected: list[tuple[int, int]] = field(default_factory=list)
     quoted: list[tuple[int, int]] = field(default_factory=list)
-    html: list[tuple[int, int]] = field(default_factory=list)      # inline HTML tags and comments
-    cache: dict = field(default_factory=dict, repr=False, compare=False)   # per-document results (tell matches)
+    html: list[tuple[int, int]] = field(default_factory=list)  # inline HTML tags and comments
+    cache: dict = field(default_factory=dict, repr=False, compare=False)  # per-document results (tell matches)
     _line_starts: list[int] = field(default_factory=list)
 
     # ------------------------------------------------------------------ build
     @classmethod
-    def from_text(cls, text: str, genre: str = "general") -> "Document":
+    def from_text(cls, text: str, genre: str = "general") -> Document:
         d = cls(text=text, genre=genre)
         d._line_starts = [0] + [m.end() for m in re.finditer(r"\n", text)]
         d._split_blocks()
@@ -214,8 +233,7 @@ class Document:
                 close()
                 section += 1
                 hs = off + m.start(2)
-                self.blocks.append(Block("heading", hs, hs + len(m.group(2)),
-                                         level=len(m.group(1)), section=section))
+                self.blocks.append(Block("heading", hs, hs + len(m.group(2)), level=len(m.group(1)), section=section))
                 i += 1
                 continue
             if _TABLE.match(ln):
@@ -254,8 +272,8 @@ class Document:
 
     def _parse(self):
         lintable = [b for b in self.blocks if b.lintable]
-        masked = [mask_inline(self.text[b.start:b.end]) for b in lintable]
-        for b, doc in zip(lintable, nlp().pipe(masked)):
+        masked = [mask_inline(self.text[b.start : b.end]) for b in lintable]
+        for b, doc in zip(lintable, nlp().pipe(masked), strict=True):
             b.doc = doc
         idx = 0
         for b in lintable:
@@ -297,7 +315,7 @@ class Document:
     def cuts_protected(self, start: int, end: int) -> bool:
         """True if [start, end) covers part of a protected span without covering all of it."""
         i = bisect.bisect_left(self.protected, (start, -1))
-        for s, e in self.protected[max(0, i - 1):]:
+        for s, e in self.protected[max(0, i - 1) :]:
             if s >= end:
                 break
             if s < end and start < e and not (start <= s and e <= end):
@@ -313,7 +331,7 @@ class Document:
 
     def is_protected(self, start: int, end: int) -> bool:
         i = bisect.bisect_right(self.protected, (end, float("inf")))
-        for s, e in self.protected[max(0, i - 3):i + 1]:
+        for s, e in self.protected[max(0, i - 3) : i + 1]:
             if s < end and start < e:
                 return True
         return False
@@ -327,7 +345,7 @@ class Document:
         m = _WORD_AT.match(self.text, i)
         if not m or not m.group().islower():
             return False
-        return not re.match(r"[.:/@]\w|://", self.text[m.end():m.end() + 3])
+        return not re.match(r"[.:/@]\w|://", self.text[m.end() : m.end() + 3])
 
     def in_quote(self, start: int, end: int) -> bool:
         """True if the span sits inside quoted speech or a quote block."""

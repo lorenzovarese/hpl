@@ -1,4 +1,5 @@
 """Fixer safety, config validation, the rule registry, typed findings and the CLI contract."""
+
 from dataclasses import FrozenInstanceError
 from pathlib import Path
 
@@ -28,13 +29,16 @@ def fixed(text, **kw):
 
 
 # ------------------------------------------------------------------ 1. fixer safety
-@pytest.mark.parametrize("src,expected", [
-    ("Furthermore, iPhone users saw it.", "iPhone users saw it."),
-    ("In conclusion, macOS support works.", "macOS support works."),
-    ("Furthermore, eBay sellers saw it.", "eBay sellers saw it."),
-    ("Furthermore, config.yaml holds the settings.", "config.yaml holds the settings."),
-    ("Furthermore, the tool works.", "The tool works."),
-])
+@pytest.mark.parametrize(
+    "src,expected",
+    [
+        ("Furthermore, iPhone users saw it.", "iPhone users saw it."),
+        ("In conclusion, macOS support works.", "macOS support works."),
+        ("Furthermore, eBay sellers saw it.", "eBay sellers saw it."),
+        ("Furthermore, config.yaml holds the settings.", "config.yaml holds the settings."),
+        ("Furthermore, the tool works.", "The tool works."),
+    ],
+)
 def test_fix_keeps_the_spelling_of_names(src, expected):
     assert fixed(src) == expected
 
@@ -75,15 +79,21 @@ def _cfg(tmp_path, body):
     return str(tmp_path / "a.md")
 
 
-@pytest.mark.parametrize("body,needle", [
-    ('notation:\n  - forbid: "T(n,"\n    use: "T(k,n)"\n', "notation[0].forbid: invalid regex"),
-    ("glossary:\n  code_names: [fastpath]\n", "glossary.code_names must be a dict"),
-    ("glossary:\n  terms: warm cache\n", "glossary.terms must be a list"),
-    ("notation:\n  - forbid: x\n", "needs both 'forbid' and 'use'"),
-    ("reserved:\n  - {symbol: '\\lambda', means: rate, conflicts: ['(']}\n", "reserved[0].conflicts[0]: invalid regex"),
-    ("glossary:\n  code_names:\n    warm: {replace: x, exept: [y]}\n", "unknown keys ['exept']"),
-    ("glossary: [\n", "not valid YAML"),
-])
+@pytest.mark.parametrize(
+    "body,needle",
+    [
+        ('notation:\n  - forbid: "T(n,"\n    use: "T(k,n)"\n', "notation[0].forbid: invalid regex"),
+        ("glossary:\n  code_names: [fastpath]\n", "glossary.code_names must be a dict"),
+        ("glossary:\n  terms: warm cache\n", "glossary.terms must be a list"),
+        ("notation:\n  - forbid: x\n", "needs both 'forbid' and 'use'"),
+        (
+            "reserved:\n  - {symbol: '\\lambda', means: rate, conflicts: ['(']}\n",
+            "reserved[0].conflicts[0]: invalid regex",
+        ),
+        ("glossary:\n  code_names:\n    warm: {replace: x, exept: [y]}\n", "unknown keys ['exept']"),
+        ("glossary: [\n", "not valid YAML"),
+    ],
+)
 def test_bad_config_names_file_and_key(tmp_path, body, needle):
     path = _cfg(tmp_path, body)
     with pytest.raises(ConfigError) as e:
@@ -174,6 +184,7 @@ def test_findings_are_frozen():
 
 def test_calibration_returns_new_findings():
     from hpl import calibration
+
     text = "The tool works — mostly. The plan — sadly — failed."
     before = lint(text, profile="claude-opus-5-5", calibrate=False).findings
     snapshot = [(f.rule, f.severity, dict(f.data)) for f in before]
@@ -184,8 +195,9 @@ def test_calibration_returns_new_findings():
 def test_lint_is_deterministic():
     text = (ROOT / "examples" / "ai_draft.md").read_text()
     a, b = lint(text), lint(text)
-    assert [(f.rule, f.start, f.severity, f.message) for f in a.findings] == \
-           [(f.rule, f.start, f.severity, f.message) for f in b.findings]
+    assert [(f.rule, f.start, f.severity, f.message) for f in a.findings] == [
+        (f.rule, f.start, f.severity, f.message) for f in b.findings
+    ]
 
 
 # ------------------------------------------------------------------ 6. CLI contract
@@ -229,10 +241,10 @@ def test_non_utf8_input_exits_2(tmp_path, capsys):
 # ------------------------------------------------------------------ R2 allowlist
 def test_r2_allow_list():
     text = "Rule R2 and B11 fire, and spaCy parses. The nbins value and run_all stay flagged."
-    plain = {text[f.start:f.end] for f in lint(text, profile=None, settings={}).findings if f.rule == "R2"}
+    plain = {text[f.start : f.end] for f in lint(text, profile=None, settings={}).findings if f.rule == "R2"}
     assert {"R2", "B11", "spaCy", "run_all"} <= plain
     cfg = {"glossary": {"allow": [r"[BR]\d{1,2}", "spaCy"]}}
-    allowed = {text[f.start:f.end] for f in lint(text, profile=None, settings=cfg).findings if f.rule == "R2"}
+    allowed = {text[f.start : f.end] for f in lint(text, profile=None, settings=cfg).findings if f.rule == "R2"}
     assert allowed == {"run_all"}
 
 
@@ -254,14 +266,18 @@ def test_repo_config_allows_rule_ids():
 
 
 # ------------------------------------------------------------------ inline HTML
-@pytest.mark.parametrize("src,masked", [
-    ("<b>This guide</b><sup>D8</sup> how", "   This guide         D8       how"),
-    ('<a href="u" class=x>t</a> <br/> <!-- c -->', " " * 20 + "t" + " " * 21),
-    ("if a < b and c > d", "if a < b and c > d"),
-    ("n<5 and m>3", "n<5 and m>3"),
-])
+@pytest.mark.parametrize(
+    "src,masked",
+    [
+        ("<b>This guide</b><sup>D8</sup> how", "   This guide         D8       how"),
+        ('<a href="u" class=x>t</a> <br/> <!-- c -->', " " * 20 + "t" + " " * 21),
+        ("if a < b and c > d", "if a < b and c > d"),
+        ("n<5 and m>3", "n<5 and m>3"),
+    ],
+)
 def test_mask_inline_html(src, masked):
     from hpl.document import mask_inline
+
     assert mask_inline(src) == masked
 
 
@@ -294,6 +310,7 @@ def test_sentence_delete_may_not_cut_inline_code():
 def test_cli_import_does_not_load_spacy():
     import subprocess
     import sys
+
     code = "import sys, hpl.cli; hpl.cli.main(['rules']); print('spacy' in sys.modules, 'lemminflect' in sys.modules)"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
     assert out.strip().splitlines()[-1] == "False False"
@@ -302,6 +319,7 @@ def test_cli_import_does_not_load_spacy():
 def test_profile_validation_does_not_load_spacy():
     import subprocess
     import sys
+
     code = "import sys; from hpl.lint import parse_profile; parse_profile('gpt5'); print('spacy' in sys.modules)"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
     assert out.strip() == "False"
@@ -309,8 +327,9 @@ def test_profile_validation_does_not_load_spacy():
 
 def _terms(text, slug="gemini-2-5-pro"):
     from hpl import profiles
+
     p = profiles.load_all()[slug]
-    return [text[m.start:m.end].lower() for m, _ in profiles.select(p, profiles.text_matches(text))]
+    return [text[m.start : m.end].lower() for m, _ in profiles.select(p, profiles.text_matches(text))]
 
 
 def test_tells_match_both_apostrophes_and_any_case():
@@ -321,6 +340,7 @@ def test_tells_match_both_apostrophes_and_any_case():
 def test_tells_match_across_masked_markup():
     from hpl import profiles
     from hpl.document import Document
+
     doc = Document.from_text("The bridge is a <b>testament</b> to the town.")
     p = profiles.load_all()["gemini-2-5-pro"]
     assert "is a testament" in {m.term for m, _ in profiles.select(p, profiles.doc_matches(doc))}
@@ -328,6 +348,7 @@ def test_tells_match_across_masked_markup():
 
 def test_tell_groups_keep_regex_semantics():
     from hpl import profiles
+
     p = profiles.load_all()["gemini-2-5-pro"]
     picked = profiles.select(p, profiles.text_matches("Performance is not just a feature."))
     idx = sorted(p["_by_term"][m.term][0] for m, _ in picked)
@@ -339,8 +360,17 @@ def test_tell_groups_keep_regex_semantics():
 def test_detect_is_cached_per_document():
     from hpl import profiles
     from hpl.document import Document
+
     doc = Document.from_text("In today's fast-paced world, we leverage synergy.")
     profiles.detect(doc)
     first = doc.cache["tells"]
     profiles.run(doc, "gemini-2-5-pro")
     assert doc.cache["tells"] is first
+
+
+def test_sentence_delete_leaves_no_trailing_space():
+    assert (
+        fixed("The best part? It's free. Let's break it down.\nNext line.\n")
+        == "The best part? It's free.\nNext line.\n"
+    )
+    assert fixed("It's free. Let's break it down.") == "It's free."

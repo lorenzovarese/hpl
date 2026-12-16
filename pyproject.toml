@@ -17,6 +17,7 @@ dependencies = ["spacy>=3.7", "lemminflect>=0.2.3", "pyyaml>=6"]
 [project.optional-dependencies]
 build = ["pandas", "pyarrow"]
 test = ["pytest"]
+dev = ["pytest", "ruff==0.17.7", "pre-commit==4.7.0"]
 
 [project.urls]
 Homepage = "https://github.com/lorenzovarese/hpl"
@@ -29,3 +30,13 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 hpl = ["data/*.yaml", "data/*.json", "data/profiles/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, import order, pyupgrade, bugbear
+select = ["F", "E", "W", "I", "UP", "B"]
+# long regexes and rule tables read better on one line; the formatter wraps the rest
+ignore = ["E501"]

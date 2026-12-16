@@ -1,0 +1,29 @@
+# Install once with: pre-commit install
+# Run on every file with: pre-commit run --all-files
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # generated data and the demo animation are written by scripts; never rewrite them by hand
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        # examples/README.md is generated; a blank context line of a diff is a single space
+        exclude: ^(src/hpl/data/|docs/demo\.svg$|examples/README\.md$)
+      - id: end-of-file-fixer
+        exclude: ^(src/hpl/data/|docs/demo\.svg$)
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: ^(src/hpl/data/|docs/demo\.svg$)
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      - id: debug-statements
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format

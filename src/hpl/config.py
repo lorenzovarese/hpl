@@ -24,6 +24,7 @@ raises ConfigError naming the file and the key. The search walks up from the
 input file and stops at the repository root (a directory holding .git). It
 never reads a .hpl.yaml in the home directory or above it.
 """
+
 from __future__ import annotations
 
 import re
@@ -64,7 +65,7 @@ class Settings:
     terms: tuple[str, ...] = ()
     symbols: tuple[str, ...] = ()
     known_acronyms: tuple[str, ...] = ()
-    allow: tuple[re.Pattern, ...] = ()      # R2 never flags a word one of these matches in full
+    allow: tuple[re.Pattern, ...] = ()  # R2 never flags a word one of these matches in full
     notation: tuple[NotationRule, ...] = ()
     reserved: tuple[ReservedSymbol, ...] = ()
     source: Path | None = None
@@ -144,7 +145,8 @@ def normalise(raw: dict | Settings, src: Path | None = None) -> Settings:
             exc = _expect(v.get("except") or [], list, f"{key}.except", src)
             names[str(name)] = CodeName(
                 None if rep is None else str(_expect(rep, str, f"{key}.replace", src)),
-                tuple(re.compile(_rx(x, f"{key}.except[{i}]", src).pattern, re.I) for i, x in enumerate(exc)))
+                tuple(re.compile(_rx(x, f"{key}.except[{i}]", src).pattern, re.I) for i, x in enumerate(exc)),
+            )
         else:
             names[str(name)] = CodeName(None if v is None else str(_expect(v, str, key, src)))
 
@@ -153,8 +155,11 @@ def normalise(raw: dict | Settings, src: Path | None = None) -> Settings:
         r = _expect(r, dict, f"notation[{i}]", src)
         if "forbid" not in r or "use" not in r:
             raise ConfigError(f"{_where(src)}: notation[{i}] needs both 'forbid' and 'use'")
-        notation.append(NotationRule(_rx(r["forbid"], f"notation[{i}].forbid", src),
-                                     str(_expect(r["use"], str, f"notation[{i}].use", src))))
+        notation.append(
+            NotationRule(
+                _rx(r["forbid"], f"notation[{i}].forbid", src), str(_expect(r["use"], str, f"notation[{i}].use", src))
+            )
+        )
 
     reserved = []
     for i, r in enumerate(_expect(raw.get("reserved") or [], list, "reserved", src)):
@@ -162,18 +167,22 @@ def normalise(raw: dict | Settings, src: Path | None = None) -> Settings:
         if "symbol" not in r or "means" not in r:
             raise ConfigError(f"{_where(src)}: reserved[{i}] needs both 'symbol' and 'means'")
         conflicts = _expect(r.get("conflicts") or [], list, f"reserved[{i}].conflicts", src)
-        reserved.append(ReservedSymbol(
-            str(_expect(r["symbol"], str, f"reserved[{i}].symbol", src)),
-            str(_expect(r["means"], str, f"reserved[{i}].means", src)),
-            tuple(_rx(c, f"reserved[{i}].conflicts[{k}]", src) for k, c in enumerate(conflicts))))
+        reserved.append(
+            ReservedSymbol(
+                str(_expect(r["symbol"], str, f"reserved[{i}].symbol", src)),
+                str(_expect(r["means"], str, f"reserved[{i}].means", src)),
+                tuple(_rx(c, f"reserved[{i}].conflicts[{k}]", src) for k, c in enumerate(conflicts)),
+            )
+        )
 
     return Settings(
         code_names=names,
         terms=_strings(g.get("terms"), "glossary.terms", src),
         symbols=_strings(g.get("symbols"), "glossary.symbols", src),
         known_acronyms=_strings(g.get("known_acronyms"), "glossary.known_acronyms", src),
-        allow=tuple(_rx(x, f"glossary.allow[{i}]", src)
-                    for i, x in enumerate(_strings(g.get("allow"), "glossary.allow", src))),
+        allow=tuple(
+            _rx(x, f"glossary.allow[{i}]", src) for i, x in enumerate(_strings(g.get("allow"), "glossary.allow", src))
+        ),
         notation=tuple(notation),
         reserved=tuple(reserved),
         source=src,

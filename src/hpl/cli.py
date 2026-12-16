@@ -1,4 +1,5 @@
 """hpl: a static linter and fixer for AI writing patterns."""
+
 from __future__ import annotations
 
 import argparse
@@ -66,8 +67,11 @@ def _common(p):
     p.add_argument("file", help="text or markdown file, or - for stdin")
     p.add_argument("--genre", default="general", choices=GENRES)
     p.add_argument("--profile", default="auto", type=_profile_arg, help="model profile slug, 'auto', or 'none'")
-    p.add_argument("--no-calibrate", action="store_true",
-                   help="keep rule severities as written instead of weighting them by the profile's calibration ratios")
+    p.add_argument(
+        "--no-calibrate",
+        action="store_true",
+        help="keep rule severities as written instead of weighting them by the profile's calibration ratios",
+    )
 
 
 def cmd_lint(a) -> int:
@@ -76,18 +80,39 @@ def cmd_lint(a) -> int:
     fs = [f for f in res.findings if f.severity.rank <= floor]
     has_error = any(f.severity is Severity.ERROR for f in fs)
     if a.json:
-        print(json.dumps({
-            "profile": res.profile, "detected": res.detected, "metrics": res.metrics,
-            "findings": [dict(rule=str(f.rule), name=rule_name(f.rule), severity=f.severity.value,
-                              line=res.doc.linecol(f.start)[0], col=res.doc.linecol(f.start)[1],
-                              start=f.start, end=f.end, text=res.doc.text[f.start:f.end],
-                              message=f.message, fix=f.fix, confidence=f.confidence,
-                              suggestion=f.suggestion) for f in fs]}, indent=2, ensure_ascii=False))
+        print(
+            json.dumps(
+                {
+                    "profile": res.profile,
+                    "detected": res.detected,
+                    "metrics": res.metrics,
+                    "findings": [
+                        dict(
+                            rule=str(f.rule),
+                            name=rule_name(f.rule),
+                            severity=f.severity.value,
+                            line=res.doc.linecol(f.start)[0],
+                            col=res.doc.linecol(f.start)[1],
+                            start=f.start,
+                            end=f.end,
+                            text=res.doc.text[f.start : f.end],
+                            message=f.message,
+                            fix=f.fix,
+                            confidence=f.confidence,
+                            suggestion=f.suggestion,
+                        )
+                        for f in fs
+                    ],
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
         return EXIT_FINDINGS if has_error else EXIT_OK
     color = sys.stdout.isatty() and not a.no_color
     for f in fs:
         ln, col = res.doc.linecol(f.start)
-        ex = res.doc.text[f.start:f.end].replace("\n", " ")
+        ex = res.doc.text[f.start : f.end].replace("\n", " ")
         ex = ex if len(ex) <= 90 else ex[:87] + "..."
         sev = f"{COLORS[f.severity]}{f.severity:5}{RESET}" if color else f"{f.severity:5}"
         line = f"{a.file}:{ln}:{col}  {sev}  {f.rule:<6} {rule_name(f.rule)}: {f.message}  «{ex}»"
@@ -100,12 +125,17 @@ def cmd_lint(a) -> int:
     c = Counter(f.severity.value for f in fs)
     by_rule = Counter(f.rule.base for f in fs)
     print()
-    print(f"{len(fs)} findings: {c.get('error', 0)} error, {c.get('warn', 0)} warn, {c.get('info', 0)} info; "
-          f"{sum(1 for f in fs if f.fix is not None and f.confidence >= fixer.SAFE_CONFIDENCE)} safe fixes")
+    print(
+        f"{len(fs)} findings: {c.get('error', 0)} error, {c.get('warn', 0)} warn, {c.get('info', 0)} info; "
+        f"{sum(1 for f in fs if f.fix is not None and f.confidence >= fixer.SAFE_CONFIDENCE)} safe fixes"
+    )
     print("by rule: " + ", ".join(f"{r} {n}" for r, n in by_rule.most_common()))
     if res.detected:
-        print("closest model profiles: " + ", ".join(f"{s} ({v:.1f})" for s, v in res.detected)
-              + f"; using {res.profile or 'none (no model tells found)'}")
+        print(
+            "closest model profiles: "
+            + ", ".join(f"{s} ({v:.1f})" for s, v in res.detected)
+            + f"; using {res.profile or 'none (no model tells found)'}"
+        )
     ev = _evidence(res.profile, by_rule)
     if ev:
         print("rules that separate this profile from human text (calibration ratio): " + ev)
@@ -134,7 +164,9 @@ def cmd_fix(a) -> int:
     except fixer.FixInvariantError as e:
         raise CliError(f"{a.file}: {e}") from None
     if a.diff:
-        sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new.splitlines(True), a.file, a.file + " (fixed)"))
+        sys.stdout.writelines(
+            difflib.unified_diff(text.splitlines(True), new.splitlines(True), a.file, a.file + " (fixed)")
+        )
     elif a.output:
         _write_atomic(a.output, new)
     elif a.in_place:
@@ -142,8 +174,11 @@ def cmd_fix(a) -> int:
             _write_atomic(a.file, new)
     else:
         sys.stdout.write(new)
-    print(f"applied {len(applied)} fixes: " + ", ".join(f"{r} {n}" for r, n in Counter(f.rule for f in applied).most_common()),
-          file=sys.stderr)
+    print(
+        f"applied {len(applied)} fixes: "
+        + ", ".join(f"{r} {n}" for r, n in Counter(f.rule for f in applied).most_common()),
+        file=sys.stderr,
+    )
     done = {id(f) for f in applied}
     remaining = [f for f in res.findings if f.severity is Severity.ERROR and id(f) not in done]
     if remaining:
@@ -167,10 +202,13 @@ def cmd_prompt(a) -> int:
 
 def cmd_detect(a) -> int:
     from .document import Document
+
     doc = Document.from_text(_read(a.file))
     for slug, s in profiles.detect(doc, top=len(profiles.load_all())):
         print(f"{s:8.2f}  {slug:32} {profiles.load_all()[slug]['source_short']}")
-    print("\nScores are log-ratio tell density per 1,000 words; profiles from different corpora are only roughly comparable.")
+    print(
+        "\nScores are log-ratio tell density per 1,000 words; profiles from different corpora are only roughly comparable."
+    )
     return EXIT_OK
 
 

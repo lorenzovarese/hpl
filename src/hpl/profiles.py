@@ -16,6 +16,7 @@ overlap, and at one position the earlier tell wins. Matches from different
 groups are all counted, even where they overlap. spaCy is imported only when matching starts,
 so loading the profiles (for --profile validation, say) stays cheap.
 """
+
 from __future__ import annotations
 
 import functools
@@ -23,20 +24,21 @@ import json
 import math
 import re
 from collections import Counter
+from collections.abc import Iterable
 from importlib import resources
-from typing import Iterable, NamedTuple
+from typing import NamedTuple
 
 from .findings import Finding, RuleId
 
 INF = 1000.0
-GROUP = 90      # tells per group of the original regex matcher; see the module docstring
+GROUP = 90  # tells per group of the original regex matcher; see the module docstring
 
 
 class Match(NamedTuple):
-    start: int          # absolute character offsets
+    start: int  # absolute character offsets
     end: int
-    term: str           # lowercase tell term, the key into a profile's "_by_term"
-    where: object = None   # the Sentence the match sits in, when matched on a Document
+    term: str  # lowercase tell term, the key into a profile's "_by_term"
+    where: object = None  # the Sentence the match sits in, when matched on a Document
 
 
 @functools.lru_cache(maxsize=1)
@@ -66,7 +68,7 @@ def _matcher():
     matcher = PhraseMatcher(model.vocab, attr="LOWER")
     terms = sorted({term for p in load_all().values() for term in p["_by_term"]})
     variants = [(term, v) for term in terms for v in {term, term.replace("'", "’")}]
-    for (term, _), pattern in zip(variants, model.tokenizer.pipe(v for _, v in variants)):
+    for (term, _), pattern in zip(variants, model.tokenizer.pipe(v for _, v in variants), strict=True):
         matcher.add(term, [pattern])
     return matcher
 
@@ -77,6 +79,7 @@ def _match_tokens(sdoc, offset: int = 0) -> list[Match]:
     toks = [t for t in sdoc if not t.is_space]
     if len(toks) < len(sdoc):
         from spacy.tokens import Doc
+
         target = Doc(sdoc.vocab, words=[t.text for t in toks])
     else:
         target = sdoc
@@ -112,14 +115,17 @@ def doc_matches(doc) -> list[Match]:
 def text_matches(text: str) -> list[Match]:
     """Every tell of every profile in plain text (for the evaluation scripts)."""
     from .document import nlp
+
     return sorted(_match_tokens(nlp().make_doc(text)), key=lambda m: (m.start, -m.end))
 
 
 def select(profile: dict, ms: Iterable[Match]) -> list[tuple[Match, dict]]:
     """The profile's own tells among `ms`: per group of GROUP tells, leftmost first and without overlaps."""
     by_term = profile["_by_term"]
-    cands = sorted(((m.start, by_term[m.term][0], m, by_term[m.term][1]) for m in ms if m.term in by_term),
-                   key=lambda x: (x[0], x[1]))
+    cands = sorted(
+        ((m.start, by_term[m.term][0], m, by_term[m.term][1]) for m in ms if m.term in by_term),
+        key=lambda x: (x[0], x[1]),
+    )
     out, last_end = [], {}
     for start, idx, m, tell in cands:
         group = idx // GROUP
@@ -144,8 +150,9 @@ def score(profile: dict, text: str, n_words: int) -> float:
 def detect(doc, top: int = 3, source: str | None = None) -> list[tuple[str, float]]:
     """Rank profiles by tell density. Scores are only comparable within one source."""
     ms = doc_matches(doc)
-    scores = [(slug, _score(p, ms, doc.n_words)) for slug, p in load_all().items()
-              if source is None or p["source"] == source]
+    scores = [
+        (slug, _score(p, ms, doc.n_words)) for slug, p in load_all().items() if source is None or p["source"] == source
+    ]
     scores.sort(key=lambda x: -x[1])
     return scores[:top]
 
@@ -163,6 +170,13 @@ def run(doc, slug: str) -> list[Finding]:
         ratio = t["ratio"]
         r = "never in human text" if not ratio else f"{ratio:.0f}x human"
         sev = "warn" if (not ratio or ratio >= 50) else "info"
-        out.append(Finding(RuleId.tell(slug), m.start, m.end,
-                           f"'{doc.text[m.start:m.end]}' is a {p['name']} tell ({r}, {t['articles']} articles)", sev))
+        out.append(
+            Finding(
+                RuleId.tell(slug),
+                m.start,
+                m.end,
+                f"'{doc.text[m.start : m.end]}' is a {p['name']} tell ({r}, {t['articles']} articles)",
+                sev,
+            )
+        )
     return out

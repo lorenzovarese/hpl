@@ -52,7 +52,7 @@ In today's fast-paced digital <b>landscape</b><sup>B4,B3</sup>, performance is n
 | 7:119 | 🟠 warn | **E2** trailing participle | trailing participial clause ', ensuring ...' | <code>, ensuring that readers get answers faster, underscoring ...</code> | delete it if it adds no fact |
 | 7:163 | 🟠 warn | **B1** flagged verb | 'underscoring' | <code>underscoring</code> | `showing` (safe) |
 | 9:1 | 🟠 warn | **D10** question-fragment beat | question-fragment beat | <code>The best part?</code> | state it as a declarative |
-| 9:27 | 🔴 error | **D5** announced procedure | announced procedure | <code>Let's break it down.</code> | delete (safe) |
+| 9:26 | 🔴 error | **D5** announced procedure | announced procedure | <code> Let's break it down.</code> | delete (safe) |
 | 11:1 | 🔴 error | **D14** signposted conclusion | signposted conclusion | <code>In conclusion, c</code> | `C` (safe) |
 | 11:27 | 🟠 warn | **F4** stock fiction phrase | stock phrase | <code>a testament to</code> |  |
 | 11:29 | 🟠 warn | **B3** flagged noun | 'testament' | <code>testament</code> | proof / sign |
@@ -79,7 +79,7 @@ $ hpl fix ai_draft.md --diff
 +The cache is a safety net, not a crutch. Rather than rebuilding pages on every request, we store them, ensuring that readers get answers faster, showing our commitment to quality.
  
 -The best part? It's free. Let's break it down.
-+The best part? It's free. 
++The best part? It's free.
  
 -In conclusion, caching is a testament to the power of thoughtful engineering.
 +Caching is a testament to the power of thoughtful engineering.

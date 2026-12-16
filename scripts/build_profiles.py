@@ -8,6 +8,7 @@
 
 Usage: python -I scripts/build_profiles.py data/raw
 """
+
 from __future__ import annotations
 
 import gzip
@@ -24,24 +25,35 @@ import pandas as pd
 
 OUT = Path(__file__).resolve().parents[1] / "src/hpl/data/profiles"
 GRAPHITE_NAMES = {
-    "gpt41": "GPT-4.1", "gpt5": "GPT-5", "gpt-5-6-sol": "GPT-5.6 Sol", "gpt-6-astra": "GPT-6 Astra",
-    "claude-opus-4-20250514": "Claude Opus 4", "claude-opus-4-6": "Claude Opus 4.6",
-    "claude-opus-5": "Claude Opus 5", "claude-opus-5-5": "Claude Opus 5.5",
-    "gemini-2-5-pro": "Gemini 2.5 Pro", "gemini-3-1-pro-preview": "Gemini 3.1 Pro",
+    "gpt41": "GPT-4.1",
+    "gpt5": "GPT-5",
+    "gpt-5-6-sol": "GPT-5.6 Sol",
+    "gpt-6-astra": "GPT-6 Astra",
+    "claude-opus-4-20250514": "Claude Opus 4",
+    "claude-opus-4-6": "Claude Opus 4.6",
+    "claude-opus-5": "Claude Opus 5",
+    "claude-opus-5-5": "Claude Opus 5.5",
+    "gemini-2-5-pro": "Gemini 2.5 Pro",
+    "gemini-3-1-pro-preview": "Gemini 3.1 Pro",
 }
 DACTYL_NAMES = {
-    "gpt-4o-2024-11-20": "GPT-4o", "gpt-4o-mini": "GPT-4o mini",
-    "claude-3-5-sonnet-20241022": "Claude 3.5 Sonnet", "claude-3-5-haiku-20241022": "Claude 3.5 Haiku",
-    "gemini-1.5-pro": "Gemini 1.5 Pro", "gemini-1.5-flash": "Gemini 1.5 Flash",
-    "llama-3.3-70b": "Llama 3.3 70B", "llama-3.2-90b": "Llama 3.2 90B",
-    "mistral-large-latest": "Mistral Large 2", "mistral-small-latest": "Mistral Small",
+    "gpt-4o-2024-11-20": "GPT-4o",
+    "gpt-4o-mini": "GPT-4o mini",
+    "claude-3-5-sonnet-20241022": "Claude 3.5 Sonnet",
+    "claude-3-5-haiku-20241022": "Claude 3.5 Haiku",
+    "gemini-1.5-pro": "Gemini 1.5 Pro",
+    "gemini-1.5-flash": "Gemini 1.5 Flash",
+    "llama-3.3-70b": "Llama 3.3 70B",
+    "llama-3.2-90b": "Llama 3.2 90B",
+    "mistral-large-latest": "Mistral Large 2",
+    "mistral-small-latest": "Mistral Small",
     "DeepSeek-V3": "DeepSeek-V3",
 }
 URLISH = {"co", "http", "https", "www", "amp", "com", "rt"}
 STOP = set("the a an of to and or in on for with is are was were be it this that as at by from".split())
 TOKEN = re.compile(r"[a-z]+(?:['’][a-z]+)?")
 MAX_TELLS = 500
-CAP = 20000                       # characters per article, as in calibrate.py
+CAP = 20000  # characters per article, as in calibrate.py
 
 
 def _slug(s: str) -> str:
@@ -78,7 +90,7 @@ def _count(args):
 
 def _df(pool, texts, keep=None, chunk=200) -> Counter:
     out = Counter()
-    for c in pool.imap_unordered(_count, [(texts[i:i + chunk], keep) for i in range(0, len(texts), chunk)]):
+    for c in pool.imap_unordered(_count, [(texts[i : i + chunk], keep) for i in range(0, len(texts), chunk)]):
         out.update(c)
     return out
 
@@ -106,8 +118,16 @@ def graphite_tells(pool, train: list[dict]) -> dict[str, list[dict]]:
             h = human.get(t, 0)
             ratio = k / (h + 0.5)
             if ratio >= (15 if uni else 10):
-                tells.append({"term": t, "kind": "ngram", "ratio": round(ratio, 1), "articles": k,
-                              "human_articles": h, "_s": math.log10(ratio) * math.log10(k)})
+                tells.append(
+                    {
+                        "term": t,
+                        "kind": "ngram",
+                        "ratio": round(ratio, 1),
+                        "articles": k,
+                        "human_articles": h,
+                        "_s": math.log10(ratio) * math.log10(k),
+                    }
+                )
         tells.sort(key=lambda x: -x["_s"])
         tells = tells[:MAX_TELLS]
         for t in tells:
@@ -121,10 +141,15 @@ def graphite(raw: Path):
     with Pool() as pool:
         tells = graphite_tells(pool, train)
     for model, ts in tells.items():
-        _write(model, GRAPHITE_NAMES[model], "graphite",
-               "Graphite, \"AI Tells\" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells",
-               f"Graphite AI Tells 2026 ({len(train)} training topics, article rewrites)", ts,
-               split="training topics: sha1(url) % 5 != 0")
+        _write(
+            model,
+            GRAPHITE_NAMES[model],
+            "graphite",
+            'Graphite, "AI Tells" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells',
+            f"Graphite AI Tells 2026 ({len(train)} training topics, article rewrites)",
+            ts,
+            split="training topics: sha1(url) % 5 != 0",
+        )
 
 
 def _grams(text: str, n_max=3) -> set[str]:
@@ -132,13 +157,17 @@ def _grams(text: str, n_max=3) -> set[str]:
     out = set()
     for n in range(1, n_max + 1):
         for i in range(len(toks) - n + 1):
-            out.add(" ".join(toks[i:i + n]))
+            out.add(" ".join(toks[i : i + n]))
     return out
 
 
 def dactyl(raw: Path):
-    df = pd.concat([pd.read_parquet(raw / f"dactyl/{s}.parquet", columns=["text", "domain", "model"])
-                    for s in ("test", "validation")])
+    df = pd.concat(
+        [
+            pd.read_parquet(raw / f"dactyl/{s}.parquet", columns=["text", "domain", "model"])
+            for s in ("test", "validation")
+        ]
+    )
     df = df[df.model.isin(["human", *DACTYL_NAMES])]
     human = df[df.model == "human"]
     h_df: dict[str, Counter] = {}
@@ -151,7 +180,7 @@ def dactyl(raw: Path):
         h_n[dom] = len(g)
     for model, g in df[df.model != "human"].groupby("model"):
         m_df = Counter()
-        cover = defaultdict(set)          # domains in which the term shows up
+        cover = defaultdict(set)  # domains in which the term shows up
         for dom, gd in g.groupby("domain"):
             dc = Counter()
             for t in gd.text:
@@ -165,7 +194,7 @@ def dactyl(raw: Path):
         tells = []
         for term, c in m_df.items():
             if c < 25 or not _ok_term(term) or len(cover[term]) < 3:
-                continue                  # topic words live in one domain; style tells travel
+                continue  # topic words live in one domain; style tells travel
             if len(term.split()) == 1 and c < 60:
                 continue
             h_rate = sum(wd * (h_df[d][term] + 0.5) / h_n[d] for d, wd in w.items())
@@ -173,23 +202,49 @@ def dactyl(raw: Path):
             ratio = m_rate / h_rate
             if ratio >= 10:
                 human_docs = sum(h_df[d][term] for d in w)
-                tells.append({"term": term, "kind": "ngram", "ratio": round(ratio, 1), "articles": c,
-                              "human_articles": human_docs, "_s": math.log10(ratio) * math.log10(c)})
+                tells.append(
+                    {
+                        "term": term,
+                        "kind": "ngram",
+                        "ratio": round(ratio, 1),
+                        "articles": c,
+                        "human_articles": human_docs,
+                        "_s": math.log10(ratio) * math.log10(c),
+                    }
+                )
         tells.sort(key=lambda t: -t["_s"])
         tells = tells[:MAX_TELLS]
         for t in tells:
             del t["_s"]
-        _write(model, DACTYL_NAMES[model], "dactyl",
-               "DACTYL (Thorat et al., 2025), MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL",
-               "DACTYL 2025 (tweets, reviews, abstracts, news, essays, stories)", tells)
+        _write(
+            model,
+            DACTYL_NAMES[model],
+            "dactyl",
+            "DACTYL (Thorat et al., 2025), MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL",
+            "DACTYL 2025 (tweets, reviews, abstracts, news, essays, stories)",
+            tells,
+        )
 
 
 def _write(model, name, source, citation, short, tells, split=None):
     slug = _slug(model) if source == "graphite" else _slug(model) + "-dactyl"
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{slug}.json").write_text(json.dumps({
-        "model": slug, "name": name, "source": source, "citation": citation, "source_short": short,
-        **({"split": split} if split else {}), "n_tells": len(tells), "tells": tells}, indent=1, ensure_ascii=False))
+    (OUT / f"{slug}.json").write_text(
+        json.dumps(
+            {
+                "model": slug,
+                "name": name,
+                "source": source,
+                "citation": citation,
+                "source_short": short,
+                **({"split": split} if split else {}),
+                "n_tells": len(tells),
+                "tells": tells,
+            },
+            indent=1,
+            ensure_ascii=False,
+        )
+    )
     print(f"{slug:40} {len(tells):4} tells  e.g. {', '.join(t['term'] for t in tells[:6])}")
 
 

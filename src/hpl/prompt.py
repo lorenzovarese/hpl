@@ -1,4 +1,5 @@
 """Build a trimmed LLM editing prompt that covers only the rules that fired."""
+
 from __future__ import annotations
 
 from collections import OrderedDict
@@ -41,11 +42,11 @@ def build(res: Result, max_items: int = 80) -> str:
     lines.append("Flagged passages (line: excerpt -> problem):")
     for f in fs[:max_items]:
         ln, _ = doc.linecol(f.start)
-        excerpt = doc.text[f.start:f.end].replace("\n", " ")
+        excerpt = doc.text[f.start : f.end].replace("\n", " ")
         if len(excerpt) > 160:
             excerpt = excerpt[:157] + "..."
         hint = f" Suggestion: {f.suggestion}." if f.suggestion else ""
-        lines.append(f"- L{ln}: \"{excerpt}\" -> {f.message}.{hint}")
+        lines.append(f'- L{ln}: "{excerpt}" -> {f.message}.{hint}')
     if len(fs) > max_items:
         lines.append(f"- ... and {len(fs) - max_items} more of the same kinds.")
     if any(f.spec.family == "R" for f in res.findings):

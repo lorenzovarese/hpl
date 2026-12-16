@@ -14,6 +14,7 @@ longer fires is lost recall.
 
 Usage: python -I scripts/precision.py data/raw
 """
+
 from __future__ import annotations
 
 import functools
@@ -28,7 +29,7 @@ from hpl.lint import lint
 LABELS = Path(__file__).resolve().parents[1] / "data/labels/precision.jsonl"
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def _findings(text):
     return lint(text, profile=None).findings
 
@@ -44,8 +45,7 @@ def main(raw: Path):
     n = defaultdict(Counter)
     for x in labels:
         text = arts[x["url"]][x["corpus"]][:12000]
-        fires = any(f.rule == x["rule"] and f.start < x["end"] and x["start"] < f.end
-                    for f in _findings(text))
+        fires = any(f.rule == x["rule"] and f.start < x["end"] and x["start"] < f.end for f in _findings(text))
         n[x["rule"]][x["label"]] += 1
         n[x["rule"]][x["label"] + ("_fires" if fires else "_gone")] += 1
     print(f"{'rule':5} {'tp':>3} {'fp':>3} {'precision':>9}   now: {'tp kept':>7} {'fp left':>7} {'precision':>9}")
@@ -57,8 +57,10 @@ def main(raw: Path):
         kept, left = c["tp_fires"], c["fp_fires"]
         p1 = f"{kept / (kept + left):9.0%}" if kept + left else f"{'-':>9}"
         print(f"{r:5} {c['tp']:3} {c['fp']:3} {p0:9.0%}        {kept:7} {left:7} {p1}")
-    print(f"{'ALL':5} {T['tp']:3} {T['fp']:3} {T['tp'] / (T['tp'] + T['fp']):9.0%}        "
-          f"{T['tp_fires']:7} {T['fp_fires']:7} {T['tp_fires'] / (T['tp_fires'] + T['fp_fires']):9.0%}")
+    print(
+        f"{'ALL':5} {T['tp']:3} {T['fp']:3} {T['tp'] / (T['tp'] + T['fp']):9.0%}        "
+        f"{T['tp_fires']:7} {T['fp_fires']:7} {T['tp_fires'] / (T['tp_fires'] + T['fp_fires']):9.0%}"
+    )
 
 
 if __name__ == "__main__":
