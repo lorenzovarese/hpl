@@ -57,7 +57,7 @@ The second example is a short engineering note with its own `examples/report/.hp
 | Command | What it does |
 |---|---|
 | `hpl lint FILE` | Report findings with line, column, rule, excerpt and a fix or suggestion. Exits with status 1 on an error-level finding, so it works in CI and pre-commit hooks. `--json` for machine output, `--min-severity warn` to hide advice. |
-| `hpl fix FILE` | Apply the fixes with confidence 0.8 or more. `--all` applies the rest, `--diff` shows them, `-o` or `-i` writes them. |
+| `hpl fix FILE` | Apply the fixes with confidence 0.8 or more. `--all` applies the rest, `--diff` shows them, `-o` or `-i` writes them. Exits with status 1 when error-level findings are left after the fixes. |
 | `hpl prompt FILE` | Build an LLM prompt that covers only the rules that fired. `--fix-first` applies the safe fixes before. |
 | `hpl detect FILE` | Rank the model profiles by tell density. |
 | `hpl rules` | List every rule with its advice. |
@@ -97,7 +97,7 @@ The R rules ask whether someone who was not there can follow the text.
 
 `--genre report` raises R1 to R6 by one severity level. When an R rule fires, `hpl prompt` also asks the LLM to define every term before its first use, give each design a letter and a small input -> trained part -> output diagram, and reuse those letters in the results.
 
-Project settings live in `.hpl.yaml`, found by walking up from the linted file:
+Project settings live in `.hpl.yaml`. hpl looks for it in the folder of the linted file and then in each parent folder. The search stops at the repository root (the folder that holds `.git`) and never reads the home folder or any folder above it. A file with a wrong shape or an invalid regular expression stops hpl with exit status 2 and a message that names the file and the key.
 
 ```yaml
 glossary:

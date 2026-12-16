@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 import statistics
 from collections import Counter
+from dataclasses import replace
 
 from .findings import Finding
 
@@ -34,11 +35,15 @@ def _F(rule, s, e, msg, sev="warn", **data):
 
 
 def run(doc, findings: list[Finding]) -> tuple[list[Finding], dict]:
+    """Return `findings` with the budgets applied, plus the document-level findings, and metrics.
+
+    The input findings are not changed: budgeted ones are replaced by new Finding objects.
+    """
     out: list[Finding] = []
     prose = doc.prose
     metrics: dict = {}
     if not prose:
-        return out, metrics
+        return list(findings), metrics
 
     # ---------------------------------------------------------------- B6 reality words
     # "real images" against "synthetic images" is a defined term: the adjective
@@ -186,27 +191,38 @@ def run(doc, findings: list[Finding]) -> tuple[list[Finding], dict]:
                       "Informational: let length follow content", "info"))
 
     # ---------------------------------------------------------------- budgets: one is fine, two is the reflex
-    family = [f for f in findings if f.rule in ("C1", "C2", "C4", "C5", "C6", "C7", "C8", "C9", "C11")]
-    metrics["contrast_family"] = len(family)
-    for rule, label in (("C1", "copula flips"), ("C6", "inline contrast pairs"), ("C7", "graded contrasts"),
-                        ("C11", "more-than-a frames"), ("D1", "pronouncement frames"),
-                        ("C9", "not-just-X-but-Y constructions"), ("D10", "question-fragment beats")):
-        fs = [f for f in findings if f.rule == rule]
-        if len(fs) >= 2:
-            for f in fs:
-                f.severity = "error"
-                f.message += f" ({len(fs)} {label} in this text)"
-        elif len(fs) == 1 and rule in ("C1", "C6", "C7", "C9"):
-            f = fs[0]
-            if len(family) >= 3:
-                f.severity = "warn"
-                f.message += f" ({len(family)} contrast constructions of all kinds in this text)"
-            else:
-                f.severity = "info"
-                f.message += " (only one in this text; may be a legitimate correction)"
+    budgeted, metrics["contrast_family"] = _budgets(findings)
     metrics["words"] = doc.n_words
     metrics["sentences"] = len(prose)
-    return out, metrics
+    return budgeted + out, metrics
+
+
+CONTRAST_FAMILY = ("C1", "C2", "C4", "C5", "C6", "C7", "C8", "C9", "C11")
+BUDGETS = (("C1", "copula flips"), ("C6", "inline contrast pairs"), ("C7", "graded contrasts"),
+           ("C11", "more-than-a frames"), ("D1", "pronouncement frames"),
+           ("C9", "not-just-X-but-Y constructions"), ("D10", "question-fragment beats"))
+SINGLE_OK = ("C1", "C6", "C7", "C9")      # one of these alone may be a legitimate correction
+
+
+def _budgets(findings: list[Finding]) -> tuple[list[Finding], int]:
+    """Budget-based severities: one is fine, two is the reflex. Returns new findings."""
+    family = sum(1 for f in findings if f.rule in CONTRAST_FAMILY)
+    by_rule = Counter(f.rule for f in findings)
+    labels = dict(BUDGETS)
+    out = []
+    for f in findings:
+        n = by_rule[f.rule] if f.rule in labels else 0
+        if n >= 2:
+            f = replace(f, severity="error", message=f.message + f" ({n} {labels[f.rule]} in this text)")
+        elif n == 1 and f.rule in SINGLE_OK:
+            if family >= 3:
+                f = replace(f, severity="warn",
+                            message=f.message + f" ({family} contrast constructions of all kinds in this text)")
+            else:
+                f = replace(f, severity="info",
+                            message=f.message + " (only one in this text; may be a legitimate correction)")
+        out.append(f)
+    return out, family
 
 
 def _opener(s) -> str:

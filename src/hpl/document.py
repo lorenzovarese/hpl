@@ -37,6 +37,7 @@ _DISPLAY_MATH = re.compile(r"^\s*(?:\$\$|\\\[)")
 _URL = re.compile(r"https?://\S+")
 _LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
 _EMPH = re.compile(r"(\*\*|__|(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*]))")
+_WORD_AT = re.compile(r"[^\W\d_][\w'’-]*")
 _QUOTED = re.compile(r"\"[^\"\n]{1,400}\"|“[^”\n]{1,400}”")
 
 
@@ -291,6 +292,17 @@ class Document:
             if s < end and start < e:
                 return True
         return False
+
+    def capitalisable(self, i: int) -> bool:
+        """True if the word at offset i is ordinary lowercase English that may get a capital.
+
+        Mixed-case names (iPhone, macOS, eBay), URLs, e-mail addresses and file names
+        (config.yaml) keep their spelling when a fix moves them to the start of a sentence.
+        """
+        m = _WORD_AT.match(self.text, i)
+        if not m or not m.group().islower():
+            return False
+        return not re.match(r"[.:/@]\w|://", self.text[m.end():m.end() + 3])
 
     def in_quote(self, start: int, end: int) -> bool:
         """True if the span sits inside quoted speech or a quote block."""

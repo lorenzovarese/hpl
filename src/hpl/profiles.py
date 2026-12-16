@@ -13,7 +13,7 @@ import re
 from collections import Counter
 from importlib import resources
 
-from .findings import Finding
+from .findings import Finding, RuleId
 
 INF = 1000.0
 
@@ -81,6 +81,6 @@ def run(doc, slug: str) -> list[Finding]:
             ratio = t["ratio"]
             r = "never in human text" if not ratio else f"{ratio:.0f}x human"
             sev = "warn" if (not ratio or ratio >= 50) else "info"
-            out.append(Finding(f"P:{slug}", s.start + a, s.start + b,
+            out.append(Finding(RuleId.tell(slug), s.start + a, s.start + b,
                                f"'{s.text[a:b]}' is a {p['name']} tell ({r}, {t['articles']} articles)", sev))
     return out

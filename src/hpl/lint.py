@@ -1,15 +1,66 @@
-"""Run every rule over a document."""
+"""Run every rule over a document.
+
+lint() collects the findings of every rule family, then passes them through
+STAGES, an ordered list of pure transforms. A stage never changes a Finding: it
+returns new ones (dataclasses.replace). How rules interact (which gives way to
+which, which may delete protected text, what calibration and genres do) is
+read from each rule's RuleSpec in findings.py, so no stage names a rule.
+"""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from enum import Enum
+from typing import Callable, Union
 
 from . import calibration, config, discourse, patterns, profiles, reader, syntax
+from .config import Settings
 from .document import Document
-from .findings import Finding
+from .findings import Finding, Severity
 
-SEV_ORDER = {"error": 0, "warn": 1, "info": 2}
-# fixes that delete a whole sentence may contain entities; that is the point
-SENTENCE_DELETES = {"C1", "C5", "D5", "F8"}
+GENRES = ("general", "fiction", "product", "academic", "resume", "report")
+SEV_ORDER = {s.value: s.rank for s in Severity}
+
+
+class ProfileMode(Enum):
+    AUTO = "auto"   # pick the closest profile, or none when no tell matched
+    NONE = "none"   # no model profile, no calibration
+
+
+Profile = Union[ProfileMode, str]
+
+
+class UnknownProfile(ValueError):
+    pass
+
+
+def parse_profile(value: Profile | None) -> Profile:
+    """'auto', 'none', None (same as 'none') or a slug from profiles.load_all()."""
+    if value is None:
+        return ProfileMode.NONE
+    if isinstance(value, ProfileMode):
+        return value
+    if value in ("auto", "none"):
+        return ProfileMode(value)
+    known = profiles.load_all()
+    if value not in known:
+        raise UnknownProfile(f"unknown profile {value!r}; known: auto, none, {', '.join(sorted(known))}")
+    return value
+
+
+@dataclass(frozen=True)
+class LintOptions:
+    genre: str = "general"
+    profile: Profile = ProfileMode.AUTO
+    calibrate: bool = True
+    path: str | None = None             # locates the project's .hpl.yaml
+    settings: Settings | dict | None = None   # overrides the .hpl.yaml
+
+    def __post_init__(self):
+        if self.genre not in GENRES:
+            raise ValueError(f"unknown genre {self.genre!r}; known: {', '.join(GENRES)}")
+        object.__setattr__(self, "profile", parse_profile(self.profile))
+        if self.settings is not None:
+            object.__setattr__(self, "settings", config.normalise(self.settings))
 
 
 @dataclass
@@ -23,55 +74,96 @@ class Result:
     def counts(self) -> dict[str, int]:
         c: dict[str, int] = {}
         for f in self.findings:
-            c[f.severity] = c.get(f.severity, 0) + 1
+            c[f.severity.value] = c.get(f.severity.value, 0) + 1
         return c
 
 
-def lint(text: str, genre: str = "general", profile: str | None = "auto", calibrate: bool = True,
-         path: str | None = None, settings: dict | None = None) -> Result:
-    """Lint `text`. `path` locates the project's .hpl.yaml; `settings` overrides it."""
-    doc = Document.from_text(text, genre=genre)
-    found: list[Finding] = []
-    found += patterns.run(doc)
-    found += syntax.run(doc)
-    extra, metrics = discourse.run(doc, found)
-    found += extra
-    cfg = settings if settings is not None else config.load(path)
-    r_found, r_metrics, leads = reader.run(doc, config.normalise(cfg) if settings is not None else cfg)
+@dataclass(frozen=True)
+class Context:
+    doc: Document
+    options: LintOptions
+    profile: str | None     # the profile in use, after auto-detection
+
+
+Stage = Callable[[list[Finding], Context], list[Finding]]
+
+
+def lint(text: str, options: LintOptions | None = None, /, **overrides) -> Result:
+    """Lint `text`. Pass a LintOptions, or its fields as keywords (genre=, profile=, calibrate=,
+    path=, settings=); keywords override the fields of `options`."""
+    if options is not None and not isinstance(options, LintOptions):
+        raise TypeError("lint(text, options): options must be a LintOptions; pass other settings as keywords")
+    opts = replace(options or LintOptions(), **overrides) if overrides else (options or LintOptions())
+
+    doc = Document.from_text(text, genre=opts.genre)
+    found = patterns.run(doc) + syntax.run(doc)
+    found, metrics = discourse.run(doc, found)
+    cfg = opts.settings if opts.settings is not None else config.load(opts.path)
+    r_found, r_metrics = reader.run(doc, cfg)
     metrics.update(r_metrics)
-    # R5 owns bold lead-ins: the colon of "**The loop:** ..." is not a staged reveal
-    found = [f for f in found if not (f.rule == "E11" and any(a <= f.start < b + 2 for a, b in leads))]
     found += r_found
 
-    detected = []
+    detected: list[tuple[str, float]] = []
     slug = None
-    if profile and profiles.load_all():
+    if opts.profile is not ProfileMode.NONE and profiles.load_all():
         # Graphite profiles are topic-controlled long-form; DACTYL scores are on another scale
         detected = profiles.detect(doc, source="graphite")
-        # auto picks a profile only when some tell matched; with no evidence, no profile
-        slug = (detected[0][0] if detected and detected[0][1] > 0 else None) if profile == "auto" else profile
+        if opts.profile is ProfileMode.AUTO:
+            # auto picks a profile only when some tell matched; with no evidence, no profile
+            slug = detected[0][0] if detected and detected[0][1] > 0 else None
+        else:
+            slug = opts.profile
         found += profiles.run(doc, slug)
-        if calibrate:
-            # severity follows how much more the profile's model uses each rule than humans do
-            found = calibration.weigh(found, slug)
 
-    # quoted speech is source material: report nothing inside it
-    found = [f for f in found if not doc.in_quote(f.start, f.end)]
-    for f in found:
-        if f.fix is not None and doc.is_protected(f.start, f.end) and f.rule not in SENTENCE_DELETES:
-            f.suggestion = f.suggestion or f"would change protected text; suggested: {f.fix!r}"
-            f.fix = None
-
-    # a tell inside a span a rule already reports ("rather than" under C10) says nothing new
-    ruled = [(f.start, f.end) for f in found if not f.rule.startswith("P:")]
-    found = [f for f in found if not f.rule.startswith("P:")
-             or not any(s < f.end and f.start < e for s, e in ruled)]
-    found = _dedupe(found)
-    found.sort(key=lambda f: (f.start, SEV_ORDER[f.severity], f.rule))
+    ctx = Context(doc, opts, slug)
+    for stage in STAGES:
+        found = stage(found, ctx)
     return Result(doc, found, metrics, slug, detected)
 
 
-def _dedupe(found: list[Finding]) -> list[Finding]:
+# ------------------------------------------------------------------ stages
+def raise_for_genre(found: list[Finding], ctx: Context) -> list[Finding]:
+    g = ctx.options.genre
+    return [replace(f, severity=f.severity.raise_()) if g in f.spec.genre_raise else f for f in found]
+
+
+def calibrate(found: list[Finding], ctx: Context) -> list[Finding]:
+    """Severity follows how much more the profile's model uses each rule than humans do."""
+    if not ctx.options.calibrate or ctx.profile is None:
+        return found
+    return calibration.weigh(found, ctx.profile)
+
+
+def drop_quoted(found: list[Finding], ctx: Context) -> list[Finding]:
+    """Quoted speech is source material: report nothing inside it."""
+    return [f for f in found if not ctx.doc.in_quote(f.start, f.end)]
+
+
+def demote_protected_fixes(found: list[Finding], ctx: Context) -> list[Finding]:
+    """A fix that would change protected text (entities, code, URLs) becomes a suggestion."""
+    out = []
+    for f in found:
+        if f.fix is not None and not f.spec.may_touch_protected and ctx.doc.is_protected(f.start, f.end):
+            f = replace(f, fix=None, suggestion=f.suggestion or f"would change protected text; suggested: {f.fix!r}")
+        out.append(f)
+    return out
+
+
+def resolve_overlaps(found: list[Finding], ctx: Context) -> list[Finding]:
+    """Drop findings that overlap a finding of a rule their spec yields to."""
+    def yields(f: Finding) -> bool:
+        spec = f.spec
+        if not spec.yields_to:
+            return False
+        anyone = "*" in spec.yields_to
+        return any(o.start < f.end and f.start < o.end + spec.yield_slack
+                   for o in found
+                   if o.rule.base != spec.id and (anyone or o.rule.base in spec.yields_to)
+                   and not o.spec.yields_to)
+    return [f for f in found if not yields(f)]
+
+
+def dedupe(found: list[Finding], ctx: Context | None = None) -> list[Finding]:
     """Drop exact duplicates and same-rule findings nested inside another."""
     found = sorted(found, key=lambda f: (f.rule, f.start, -(f.end - f.start)))
     out: list[Finding] = []
@@ -82,3 +174,11 @@ def _dedupe(found: list[Finding]) -> list[Finding]:
             continue
         out.append(f)
     return out
+
+
+def order(found: list[Finding], ctx: Context) -> list[Finding]:
+    return sorted(found, key=lambda f: (f.start, f.severity.rank, f.rule))
+
+
+STAGES: tuple[Stage, ...] = (raise_for_genre, calibrate, drop_quoted, demote_protected_fixes,
+                             resolve_overlaps, dedupe, order)

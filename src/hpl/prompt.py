@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 
-from .findings import rule_advice, rule_name
+from .findings import Severity, rule_advice, rule_name
 from .lint import Result
 
 HEADER = """Edit the text below "=====" so it reads as if a specific, opinionated person wrote it.
@@ -27,10 +27,10 @@ READER_BLOCK = """Write for a reader who was not there:
 
 def build(res: Result, max_items: int = 80) -> str:
     doc = res.doc
-    fs = [f for f in res.findings if f.severity in ("error", "warn")]
+    fs = [f for f in res.findings if f.severity is not Severity.INFO]
     rules = OrderedDict()
     for f in fs:
-        key = f.rule.split(":")[0]
+        key = f.rule.base
         rules.setdefault(key, 0)
         rules[key] += 1
 
@@ -48,7 +48,7 @@ def build(res: Result, max_items: int = 80) -> str:
         lines.append(f"- L{ln}: \"{excerpt}\" -> {f.message}.{hint}")
     if len(fs) > max_items:
         lines.append(f"- ... and {len(fs) - max_items} more of the same kinds.")
-    if any(f.rule.startswith("R") for f in res.findings):
+    if any(f.spec.family == "R" for f in res.findings):
         lines += ["", READER_BLOCK]
     lines += ["", "=====", "", doc.text]
     return "\n".join(lines)

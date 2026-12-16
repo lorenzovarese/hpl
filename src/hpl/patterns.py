@@ -18,7 +18,7 @@ action
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .findings import Finding
 
@@ -189,24 +189,22 @@ def run(doc) -> list[Finding]:
                     break
 
     # budget-based rules
-    for f in counters.get("C10", []):
-        if len(counters["C10"]) >= 3:
-            f.message = f"rather-than contrast ({len(counters['C10'])} in this text; Opus 5.5 over-uses 'as a X rather than')"
-            out.append(f)
+    c10 = counters.get("C10", [])
+    if len(c10) >= 3:
+        out += [replace(f, message=f"rather-than contrast ({len(c10)} in this text; Opus 5.5 over-uses 'as a X rather than')")
+                for f in c10]
     d9 = counters.get("D9", [])
-    for f in d9:
-        f.severity = "error" if len(d9) >= 2 else "info"
-        f.message += f" ({len(d9)} in this text; one may be deliberate)"
-        out.append(f)
+    out += [replace(f, severity="error" if len(d9) >= 2 else "info",
+                    message=f.message + f" ({len(d9)} in this text; one may be deliberate)") for f in d9]
     return out
 
 
 def _cap_next(doc, end: int) -> tuple[int, str]:
-    """Return (new_end, replacement_tail) that capitalises the next letter."""
+    """Return (new_end, replacement_tail) that capitalises the next word, when that is safe."""
     j = end
     while j < len(doc.text) and doc.text[j] in " \t*_\"'“‘(":
         j += 1
-    if j < len(doc.text) and doc.text[j].islower():
+    if doc.capitalisable(j):
         return j + 1, doc.text[end:j] + doc.text[j].upper()
     return end, ""
 
