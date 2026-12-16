@@ -399,5 +399,5 @@ def test_config_found_by_walking_up(tmp_path):
     (tmp_path / ".hpl.yaml").write_text("glossary:\n  terms: [warm cache]\n")
     sub = tmp_path / "a" / "b"
     sub.mkdir(parents=True)
-    assert config.load(str(sub / "x.md"))["glossary"]["terms"] == ["warm cache"]
-    assert config.load("-")["glossary"]["terms"] == []
+    assert config.load(str(sub / "x.md")).terms == ("warm cache",)
+    assert config.load("-").terms == ()

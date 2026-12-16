@@ -464,7 +464,9 @@ def emdash(doc, s) -> list[Finding]:
         clause = tail is not None and any(t.dep_ in ("nsubj", "nsubjpass", "expl") for t in tail) \
             and any(t.tag_ in ("VBZ", "VBP", "VBD", "MD") for t in tail)
         if clause and after[:1].isalpha():
-            fix = ". " + after[0].upper()
+            # "— iPhone users" starts the new sentence as "iPhone", not "IPhone"
+            first = after[0].upper() if doc.capitalisable(s.start + m.end()) else after[0]
+            fix = ". " + first
             out.append(_F("E10", a, b + 1, "em-dash joining two clauses", "error", fix, 0.85))
         elif m.end() >= len(text.rstrip()):
             out.append(_F("E10", a, b, "dangling em-dash", "error"))

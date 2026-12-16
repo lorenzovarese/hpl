@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 
 from hpl import fixer
-from hpl.findings import RULES
+from hpl.findings import rule_name
 from hpl.lint import lint
 
 EX = Path(__file__).resolve().parent.parent / "examples"
@@ -70,7 +70,7 @@ def table(res) -> str:
             fix = ("delete" if not f.fix.strip() else f"`{f.fix.strip()}`") + (" (safe)" if f.confidence >= fixer.SAFE_CONFIDENCE else " (needs a look)")
         else:
             fix = cell(f.suggestion or "")
-        name = RULES.get(f.rule.split(":")[0], (f.rule,))[0]
+        name = rule_name(f.rule)
         rows.append(f"| {line}:{col} | {SEV[f.severity]} | **{f.rule}** {cell(name)} | {cell(f.message)} "
                     f"| <code>{cell(excerpt)}</code> | {fix} |")
     return "\n".join(rows)
@@ -88,7 +88,7 @@ def section(path: str, genre: str, blurb: str) -> str:
              f"Model profile: {res.profile or 'none (no model tells found)'}.", "",
              "### The text, with each finding marked", "", annotate(text, res.findings), "",
              "### Findings", "", table(res), ""]
-    new, applied = fixer.apply(text, res.findings)
+    new, applied = fixer.apply(text, res.findings, doc=res.doc)
     if applied:
         diff = "".join(difflib.unified_diff(text.splitlines(True), new.splitlines(True), path, path + " (fixed)"))
         parts += ["### Safe fixes", "", "```console", f"$ hpl fix {path} --diff", "```", "",

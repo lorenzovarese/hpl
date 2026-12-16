@@ -1,34 +1,117 @@
-"""Findings and the rule catalogue.
+"""Findings, rule ids, severities and the rule registry.
 
 Every rule id used anywhere in the package is described here. The `advice`
-text is what `hpl prompt` hands to an LLM for the rules that fired.
+text is what `hpl prompt` hands to an LLM for the rules that fired. How a rule
+interacts with the others (which fixes may touch protected text, which rule
+gives way to which, what calibration and genres do to it) is declared on its
+RuleSpec, so the pipeline in lint.py holds no rule ids.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from enum import Enum
+from types import MappingProxyType
+from typing import Mapping
 
-SEVERITIES = ("error", "warn", "info")
+
+class Severity(str, Enum):
+    """A str, so `f.severity == "error"` and JSON output keep working."""
+    ERROR = "error"
+    WARN = "warn"
+    INFO = "info"
+
+    __str__ = str.__str__
+    __format__ = str.__format__
+
+    @property
+    def rank(self) -> int:
+        """0 is the most severe."""
+        return _RANK[self]
+
+    def lower(self) -> "Severity":
+        return _BY_RANK[min(self.rank + 1, len(_BY_RANK) - 1)]
+
+    def raise_(self) -> "Severity":
+        return _BY_RANK[max(self.rank - 1, 0)]
 
 
-@dataclass
+_BY_RANK = (Severity.ERROR, Severity.WARN, Severity.INFO)
+_RANK = {s: i for i, s in enumerate(_BY_RANK)}
+SEVERITIES = tuple(s.value for s in _BY_RANK)
+
+
+class RuleId(str):
+    """A rule id: "E11", or "P:<model slug>" for a model tell. A str, so it compares to plain ids."""
+    __slots__ = ()
+
+    @classmethod
+    def tell(cls, slug: str) -> "RuleId":
+        return cls(f"P:{slug}")
+
+    @property
+    def base(self) -> str:
+        return self.partition(":")[0]
+
+    @property
+    def variant(self) -> str | None:
+        return self.partition(":")[2] or None
+
+
+@dataclass(frozen=True)
+class RuleSpec:
+    id: str
+    name: str
+    advice: str
+    # a fix that deletes a whole sentence may contain entities; that is the point
+    may_touch_protected: bool = False
+    # drop this rule's finding where it overlaps one of these rules' findings ("*": any rule
+    # but this one); `yield_slack` extends the other finding's end by that many characters
+    yields_to: tuple[str, ...] = ()
+    yield_slack: int = 0
+    # calibration.weigh may move the severity (reader rules are not AI tells)
+    calibrated: bool = True
+    # genres in which the severity goes up one step
+    genre_raise: tuple[str, ...] = ()
+
+    @property
+    def family(self) -> str:
+        return self.id[0]
+
+
+@dataclass(frozen=True, slots=True)
 class Finding:
-    rule: str
+    rule: RuleId
     start: int
     end: int
     message: str
-    severity: str = "warn"
+    severity: Severity = Severity.WARN
     fix: str | None = None          # replacement text for [start, end)
     confidence: float = 1.0         # fixes below the safe threshold are only suggested
     suggestion: str | None = None
-    data: dict = field(default_factory=dict)
+    data: Mapping = field(default_factory=dict)
+
+    def __post_init__(self):
+        rule = RuleId(self.rule)
+        if rule.base not in REGISTRY:
+            raise KeyError(f"rule {rule!r} is not in findings.REGISTRY")
+        object.__setattr__(self, "rule", rule)
+        object.__setattr__(self, "severity", Severity(self.severity))
+        object.__setattr__(self, "data", MappingProxyType(dict(self.data)))
+
+    @property
+    def spec(self) -> RuleSpec:
+        return REGISTRY[self.rule.base]
 
     @property
     def fixable(self) -> bool:
         return self.fix is not None
 
+    def with_data(self, **kw) -> "Finding":
+        return replace(self, data={**self.data, **kw})
+
 
 # id: (name, advice)
-RULES: dict[str, tuple[str, str]] = {
+_CATALOGUE: dict[str, tuple[str, str]] = {
     # ---------------------------------------------------------------- vocabulary
     "B1": ("flagged verb", "Replace AI-correlated verbs (delve, leverage, utilize, foster...) with plain ones, keeping inflection."),
     "B2": ("flagged adjective", "Replace AI-correlated adjectives (robust, seamless, pivotal, crucial...) or cut them. Keep terms of art (robust estimator)."),
@@ -116,9 +199,30 @@ RULES: dict[str, tuple[str, str]] = {
 }
 
 
+# how rules interact; everything not listed takes the RuleSpec defaults
+_INTERACTIONS: dict[str, dict] = {
+    **{r: dict(may_touch_protected=True) for r in ("C1", "C5", "D5", "F8")},
+    # R5 owns bold lead-ins: the colon of "**The loop:** ..." is not a staged reveal
+    "E11": dict(yields_to=("R5",), yield_slack=2),
+    # a tell inside a span a rule already reports ("rather than" under C10) says nothing new
+    "P": dict(yields_to=("*",)),
+    # R7 is a document-shape hint and stays info in reports
+    **{f"R{i}": dict(calibrated=False, genre_raise=("report",)) for i in range(1, 7)},
+    "R7": dict(calibrated=False),
+}
+
+REGISTRY: dict[str, RuleSpec] = {
+    rid: RuleSpec(rid, name, advice, **_INTERACTIONS.get(rid, {})) for rid, (name, advice) in _CATALOGUE.items()
+}
+# read-only view for older callers: id -> (name, advice)
+RULES: dict[str, tuple[str, str]] = {rid: (s.name, s.advice) for rid, s in REGISTRY.items()}
+
+
 def rule_name(rule: str) -> str:
-    return RULES.get(rule.split(":")[0], (rule, ""))[0]
+    spec = REGISTRY.get(RuleId(rule).base)
+    return spec.name if spec else rule
 
 
 def rule_advice(rule: str) -> str:
-    return RULES.get(rule.split(":")[0], ("", ""))[1]
+    spec = REGISTRY.get(RuleId(rule).base)
+    return spec.advice if spec else ""

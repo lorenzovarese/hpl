@@ -15,16 +15,16 @@ from __future__ import annotations
 
 import functools
 import json
+from dataclasses import replace
 from importlib import resources
 
-from .findings import Finding
+from .findings import Finding, Severity
 
 UP = 5.0
 DOWN = 0.67
 MIN_HITS = 10           # model + human hits behind a ratio before it moves a severity
 WEAK = {"E4", "B11"}
 ALIASES = {"claude-opus-4": "claude-opus-4-20250514"}
-_DOWN = {"error": "warn", "warn": "info", "info": "info"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -58,22 +58,23 @@ def hits(profile: str, rule: str) -> float:
 
 
 def weigh(findings: list[Finding], profile: str | None) -> list[Finding]:
+    """Return new findings with severities moved by the profile's calibration ratios."""
     rs = ratios(profile)
     if not rs:
-        return findings
+        return list(findings)
     out = []
     for f in findings:
-        rule = f.rule.split(":")[0]
-        r = None if rule.startswith("R") else rs.get(rule)      # reader rules are not AI tells
+        rule = f.rule.base
+        r = rs.get(rule) if f.spec.calibrated else None
         if r is None or hits(profile, rule) < MIN_HITS:
             out.append(f)
             continue
-        f.data["calibration_ratio"] = r
-        if r >= UP and f.severity == "info":
-            f.severity = "warn"
+        sev = f.severity
+        if r >= UP and sev is Severity.INFO:
+            sev = Severity.WARN
         elif r <= DOWN:
-            if rule in WEAK and f.severity == "info":
+            if rule in WEAK and sev is Severity.INFO:
                 continue
-            f.severity = _DOWN[f.severity]
-        out.append(f)
+            sev = sev.lower()
+        out.append(replace(f.with_data(calibration_ratio=r), severity=sev))
     return out

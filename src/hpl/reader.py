@@ -14,6 +14,7 @@ from collections import Counter
 
 from lemminflect import getAllLemmas
 
+from .config import Settings
 from .document import _MATH
 from .findings import Finding
 
@@ -119,7 +120,7 @@ def r2(doc, cfg) -> list[Finding]:
     # non-words ("nbins", "perday") are code leaking into prose
     backticked = {m.group(1) for m in _BACKTICK_WORD.finditer(doc.text)
                   if "_" in m.group(1) or not getAllLemmas(m.group(1).lower())}
-    names = cfg["glossary"]["code_names"]
+    names = cfg.code_names
     for s in doc.prose:
         orig = doc.text[s.start:s.end]
         seen = set()
@@ -142,14 +143,14 @@ def r2(doc, cfg) -> list[Finding]:
             words = name.split()
             rx = r"(?<![\w-])" + r"\s*".join(re.escape(x) for x in words) + r"(?![\w-])"
             for m in re.finditer(rx, s.text):
-                if (m.start(), m.end()) in seen or any(re.match(e, orig[m.start():], re.I) for e in spec["except"]):
+                if (m.start(), m.end()) in seen or any(e.match(orig[m.start():]) for e in spec.except_):
                     continue
                 if len(words) == 1:
                     tok = next((t for t in s.span if t.idx == m.start() + s.start - s.block.start), None)
                     if tok is not None and tok.pos_ == "ADJ" and tok.i + 1 < len(tok.doc) and tok.doc[tok.i + 1].pos_ == "NOUN":
                         continue        # "dense captions": the English adjective
                 seen.add((m.start(), m.end()))
-                rep = spec["replace"]
+                rep = spec.replace
                 out.append(_F("R2", s.start + m.start(), s.start + m.end(),
                               f"project code name '{m.group()}' used as a word", "warn",
                               fix=rep, conf=0.6, suggest=None if rep else "name the thing in plain English"))
@@ -196,7 +197,7 @@ def r3(doc, cfg) -> tuple[list[Finding], dict[str, int | None]]:
     heads = _section_headings(doc)
     def_text = "\n".join(_block_text(doc, b) for b in doc.blocks
                          if b.kind in ("para", "item") and _DEF_SECTION.search(heads.get(b.section, "")))
-    known = KNOWN_ACRONYMS | set(cfg["glossary"]["known_acronyms"])
+    known = KNOWN_ACRONYMS | set(cfg.known_acronyms)
     prose = [s for s in doc.prose if not _is_footnote(doc, s) and not _DEF_SECTION.search(heads.get(s.block.section, ""))]
     firsts: dict[str, tuple] = {}
     for s in prose:
@@ -209,7 +210,7 @@ def r3(doc, cfg) -> tuple[list[Finding], dict[str, int | None]]:
                 continue                        # "FREE shipping", "NEW": a shouted word
             if m.group() not in known and m.group() not in firsts and not doc.in_quote(a, a + len(m.group())):
                 firsts[m.group()] = (a, a + len(m.group()), s, True)
-        for term in cfg["glossary"]["terms"]:
+        for term in cfg.terms:
             if term in firsts:
                 continue
             m = re.search(_term_rx(term), s.text, re.I)
@@ -228,7 +229,7 @@ def r3(doc, cfg) -> tuple[list[Finding], dict[str, int | None]]:
             out.append(_F("R3", a, b, f"first use of '{term}' with no definition before it", "warn",
                           suggest="define it here in a few plain words, or earlier"))
     spans = math_spans(doc)
-    for sym in cfg["glossary"]["symbols"]:
+    for sym in cfg.symbols:
         srx = rf"(?<![\\A-Za-z]){re.escape(sym)}(?![A-Za-z])"
         first = next(((a + m.start(), a + m.end()) for a, b, t in spans if (m := re.search(srx, t))), None)
         if first is None:
@@ -250,26 +251,26 @@ def r4(doc, cfg) -> list[Finding]:
         sent_at[s.start] = s
     starts = sorted(sent_at)
     for a, b, t in spans:
-        for rule in cfg["notation"]:
-            m = re.search(rule["forbid"], t)
+        for rule in cfg.notation:
+            m = rule.forbid.search(t)
             if m:
-                out.append(_F("R4", a + m.start(), a + m.end(), f"notation '{m.group()}': the project writes {rule['use']}",
-                              "warn", suggest=f"write {rule['use']} (math is never changed automatically)"))
-        for res in cfg["reserved"]:
-            sym = res["symbol"]
+                out.append(_F("R4", a + m.start(), a + m.end(), f"notation '{m.group()}': the project writes {rule.use}",
+                              "warn", suggest=f"write {rule.use} (math is never changed automatically)"))
+        for res in cfg.reserved:
+            sym = res.symbol
             srx = re.escape(sym) + r"(?![A-Za-z])"
             hit = re.search(srx, t)
             if not hit:
                 continue
-            clash = next((c for c in res.get("conflicts", []) if re.search(c, t)), None)
+            clash = next((c for c in res.conflicts if c.search(t)), None)
             sentence = ""
             i = bisect.bisect_right(starts, a) - 1
             if i >= 0 and sent_at[starts[i]].end >= a:
                 sentence = doc.text[sent_at[starts[i]].start:sent_at[starts[i]].end]
             if clash or re.search(r"\bmodel\s+parameters?\b", sentence, re.I) and not re.search(r"\bweights?\b", sentence, re.I):
                 what = "in a form the project reserves for something else" if clash else "for model parameters"
-                out.append(_F("R4", a + hit.start(), a + hit.end(), f"'{sym}' is reserved for {res['means']}, used here {what}", "warn",
-                              suggest=f"use another symbol, the project keeps {sym} for {res['means']}"))
+                out.append(_F("R4", a + hit.start(), a + hit.end(), f"'{sym}' is reserved for {res.means}, used here {what}", "warn",
+                              suggest=f"use another symbol, the project keeps {sym} for {res.means}"))
     return out
 
 
@@ -343,17 +344,12 @@ def r7(doc, leads) -> tuple[list[Finding], dict]:
 
 
 # ------------------------------------------------------------------ entry point
-_RAISE = {"info": "warn", "warn": "error", "error": "error"}
-
-
-def run(doc, cfg) -> tuple[list[Finding], dict, list[tuple[int, int]]]:
+def run(doc, cfg: Settings) -> tuple[list[Finding], dict]:
+    """Reader findings and metrics. Genre severity raises are declared on the RuleSpecs (findings.py)."""
     leads = bold_leads(doc)
     r3_found, status = r3(doc, cfg)
     r3_spans = {(f.start, f.end) for f in r3_found}
     r2_found = [f for f in r2(doc, cfg) if (f.start, f.end) not in r3_spans]   # "p95": one finding, the R3 one
     out = r1(doc) + r2_found + r3_found + r4(doc, cfg) + r5(doc) + r6(doc, cfg, status)
     r7_found, metrics = r7(doc, leads)
-    if doc.genre == "report":
-        for f in out:
-            f.severity = _RAISE[f.severity]
-    return out + r7_found, metrics, leads
+    return out + r7_found, metrics
