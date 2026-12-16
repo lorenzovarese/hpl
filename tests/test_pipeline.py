@@ -288,3 +288,59 @@ def test_sentence_delete_may_not_cut_inline_code():
     res = lint(text, profile=None)
     f8 = [f for f in res.findings if f.rule == "F8"]
     assert f8 and all(not res.doc.cuts_protected(f.start, f.end) or f.fix is None for f in f8)
+
+
+# ------------------------------------------------------------------ profile matching and lazy imports
+def test_cli_import_does_not_load_spacy():
+    import subprocess
+    import sys
+    code = "import sys, hpl.cli; hpl.cli.main(['rules']); print('spacy' in sys.modules, 'lemminflect' in sys.modules)"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
+    assert out.strip().splitlines()[-1] == "False False"
+
+
+def test_profile_validation_does_not_load_spacy():
+    import subprocess
+    import sys
+    code = "import sys; from hpl.lint import parse_profile; parse_profile('gpt5'); print('spacy' in sys.modules)"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == "False"
+
+
+def _terms(text, slug="gemini-2-5-pro"):
+    from hpl import profiles
+    p = profiles.load_all()[slug]
+    return [text[m.start:m.end].lower() for m, _ in profiles.select(p, profiles.text_matches(text))]
+
+
+def test_tells_match_both_apostrophes_and_any_case():
+    assert "in today's fast" in _terms("In today's fast-paced world.")
+    assert "in today’s fast" in _terms("In Today’s fast-paced world.")
+
+
+def test_tells_match_across_masked_markup():
+    from hpl import profiles
+    from hpl.document import Document
+    doc = Document.from_text("The bridge is a <b>testament</b> to the town.")
+    p = profiles.load_all()["gemini-2-5-pro"]
+    assert "is a testament" in {m.term for m, _ in profiles.select(p, profiles.doc_matches(doc))}
+
+
+def test_tell_groups_keep_regex_semantics():
+    from hpl import profiles
+    p = profiles.load_all()["gemini-2-5-pro"]
+    picked = profiles.select(p, profiles.text_matches("Performance is not just a feature."))
+    idx = sorted(p["_by_term"][m.term][0] for m, _ in picked)
+    # overlapping tells are all counted when they sit in different groups, never twice in one group
+    groups = [i // profiles.GROUP for i in idx]
+    assert len(groups) == len(set(groups)) or len(picked) == 1
+
+
+def test_detect_is_cached_per_document():
+    from hpl import profiles
+    from hpl.document import Document
+    doc = Document.from_text("In today's fast-paced world, we leverage synergy.")
+    profiles.detect(doc)
+    first = doc.cache["tells"]
+    profiles.run(doc, "gemini-2-5-pro")
+    assert doc.cache["tells"] is first

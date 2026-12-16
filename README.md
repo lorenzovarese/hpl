@@ -127,7 +127,7 @@ reserved:                      # R4
 | Named entities | Protect names, numbers and dates, and tell a factual correction from the contrast reflex |
 | Document counts (`discourse.py`) | Budgets, runs, repeated closers, hedge density, sentence-length spread |
 | Reader checks (`reader.py`, `config.py`) | R rules and project settings |
-| Profiles (`data/profiles/*.json`) | Per-model n-gram tells |
+| Profiles (`data/profiles/*.json`) | Per-model n-gram tells, matched in one pass with a spaCy PhraseMatcher |
 | Calibration (`data/calibration.json`) | Severity weights per model |
 
 `HPL_SPACY_MODEL=en_core_web_trf` switches to the transformer parser. It is about three times slower and changed few results in testing.

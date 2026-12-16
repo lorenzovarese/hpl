@@ -13,8 +13,6 @@ import os
 import re
 from dataclasses import dataclass, field
 
-import spacy
-
 PROTECTED_ENTS = {
     "PERSON", "ORG", "GPE", "LOC", "FAC", "NORP", "PRODUCT", "EVENT",
     "WORK_OF_ART", "LAW", "DATE", "TIME", "MONEY", "PERCENT", "QUANTITY",
@@ -46,6 +44,8 @@ _QUOTED = re.compile(r"\"[^\"\n]{1,400}\"|“[^”\n]{1,400}”")
 
 @functools.lru_cache(maxsize=1)
 def nlp():
+    # imported here so that `hpl rules`, `--help` and option checks never load spaCy
+    import spacy
     # HPL_SPACY_MODEL=en_core_web_trf for better parses, at roughly 20x the time
     return spacy.load(os.environ.get("HPL_SPACY_MODEL", "en_core_web_sm"))
 
@@ -131,6 +131,7 @@ class Document:
     protected: list[tuple[int, int]] = field(default_factory=list)
     quoted: list[tuple[int, int]] = field(default_factory=list)
     html: list[tuple[int, int]] = field(default_factory=list)      # inline HTML tags and comments
+    cache: dict = field(default_factory=dict, repr=False, compare=False)   # per-document results (tell matches)
     _line_starts: list[int] = field(default_factory=list)
 
     # ------------------------------------------------------------------ build
