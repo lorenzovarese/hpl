@@ -31,6 +31,49 @@ CONTAINERS = {
     "challenge",
     "dynamic",
 }
+# "outer space", "disk space", "the space between": the literal sense, not "the AI space"
+SPACE_LITERAL = {
+    "outer",
+    "deep",
+    "disk",
+    "storage",
+    "parking",
+    "office",
+    "living",
+    "white",
+    "open",
+    "free",
+    "empty",
+    "physical",
+    "latent",
+    "vector",
+    "feature",
+    "search",
+    "state",
+    "parameter",
+    "sample",
+    "metric",
+    "hilbert",
+    "euclidean",
+    "address",
+    "memory",
+    "swap",
+    "blank",
+    "negative",
+    "green",
+    "public",
+    "crawl",
+    "floor",
+    "shelf",
+}
+# "a solution to the problem", "a salt solution": the concrete senses
+SOLVED_THINGS = {"problem", "equation", "puzzle", "system", "riddle", "inequality", "question", "crossword", "case"}
+SOLUTION_LITERAL = {"aqueous", "saline", "salt", "buffer", "sugar", "stock", "cleaning", "alkaline", "acidic", "dilute"}
+_SOLVED_AFTER = re.compile(
+    r"\s+(?:to|of|for)\s+(?:(?:a|an|the|this|that|these|those|any|each|every|its|their|our|your|such)\s+)?"
+    r"(?:\w+\s+){0,2}?(?:" + "|".join(SOLVED_THINGS) + r")s?\b",
+    re.I,
+)
 DOC_ELEMENTS = {"chart", "figure", "table", "slide", "plot", "graph", "image", "diagram", "example", "number", "map"}
 HEDGES = re.compile(
     r"\b(?:generally speaking|typically|tends? to|broadly speaking|to some extent|arguably|"
@@ -113,7 +156,12 @@ def run(doc, findings: list[Finding]) -> tuple[list[Finding], dict]:
             out.append(_F("B6", a, b, f"credibility word '{w}' ({len(hits)} in this text; keep at most one)", "error"))
 
     # ---------------------------------------------------------------- B8 container nouns
-    cont = [(s, t) for s in prose for t in s.span if t.pos_ == "NOUN" and t.lemma_.lower() in CONTAINERS]
+    cont = [
+        (s, t)
+        for s in prose
+        for t in s.span
+        if t.pos_ == "NOUN" and t.lemma_.lower() in CONTAINERS and not _literal_container(t)
+    ]
     # a container noun the text keeps using is one of its defined terms ("the pricing engine")
     uses = Counter(t.lemma_.lower() for _, t in cont)
     cont = [(s, t) for s, t in cont if uses[t.lemma_.lower()] < 3]
@@ -247,6 +295,7 @@ def run(doc, findings: list[Finding]) -> tuple[list[Finding], dict]:
             out.append(
                 _F("D2", c.start, c.end, f"abstract maxim closing a paragraph ({len(maxims)} in this text)", "warn")
             )
+    out += _closing_couplet(doc, prose)
     if len(sections) >= 3:
         shapes = Counter(_shape(c) for c in closers)
         shape, n = shapes.most_common(1)[0]
@@ -263,6 +312,9 @@ def run(doc, findings: list[Finding]) -> tuple[list[Finding], dict]:
             if n >= 3:
                 f = next(sec[0] for sec in sections if sec[0].text.lower().startswith(w))
                 out.append(_F("G2", f.start, f.end, f"{n} sections open with '{w}'", "warn"))
+
+    # ---------------------------------------------------------------- D19 one-line dramatic paragraph
+    out += _lone_lines(doc)
 
     # ---------------------------------------------------------------- G3 sentence-length spread
     lens = [sum(1 for t in s.span if t.is_alpha or t.like_num) for s in prose if s.block.kind == "para"]
@@ -325,6 +377,79 @@ def _budgets(findings: list[Finding]) -> tuple[list[Finding], int]:
                 )
         out.append(f)
     return out, family
+
+
+LONE_STAGE = re.compile(r"^(?:Enter|Meet|Cue)\b", re.I)
+
+
+def _lone_lines(doc) -> list[Finding]:
+    """A stage direction set alone as a paragraph after prose: "Enter quantum computing."
+
+    Other short lone lines were measured too, on Graphite with every line break made a paragraph
+    break: human articles have more of them ("Enjoy!", "Start with an agenda.") than model ones,
+    so only the "Enter X." / "Meet X." form is reported.
+    """
+    out = []
+    blocks = doc.blocks
+    for i, b in enumerate(blocks):
+        if b.kind != "para" or i == 0 or i == len(blocks) - 1 or b.doc is None:
+            continue
+        sents = [s for s in doc.prose if s.block is b]
+        if len(sents) != 1:
+            continue
+        s = sents[0]
+        text = s.text.rstrip()
+        words = [t for t in s.span if t.is_alpha or t.like_num]
+        if not (2 <= len(words) <= 4) or not text.endswith(".") or not LONE_STAGE.match(text):
+            continue
+        before = blocks[i - 1]
+        if before.kind != "para" or len([x for x in doc.prose if x.block is before]) < 2:
+            continue  # after a heading, a list or a one-line paragraph it is ordinary layout
+        out.append(_F("D19", s.start, s.end, "one-line dramatic paragraph", "warn"))
+    return out
+
+
+def _closing_couplet(doc, prose) -> list[Finding]:
+    """The last two sentences of the document, both short and with no fact in them.
+
+    "The quantum leap is coming. We just have to keep the qubits cold." Pronouns are allowed here:
+    the closer of a whole piece is a different habit from a maxim inside it.
+    """
+    if len(prose) < 6 or doc.n_words < 150:
+        return []
+    a, b = prose[-2], prose[-1]
+    if a.block.kind != "para" or b.block.kind != "para" or a.block is not b.block:
+        return []
+    for s in (a, b):
+        toks = [t for t in s.span if not t.is_punct and not t.is_space]
+        if not (2 <= len(toks) <= 10) or s.text.rstrip().endswith("?"):
+            return []
+        if any(t.ent_type_ or t.like_num for t in toks):
+            return []
+    if len([s for s in prose if s.block is b.block]) > 3:
+        return []  # the pair ends a long paragraph: the last lines of an argument, not a sign-off
+    return [_F("D2", a.start, b.end, "short punchy pair closing the document", "warn")]
+
+
+def _literal_container(t) -> bool:
+    """True when a container noun is used in its concrete sense."""
+    lemma = t.lemma_.lower()
+    mods = {c.lower_ for c in t.children if c.dep_ in ("amod", "compound")}
+    if lemma == "space":
+        if mods & SPACE_LITERAL or t.dep_ == "compound":  # "space station", "space program"
+            return True
+        if t.head.lower_ in ("into", "in", "from", "through") and not any(
+            c.dep_ == "det" or c.dep_ == "poss" for c in t.children
+        ):
+            return True  # "launched into space", but not "in this space"
+        return any(c.lower_ == "between" for c in t.children)
+    if lemma == "solution":
+        if mods & SOLUTION_LITERAL:
+            return True
+        # read the words after the noun: the parser often hangs "to a problem" on the verb
+        after = t.doc.text[t.idx + len(t.text) : t.idx + len(t.text) + 60]
+        return bool(_SOLVED_AFTER.match(after))
+    return False
 
 
 def _opener(s) -> str:

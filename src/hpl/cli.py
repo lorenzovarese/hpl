@@ -14,7 +14,7 @@ from pathlib import Path
 from . import calibration, fixer, profiles, prompt
 from .config import ConfigError
 from .findings import REGISTRY, Severity, rule_name
-from .lint import GENRES, LintOptions, UnknownProfile, lint, parse_profile
+from .lint import CLOSE_PROFILE, GENRES, LintOptions, UnknownProfile, lint, parse_profile
 
 COLORS = {Severity.ERROR: "\033[31m", Severity.WARN: "\033[33m", Severity.INFO: "\033[36m"}
 RESET = "\033[0m"
@@ -84,6 +84,7 @@ def cmd_lint(a) -> int:
             json.dumps(
                 {
                     "profile": res.profile,
+                    "also_profiles": res.also,
                     "detected": res.detected,
                     "metrics": res.metrics,
                     "findings": [
@@ -135,6 +136,7 @@ def cmd_lint(a) -> int:
             "closest model profiles: "
             + ", ".join(f"{s} ({v:.1f})" for s, v in res.detected)
             + f"; using {res.profile or 'none (no model tells found)'}"
+            + "".join(f", with the tells of {s} (score within {1 - CLOSE_PROFILE:.0%})" for s in res.also)
         )
     ev = _evidence(res.profile, by_rule)
     if ev:
@@ -147,7 +149,11 @@ def cmd_lint(a) -> int:
 def _evidence(profile, by_rule) -> str:
     """Firing rules ranked by how much more the profile's model uses them than humans."""
     ratios = calibration.ratios(profile)
-    items = sorted(((r, ratios[r]) for r in by_rule if ratios.get(r, 0) >= 2), key=lambda x: -x[1])
+    # reader rules are not AI tells: their ratios are recorded but never count as evidence
+    items = sorted(
+        ((r, ratios[r]) for r in by_rule if ratios.get(r, 0) >= 2 and REGISTRY[r].calibrated),
+        key=lambda x: -x[1],
+    )
     return ", ".join(f"{r} {v:.0f}x" for r, v in items[:8])
 
 
@@ -196,7 +202,7 @@ def cmd_prompt(a) -> int:
             text, _ = fixer.apply(text, res0.findings, doc=res0.doc)
         except fixer.FixInvariantError as e:
             raise CliError(f"{a.file}: {e}") from None
-    print(prompt.build(lint(text, opts)))
+    print(prompt.build(lint(text, opts), strict=a.strict))
     return EXIT_OK
 
 
@@ -240,6 +246,11 @@ def main(argv=None) -> int:
     p = sub.add_parser("prompt", help="build a trimmed LLM prompt for what the linter could not fix")
     _common(p)
     p.add_argument("--fix-first", action="store_true", help="apply safe fixes before building the prompt")
+    p.add_argument(
+        "--strict",
+        action="store_true",
+        help="edit the flagged passages only, with no paragraph pass for the habits the linter cannot see",
+    )
     p.set_defaults(fn=cmd_prompt)
 
     p = sub.add_parser("detect", help="rank model profiles by tell density")

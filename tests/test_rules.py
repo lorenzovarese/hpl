@@ -463,7 +463,7 @@ def test_r7_templated_paragraphs():
 def test_prompt_reader_block():
     from hpl import prompt
 
-    res = lint("**One run per page.** It works.", profile=None, settings=CFG)
+    res = lint("The turbo path is on. It works.", profile=None, settings=CFG)  # R2 code name
     assert "reader who was not there" in prompt.build(res)
     assert "reader who was not there" not in prompt.build(lint("The tool works.", profile=None, settings=CFG))
 

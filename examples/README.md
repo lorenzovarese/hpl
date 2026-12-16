@@ -124,12 +124,12 @@ We keep the <b>03-14</b><sup>R1</sup> build until the <b>04-02</b><sup>R1</sup> 
 
 | Where | Severity | Rule | What | Excerpt | Fix or suggestion |
 |---|---|---|---|---|---|
-| 7:1 | 🔴 error | **R5** bold lead-in | bold lead-in at the start of a paragraph or list item | <code>**The fastpath.**</code> | open with the subject of the paragraph in plain text; use a heading if it is a section |
+| 7:1 | 🔴 error | **R5** bold lead-in | bold lead-in at the start of a paragraph | <code>**The fastpath.**</code> | open with the subject of the paragraph in plain text; use a heading if it is a section |
 | 7:7 | 🔴 error | **R2** code name in prose | project code name 'fastpath' used as a word | <code>fastpath</code> | `the cached renderer` (needs a look) |
 | 7:29 | 🔴 error | **R1** private date label | date '03-14' used as a name | <code>03-14</code> | say what it refers to (the build that added the cache, the meeting on 2 May) |
 | 7:59 | 🔴 error | **R2** code name in prose | project code name 'fastpath' used as a word | <code>fastpath</code> | `the cached renderer` (needs a look) |
 | 7:91 | 🔴 error | **R3** term used before it is defined | first use of 'p95' with no definition before it | <code>p95</code> | define it here in a few plain words, or earlier |
-| 9:1 | 🔴 error | **R5** bold lead-in | bold lead-in at the start of a paragraph or list item | <code>**Cold start.**</code> | open with the subject of the paragraph in plain text; use a heading if it is a section |
+| 9:1 | 🔴 error | **R5** bold lead-in | bold lead-in at the start of a paragraph | <code>**Cold start.**</code> | open with the subject of the paragraph in plain text; use a heading if it is a section |
 | 9:3 | 🔴 error | **R3** term used before it is defined | first use of 'cold start' with no definition before it | <code>Cold start</code> | define it here in a few plain words, or earlier |
 | 13:23 | 🔴 error | **R4** project notation | notation 'T(n,k)': the project writes T(k,n) | <code>T(n,k)</code> | write T(k,n) (math is never changed automatically) |
 | 13:27 | 🔴 error | **R3** term used before it is defined | symbol 'k' used before it is defined | <code>k</code> | say in words what it stands for at its first use |

@@ -19,6 +19,9 @@ from .document import Document
 from .findings import Finding, Severity
 
 GENRES = ("general", "fiction", "product", "academic", "resume", "report")
+# auto mode also reports the tells of a runner-up profile scoring within this share of the top one,
+# so fixing one profile's tells does not just hand the text to the next profile
+CLOSE_PROFILE = 0.8
 SEV_ORDER = {s.value: s.rank for s in Severity}
 
 
@@ -71,6 +74,7 @@ class Result:
     metrics: dict = field(default_factory=dict)
     profile: str | None = None
     detected: list[tuple[str, float]] = field(default_factory=list)
+    also: list[str] = field(default_factory=list)  # runner-up profiles whose tells are reported too
 
     def counts(self) -> dict[str, int]:
         c: dict[str, int] = {}
@@ -106,20 +110,29 @@ def lint(text: str, options: LintOptions | None = None, /, **overrides) -> Resul
 
     detected: list[tuple[str, float]] = []
     slug = None
+    also: list[str] = []
     if opts.profile is not ProfileMode.NONE and profiles.load_all():
         # Graphite profiles are topic-controlled long-form; DACTYL scores are on another scale
         detected = profiles.detect(doc, source="graphite")
         if opts.profile is ProfileMode.AUTO:
             # auto picks a profile only when some tell matched; with no evidence, no profile
             slug = detected[0][0] if detected and detected[0][1] > 0 else None
+            if slug is not None:
+                also = [s for s, v in detected[1:2] if v > 0 and v >= CLOSE_PROFILE * detected[0][1]]
         else:
             slug = opts.profile
-        found += profiles.run(doc, slug)
+        tells = profiles.run(doc, slug)
+        for other in also:
+            # one finding per span: the top profile's tell wins where both flag the same words
+            tells += [
+                f for f in profiles.run(doc, other) if not any(f.start < g.end and g.start < f.end for g in tells)
+            ]
+        found += tells
 
     ctx = Context(doc, opts, slug)
     for stage in STAGES:
         found = stage(found, ctx)
-    return Result(doc, found, metrics, slug, detected)
+    return Result(doc, found, metrics, slug, detected, also)
 
 
 # ------------------------------------------------------------------ stages

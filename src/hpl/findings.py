@@ -214,6 +214,18 @@ _CATALOGUE: dict[str, tuple[str, str]] = {
         "clipped verdict / caption",
         "Replace 'Tutoring stays.' or 'One app, every chat.' with who decided or what the thing shows.",
     ),
+    "D18": (
+        "stock heading",
+        "Replace headings like 'Closing Thoughts', 'The Road Ahead' or 'The Secret Sauce' with what the section says.",
+    ),
+    "D19": (
+        "one-line dramatic paragraph",
+        "Fold a lone short line such as 'Enter quantum computing.' into the paragraph before or after it.",
+    ),
+    "D20": (
+        "rhetorical reader question",
+        "Drop 'You might wonder why...' and 'If X is so good, why...?' and state the answer the next sentence gives.",
+    ),
     # ---------------------------------------------------------------- syntax
     "E1": ("that-clause subject", "Restructure 'That X is noteworthy' so the fact comes first."),
     "E2": ("trailing participle", "Delete a trailing ', underscoring/highlighting...' clause that adds no fact."),
@@ -264,6 +276,10 @@ _CATALOGUE: dict[str, tuple[str, str]] = {
     ),
     "F12": ("formatting habit", "Drop bold-label-colon bullets and emoji headings unless the house style wants them."),
     "F13": ("said-verb rotation", "Use 'says' consistently instead of rotating notes/explains/emphasizes."),
+    "F14": (
+        "grand historical claim",
+        "Cut 'one of the most significant shifts in human history' and say what changes, for whom and when.",
+    ),
     # ---------------------------------------------------------------- document
     "G1": ("repeated closer shape", "Sections end on the same shape; end each on its own last fact."),
     "G2": ("repeated section opener", "Sections open with the same transition; start each on its subject."),
@@ -287,7 +303,8 @@ _CATALOGUE: dict[str, tuple[str, str]] = {
     "R4": ("project notation", "Write symbols the way the project does. Keep reserved symbols for their one meaning."),
     "R5": (
         "bold lead-in",
-        "Open the paragraph with its subject in plain text. Use a heading when the bold phrase names a section.",
+        "Open the paragraph with its subject in plain text. Use a heading when the bold phrase names a section. "
+        "In a list item, drop the bold and start with the subject, or fold the label into the sentence.",
     ),
     "R6": ("dense caption", "Say what each box or mark in the figure is, in words, and which way the arrows run."),
     "R7": ("templated evenness", "Let each paragraph take the length and shape its content needs."),
