@@ -33,7 +33,7 @@
 - {rule: B1, lemma: conceptualize, pos: [VERB], replace: null, suggest: think through / frame}
 - {rule: B1, lemma: harness, pos: [VERB], replace: use, suggest: use / tap / draw on}
 - {rule: B1, lemma: illuminate, pos: [VERB], replace: null, suggest: explain / show (literal light is fine)}
-- {rule: B1, lemma: refine, pos: [VERB], replace: null, suggest: improve / tweak (keep for oil, sugar, estimates)}
+- {rule: B1, lemma: refine, pos: [VERB], replace: null, suggest: 'improve / tweak (keep for oil, sugar, estimates)'}
 - {rule: B1, lemma: surpass, pos: [VERB], replace: beat, suggest: beat / exceed, conf: 0.7}
 - {rule: B1, lemma: nestle, pos: [VERB], replace: null, suggest: sits / stands / is}
 - {rule: B1, lemma: resonate, pos: [VERB], replace: null, suggest: land / stick / ring true (physics is fine)}
@@ -71,8 +71,8 @@
 - {rule: B2, lemma: unwavering, pos: [ADJ], replace: steady, suggest: steady / firm}
 - {rule: B2, lemma: ever-evolving, pos: [ADJ, VERB, NOUN], replace: null, suggest: changing (or cut)}
 - {rule: B2, lemma: palpable, pos: [ADJ], replace: null, suggest: name what people could see or hear}
-- {rule: B2, lemma: unspoken, pos: [ADJ], replace: null, suggest: say what was left unsaid, or cut}
-- {rule: B2, lemma: dependable, pos: [ADJ], replace: null, suggest: reliable, or say what it does every time (Graphite: 23x in Opus 5.5)}
+- {rule: B2, lemma: unspoken, pos: [ADJ], replace: null, suggest: 'say what was left unsaid, or cut'}
+- {rule: B2, lemma: dependable, pos: [ADJ], replace: null, suggest: 'reliable, or say what it does every time (Graphite: 23x in Opus 5.5)'}
 
 # ----------------------------------------------------------------- B3 nouns
 - {rule: B3, lemma: realm, pos: [NOUN], replace: area, suggest: area / field}
@@ -98,14 +98,14 @@
 - {rule: B3, lemma: unease, pos: [NOUN], replace: null, suggest: worry / nerves}
 
 # --------------------------------------------------------------- B9 intensifiers
-- {rule: B9, lemma: significantly, pos: [ADV], replace: null, suggest: cut, or give the figure}
-- {rule: B9, lemma: effectively, pos: [ADV], replace: null, suggest: cut, or give the figure}
+- {rule: B9, lemma: significantly, pos: [ADV], replace: null, suggest: 'cut, or give the figure'}
+- {rule: B9, lemma: effectively, pos: [ADV], replace: null, suggest: 'cut, or give the figure'}
 - {rule: B9, lemma: incredibly, pos: [ADV], replace: null, suggest: cut}
 - {rule: B9, lemma: remarkably, pos: [ADV], replace: null, suggest: cut}
 - {rule: B9, lemma: profoundly, pos: [ADV], replace: null, suggest: cut}
 
 # --------------------------------------------------------------- F9 brochure
 - {rule: F9, lemma: vibrant, pos: [ADJ], replace: null, suggest: state what is there}
-- {rule: F9, lemma: bustling, pos: [ADJ, VERB], replace: null, suggest: busy, or say what is happening}
+- {rule: F9, lemma: bustling, pos: [ADJ, VERB], replace: null, suggest: 'busy, or say what is happening'}
 - {rule: F9, lemma: breathtaking, pos: [ADJ], replace: null, suggest: describe the view}
 - {rule: F9, lemma: picturesque, pos: [ADJ], replace: null, suggest: describe it}

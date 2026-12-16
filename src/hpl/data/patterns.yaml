@@ -1,0 +1,381 @@
+# Regex rules, run by patterns.py on one sentence at a time, case-insensitive.
+# Loaded and checked by ruledata.PatternSpec: an unknown rule id, a regex that
+# does not compile or a misspelt field stops hpl with this file's line number.
+#
+# Write apostrophes plain ('); they are widened to match both ' and ’.
+# Strings are single-quoted: backslashes stay literal, and '' is one quote.
+# The order of entries is the order rules run in.
+#
+# rule         rule id, registered in findings.py
+# rx           the regex
+# msg          the finding's message
+# scope        sentence (default)  anywhere in a prose sentence
+#              start               anchored at the start of a prose sentence
+#              heading             heading text
+#              heading_like        headings, and one-line paragraphs that read as headings
+#              first               first prose sentence of the document
+#              last_para           sentences of the last paragraph
+# action       flag (default)      report only
+#              count               report through a per-text budget (see patterns.run)
+#              delete              delete the match; capitalise what follows at a sentence start
+#              delete_sentence     delete the whole sentence
+#              graded              keep group 1 ("less about X and more about Y" -> "about Y")
+#              anything else       replace the match (backrefs \1 allowed)
+# severity     error | warn (default) | info
+# conf         fix confidence, 0-1 (default 1); fixes under 0.8 are skipped by fix --safe
+# genres       only in these genres; skip_genres: never in these
+# unless_ents  skip if the sentence has one of these spaCy entity labels
+# unless       skip if this regex matches the sentence
+# suggest      alternatives shown in the report
+
+# ------------------------------------------------------------ B4 phrases
+- rule: B4
+  rx: 'That (?:being|said)(?: said)?,\s*'
+  msg: 'stock phrase'
+  scope: start
+  action: 'However, '
+  conf: 0.9
+- rule: B4
+  rx: 'At (?:its|their) (?:core|heart),\s*'
+  msg: 'stock phrase'
+  scope: start
+  action: delete
+- rule: B4
+  rx: 'To put it (?:simply|another way|bluntly),\s*'
+  msg: 'say it simply instead of announcing it'
+  scope: start
+  action: delete
+- rule: B4
+  rx: 'Without further ado,?\s*'
+  msg: 'stock phrase'
+  scope: start
+  action: delete
+- rule: B4
+  rx: 'In the realm of\b'
+  msg: 'stock phrase'
+  action: 'In'
+  conf: 0.9
+- rule: B4
+  rx: '\bin today''s (?:rapidly |ever-|fast-|increasingly )?\w*[- ]?(?:\w+ )?(?:world|landscape|age|era|environment|market|economy)\b'
+  msg: 'empty opener; be specific'
+  severity: error
+- rule: B4
+  rx: '\b(?:this|which) underscores the (?:importance|need|value)\b'
+  msg: 'stock phrase'
+  suggest: 'this shows why'
+- rule: B4
+  rx: '\bfrom a broader perspective\b'
+  msg: 'stock phrase'
+  suggest: 'when you zoom out'
+- rule: B4
+  rx: '\bdiverse array\b'
+  msg: 'stock phrase'
+  suggest: 'range / mix'
+- rule: B4
+  rx: '\btreasure trove\b'
+  msg: 'stock phrase'
+  suggest: 'wealth / goldmine'
+- rule: B4
+  rx: '\bnatural beauty\b'
+  msg: 'stock phrase'
+  suggest: 'name what is actually there'
+- rule: B4
+  rx: '\bnorth star\b'
+  msg: 'strategy jargon'
+  suggest: 'goal / priority'
+- rule: B4
+  rx: '\brich (?:tapestry|history|heritage|culture)\b'
+  msg: 'stock phrase'
+- rule: B4
+  rx: '\bboasts? (?:a|an|over|more than|some)\b'
+  msg: 'feature brag'
+  suggest: 'has / offers'
+- rule: B4
+  rx: '\belevate (?:your|the|their|our)\b'
+  msg: 'marketing verb'
+  suggest: 'improve / raise'
+
+# ---------------------------------------------------------- F11 didactic
+- rule: F11
+  rx: '(?:It''s|It is) (?:important|crucial|essential|vital|worth) (?:to (?:note|remember|recognize|mention|understand|keep in mind)|noting|remembering|mentioning) (?:that )?'
+  msg: 'didactic disclaimer'
+  scope: start
+  action: delete
+  severity: error
+- rule: F11
+  rx: ',? (?:it''s|it is) (?:important|crucial|worth) (?:to note|noting|to remember)(?: that)?,?'
+  msg: 'didactic disclaimer'
+  severity: error
+- rule: F11
+  rx: '\b(?:is|are|was|were) not widely documented\b|\bbased on (?:the )?available information\b|\bshould be (?:treated|understood|seen) as [^.]{1,60} rather than\b'
+  msg: 'corrective disclaimer or source-gap hedge'
+
+# ------------------------------------------------- C family (regex part)
+- rule: C7
+  rx: '\bless (about|like|a matter of)\b([^.;!?]{1,60}?)(?:,\s*|\s+and\s+|;\s*)(?:much\s+)?more (?:about|like|a matter of)\b'
+  msg: 'graded contrast'
+  action: graded
+- rule: C8
+  rx: '(?:^|(?<=[.!?]\s))Not (because|to|for|that|so|when|in|as)\b[^.!?]{1,140}?,?\s+but \1\b'
+  msg: 'antithesis fragment'
+  severity: error
+- rule: C9
+  rx: '\b(is|are|was|were)(?:n''t| not) (?:just|only|merely|simply) ([^.;!?]{1,80}?),? but(?: also)? '
+  msg: 'not just X but Y'
+  action: '\1 \2 and '
+  conf: 0.85
+- rule: C9
+  rx: '\bnot (?:just|only|merely|simply) ([^.;!?,]{1,60}?),? but also '
+  msg: 'not just X but also Y'
+  action: '\1 and '
+  conf: 0.8
+- rule: C9
+  rx: '\bnot (?:just|only|merely) [^.;!?]{1,80}?,? but\b'
+  msg: 'not just X but Y'
+- rule: C9
+  rx: '\b(?:is|are|was|were)(?:n''t| not) (?:just|only|merely|simply) [^.;!?]{1,80}?[;,.]\s*(?:it|they|this|these|that)(?:''s| is| are|''re| was| were)\b'
+  msg: 'not just X; it is Y'
+- rule: C11
+  rx: '\b(?:is|are|was|were) (?:much |far )?more than (?:just )?an? [^.;!?]{1,50}?[;,.]\s*(?:it|they|this)(?:''s| is| are|''re| was)\b'
+  msg: '''more than a X; it''s Y'' frame (Opus 5.5: 98x human)'
+- rule: C3
+  rx: '(?:I|We) (?:won''t|will not|can''t|cannot|am not going to|''m not going to|are not going to|''re not going to) (?:pretend|lie|sugarcoat|sugar-coat)\b'
+  msg: 'disclaimer reversal / candour performance'
+  scope: start
+- rule: C10
+  rx: '\brather than\b'
+  msg: 'rather-than contrast'
+  action: count
+
+# -------------------------------------------------------------- D frames
+- rule: D1
+  rx: 'What (?:really |truly |actually )?(?:matters|counts|stands out|makes (?:\w+ ){0,3}(?:work|different|special)|I (?:learned|noticed|realized)|we (?:learned|found|noticed)|is (?:interesting|striking|clear))(?: [^.!?]{0,40})? (?:is|was)\b'
+  msg: 'cleft pronouncement'
+  scope: start
+- rule: D1
+  rx: 'The (?:point|goal|aim|purpose|idea|key|trick|secret|lesson|real question|whole point|takeaway) (?:of|behind|here|with)\b[^.!?]{0,60}\b(?:is|was)\b'
+  msg: 'thesis opener'
+  scope: start
+  severity: info
+- rule: D1
+  rx: '\bis as much about\b[^.!?]{1,60}\bas\b'
+  msg: 'balanced maxim'
+- rule: D1
+  rx: '\bthe (?:result|outcome) is an? [^.!?]{1,40}\bthat\b'
+  msg: '''the result is a X that'' frame (Opus 5.5: 130x human)'
+- rule: D3
+  rx: '\b(?:this|(?<!\w )that|which|these|the (?:distinction|difference|choice|order|detail|context)) (?:really |also |still |especially )?matters\b(?! less)|\bit (?:really )?matters (?:because|for|here|so much|more)\b'
+  msg: 'importance flag (Opus 5.5: ''this matters'' 116x human)'
+  severity: error
+- rule: D3
+  rx: '\bwhy (?:this|it|that|the \w+|\w+) matters\b'
+  msg: 'importance flag'
+  severity: error
+- rule: D3
+  rx: '\bmatters (?:more|most) than (?:most|many|you)\b|\bthis is (?:important|crucial|critical|key) because\b'
+  msg: 'importance flag'
+  severity: error
+- rule: D3
+  rx: '\b(?:is|are) especially valuable\b|\bjust as importantly\b|\bsimple but powerful\b|\bone of the most (?:effective|powerful|important) (?:\w+ )?(?:tools|ways)\b'
+  msg: 'importance puffery (Opus 5.5 tell)'
+- rule: D4
+  rx: 'When it comes to\b'
+  msg: 'frame opener'
+  scope: start
+- rule: D4
+  rx: 'In (?:a world|an era|an age|a time) (?:where|of|when)\b|Imagine a world\b'
+  msg: 'frame opener'
+  scope: start
+  severity: error
+- rule: D4
+  rx: '\bthat''s where [^.!?]{1,40} comes? in\b'
+  msg: 'staged reveal'
+  severity: error
+- rule: D5
+  rx: 'Let''s (?:break (?:this|it|that) down|unpack (?:this|that|it|what)|dive (?:in|into|deeper)|delve|take a (?:closer|deeper) look|walk through|get started)\b[^.!?]{0,60}[.:!]\s*$'
+  msg: 'announced procedure'
+  scope: start
+  action: delete_sentence
+  severity: error
+- rule: D6
+  rx: 'Think of (?:it|this|that|them|\w+) (?:as|like)\b'
+  msg: 'instructed analogy'
+  scope: start
+  severity: error
+- rule: D7
+  rx: '\bhere''s the (?:kicker|catch|twist|thing (?:most|nobody|no one))\b|\bhere''s (?:the part|what) (?:most people|nobody|no one)\b|\bwhat (?:nobody|no one|most people don''t) (?:tells?|realizes?|knows?)\b|\bthe part (?:most people|everyone) (?:miss|misses|gets? wrong)\b'
+  msg: 'withheld insight'
+  severity: error
+- rule: D8
+  rx: '\bthis (?:guide|article|post|piece|section|tutorial|overview|report) (?:walks (?:you )?through|explains|looks at|covers|will (?:show|explain|walk|cover|look|help)|breaks down|explores|aims to|helps)\b'
+  msg: 'self-describing meta frame (Opus 5.5: ''this guide walks'' / ''this article explains'' 100x+)'
+- rule: D8
+  rx: '\bin plain (?:terms|language|english)\b|\btaken together,?\b|\bbringing it all together\b|\b(?:the|a|one) (?:key )?takeaways? (?:is|here)\b'
+  msg: 'meta signpost (Opus 5.5 tell)'
+- rule: D8
+  rx: '^(?:In \d+ words|In brief|In short|The short version|The long version|At a high level|Quick summary|The bottom line|Summary)\s*[.:]?\s*$'
+  msg: 'meta label'
+  scope: heading
+  severity: error
+- rule: D9
+  rx: ',\s*and (?:why|how|what|the \w+ (?:that|who|which)?\s*[^,]{0,40}(?:turns on|hinges on|depends on|rests on|matters))\b'
+  msg: 'appended significance label'
+  scope: heading
+  action: count
+- rule: D9
+  rx: '^why (?:this|it|that|\w+) matters\b'
+  msg: 'importance heading'
+  scope: heading
+  severity: error
+- rule: D10
+  rx: '(?:The|Your|My|Our|His|Her|Their) (?:\w+ ){0,2}(?:part|result|catch|answer|kicker|twist|problem|upside|downside|bottom line|secret|difference|reason|verdict|cost|payoff)\?\s'
+  msg: 'question-fragment beat'
+  scope: start
+- rule: D11
+  rx: '\bplays? (?:a|an) (?:pivotal|key|central|crucial|vital|critical|significant|major|important|instrumental) role in\b'
+  msg: 'pivotal-role padding'
+  severity: error
+- rule: D12
+  rx: '(?:Honestly|Frankly|Truthfully|Candidly|Real talk|Truth be told)\?\s*'
+  msg: 'false-candour opener'
+  scope: start
+  action: delete
+  severity: error
+- rule: D12
+  rx: '(?:,|;)? and I(?:''m| am) not going to pretend\b[^.!?]*|,? and I won''t pretend (?:otherwise|it was|that)\b[^.!?]*|,? I won''t lie\b'
+  msg: 'appended candour disclaimer'
+  severity: error
+- rule: D13
+  rx: 'As (?:the \w+|\w+|AI|technology|the field|the industry|the landscape) continues? to (?:evolve|grow|develop|advance|change)\b|Looking ahead,|One thing is (?:clear|certain)\b|The future (?:of [^.]{1,40} )?(?:looks|is) (?:bright|promising|exciting)\b|\bthe possibilities are endless\b'
+  msg: 'upbeat forecast ending'
+  scope: last_para
+  unless_ents: [DATE, TIME]
+- rule: D14
+  rx: '(?:In conclusion|In summary|To sum (?:it )?up|To summarize|All in all|In closing|To conclude|Overall),\s*'
+  msg: 'signposted conclusion'
+  scope: start
+  action: delete
+  severity: error
+  skip_genres: [academic]
+- rule: D15
+  rx: 'As (?:mentioned|noted|discussed|stated|shown|described|explained|outlined|we (?:discussed|saw|have seen|noted|mentioned|established))(?: (?:above|earlier|previously|before))?,\s*'
+  msg: 'backward self-reference'
+  scope: start
+  action: delete
+  severity: error
+- rule: D16
+  rx: '\byou(?:''re| are) not (?:alone|imagining (?:it|things)|broken|crazy|the only one)\b|\bit''s not just you\b|\bif this sounds familiar, (?:take heart|you''re not alone|don''t worry)\b'
+  msg: 'unsolicited reassurance'
+  severity: error
+- rule: D16
+  rx: 'If you''ve ever (?:struggled|wondered|felt|found yourself|been frustrated)\b'
+  msg: 'manufactured empathy hook'
+  scope: start
+  severity: error
+- rule: D16
+  rx: '\blet that sink in\b|\bread that again\b|\bsit with that\b|\bare you ready to go deeper\b'
+  msg: 'instruction to feel'
+  severity: error
+- rule: D17
+  rx: ',? and I want to keep it (?:there|that way)\b'
+  msg: 'stance closer'
+- rule: D18
+  rx: '^(?:(?:Closing|Final|Concluding|Parting) (?:Thoughts|Words|Remarks)|The Road Ahead|The Secret Sauce|Why (?:Does|Should) (?:This|It|That|Any of This) Matter|Key Takeaways?|Wrapping (?:It )?Up|The Big Picture|Looking Ahead|What''s Next|The Takeaway)(?=\s*[:?.!]|\s*$)'
+  msg: 'stock heading'
+  scope: heading_like
+- rule: D20
+  rx: 'You (?:might|may|could|probably) (?:be )?(?:wonder(?:ing)?|ask(?:ing)?)\b'
+  msg: 'rhetorical reader question'
+  scope: start
+  action: count
+- rule: D20
+  rx: '(?:Have you ever|Ever) wondered\b'
+  msg: 'rhetorical reader question'
+  scope: start
+  action: count
+- rule: D20
+  rx: 'If [^,?]{3,60}\b(?:is|are|was|were) (?:so|that) \w+,\s*(?:then )?(?:why|how come)\b[^?]*\?'
+  msg: 'rhetorical reader question'
+  scope: start
+  action: count
+
+# ------------------------------------------------- E syntax (regex part)
+- rule: E5
+  rx: '\b(?:has|have|had) been shown to\b|\bcan be used to\b|\b(?:is|are|was|were) designed to (?:facilitate|enable|help|support|provide)\b|\bserves to\b'
+  msg: 'periphrastic verb'
+  suggest: 'use the direct verb'
+- rule: E6
+  rx: '\b(?:represents?|represented|marks?|marked|signals?|signaled|embod(?:y|ies|ied)) (?:a|an|the) (?:\w+ ){0,2}(?:shift|milestone|turning point|step|departure|new chapter|watershed|evolution|leap|new era|commitment|testament)\b'
+  msg: 'inflating copula dodge'
+  severity: error
+- rule: E11
+  rx: '(?:The|Here''s|Here is|One|My|Our) (?:\w+ ){0,3}\w+:\s+(?-i:[a-z])'
+  msg: 'staged colon reveal'
+  scope: start
+  unless: '^\W*(?:\w+ ){0,5}?(?:is|are|was|were|looks?|like|follows?|following|includes?|these|example|steps|ways|tips|reasons)\b[^:]*:'
+- rule: E13
+  rx: '(?:Furthermore|Moreover|Additionally|Notably|Importantly|Consequently|Crucially|In addition|What''s more|On top of that|Ultimately|Indeed),\s*'
+  msg: 'stock transition'
+  scope: start
+  action: delete
+  skip_genres: [academic]
+
+# ---------------------------------------------------------------- F tone
+- rule: F1
+  rx: 'While [^,]{3,90}\b(?:benefits?|advantages?|promise|potential|strengths?|upsides?|merits?|valuable|useful|powerful)\b[^,]{0,60}, (?:it|they|there|this|that)\b[^.]{0,80}\b(?:risks?|drawbacks?|challenges?|downsides?|limitations?|concerns?|pitfalls?)\b'
+  msg: 'balancing hedge'
+  scope: start
+  severity: error
+- rule: F2
+  rx: '\b(?:studies|research|surveys|data) (?:shows?|suggests?|indicates?|has shown|have shown|consistently show)\b|\bexperts (?:agree|say|believe|warn|suggest)\b|\bit is (?:widely|generally|commonly) (?:believed|accepted|known|agreed)\b|\bmany (?:argue|believe|experts|researchers|people (?:assume|believe|think))\b'
+  msg: 'vague authority'
+  unless_ents: [ORG, PERSON, DATE, WORK_OF_ART, LAW]
+  unless: '\[\d+\]|\([A-Z][\w-]+(?: et al\.)?,? \d{4}\)|https?://'
+- rule: F3
+  rx: '\b(?:an? )?(?:strange |odd |bittersweet |curious |complex |heady |familiar )?(?:mix|blend|mixture|tangle|cocktail|swirl) of (?:\w+ ){0,1}(?:pride|sadness|relief|dread|joy|fear|grief|hope|anger|guilt|excitement|anxiety|nostalgia|longing|regret|gratitude|love|shame|awe|unease|resentment|nervousness|anticipation)\b|\bfelt a (?:wave|surge|pang|rush|flicker|twinge|knot) of\b|\bthe weight of the unspoken\b'
+  msg: 'emotion inventory'
+- rule: F4
+  rx: '\b(?:voice|whisper) (?:barely|scarcely) above a whisper\b|\bheart (?:hammering|pounding|racing) (?:against|in) (?:his|her|their|my) (?:ribs|chest)\b|\bthe air (?:thick|heavy) with\b|\ba smile playing (?:on|at) (?:his|her|their) lips\b|\beyes never leaving\b|\bcasting long shadows\b|\bbreath (?:she|he|they|I) didn''t know (?:she|he|they|I) (?:was|were) holding\b|\ba testament to\b'
+  msg: 'stock phrase'
+- rule: F4
+  rx: '\bcouldn''t shake the feeling\b|\ba profound sense of\b'
+  msg: 'stock fiction phrase'
+  genres: [fiction]
+- rule: F5
+  rx: '\b(?:Elara|Kael|Lyra|Seraphina|Thorne|Aria Chen|Dr\.? Chen|Kaelen|Elian|Zephyr|Isolde|Orion Vance|Mara Voss|Silas)\b'
+  msg: 'model-default character name'
+  genres: [fiction]
+- rule: F8
+  rx: '(?:Certainly|Sure|Absolutely|Of course|Great question|Happy to help)[!.,][^.!?\n]{0,120}(?:[.!:]\s*|$)'
+  msg: 'chatbot residue'
+  scope: first
+  action: delete_sentence
+  severity: error
+- rule: F8
+  rx: '(?:Here''s|Here is|Below is) (?:a|an|the|your) (?:polished|revised|rewritten|improved|updated|edited|humanized|refined|concise|summary|draft|version)\b[^.!?\n]{0,80}[:.]\s*$'
+  msg: 'chatbot residue'
+  scope: first
+  action: delete_sentence
+  severity: error
+  conf: 0.85
+- rule: F8
+  rx: '(?:Would you like me to|Let me know if you(?:''d| would) like|Feel free to (?:ask|reach out|let me know)|I hope this helps|Hope this helps|Do you want me to)\b[^\n]*$'
+  msg: 'chatbot residue'
+  scope: last_para
+  action: delete_sentence
+  severity: error
+  conf: 0.8
+- rule: F8
+  rx: '\bas an AI(?: language model)?\b|\bas of my (?:last )?(?:knowledge )?(?:update|cutoff|training)\b'
+  msg: 'chatbot residue'
+  severity: error
+- rule: F9
+  rx: '\bhidden gem\b|\brich cultural heritage\b|\bfascinating glimpse\b|\bnestled (?:in|among|between|within)\b|\bin the heart of\b'
+  msg: 'brochure puffery'
+- rule: F14
+  rx: '\bone of the (?:most|greatest|biggest) (?:significant|important|transformative|consequential|profound|remarkable|momentous|pivotal|dramatic)?\s*\w+(?: \w+){0,2} in (?:human|modern|recorded|world) history\b|\bchange(?:s|d)? the world forever\b|\b(?:will|could|would|may|might) (?:forever |fundamentally )?change (?:the world|everything|history|the course of history)\b|\brevolutioni[sz]e the way (?:we|people|you|humans)\b'
+  msg: 'grand historical claim'
+- rule: F10
+  rx: 'Despite (?:its|their|these|the|this|such) (?:\w+ )?(?:success|challenges|popularity|achievements|setbacks|obstacles|difficulties)\b'
+  msg: 'despite-challenges formula'
+  scope: start

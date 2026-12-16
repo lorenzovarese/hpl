@@ -143,14 +143,16 @@ reserved:                      # R4
 
 | Layer | Used for |
 |---|---|
-| Regex (`patterns.py`) | Fixed phrases and frames |
+| Regex (`data/patterns.yaml`) | Fixed phrases and frames |
 | Lemma and part of speech (`data/lexicon.yaml`) | Vocabulary swaps that keep inflection ("delved" becomes "dug"), with exceptions for terms of art ("robust estimator") |
-| Dependency parse (`syntax.py`) | Contrast constructions, copula dodges, trailing participles, em-dash repair |
+| Dependency parse (`syntax.py`, word lists in `data/wordlists.yaml`) | Contrast constructions, copula dodges, trailing participles, em-dash repair |
 | Named entities | Protect names, numbers and dates, and tell a factual correction from the contrast reflex |
 | Document counts (`discourse.py`) | Budgets, runs, repeated closers, hedge density, sentence-length spread |
 | Reader checks (`reader.py`, `config.py`) | R rules and project settings |
 | Profiles (`data/profiles/*.json`) | Per-model n-gram tells, matched in one pass with a spaCy PhraseMatcher |
 | Calibration (`data/calibration.json`) | Severity weights per model |
+
+The rules' vocabulary is data and their logic is Python. The regex rows, the lexicon and the word lists the parse rules look words up in are YAML files under `src/hpl/data`. Each file says at the top what its fields mean. `ruledata.py` checks them with pydantic when they load. hpl stops with the file name and line number when it finds an unknown rule, a regex that does not compile, a misspelt field or a duplicate word.
 
 `HPL_SPACY_MODEL=en_core_web_trf` switches to the transformer parser. It runs about three times slower and changed few results in testing.
 

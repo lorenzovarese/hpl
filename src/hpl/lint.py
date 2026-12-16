@@ -16,9 +16,8 @@ from enum import Enum
 from . import calibration, config, discourse, patterns, profiles, reader, syntax
 from .config import Settings
 from .document import Document
-from .findings import Finding, Severity
+from .findings import GENRES, Finding, Severity
 
-GENRES = ("general", "fiction", "product", "academic", "resume", "report")
 # auto mode also reports the tells of a runner-up profile scoring within this share of the top one,
 # so fixing one profile's tells does not just hand the text to the next profile
 CLOSE_PROFILE = 0.8
