@@ -40,6 +40,7 @@ class Severity(str, Enum):
 _BY_RANK = (Severity.ERROR, Severity.WARN, Severity.INFO)
 _RANK = {s: i for i, s in enumerate(_BY_RANK)}
 SEVERITIES = tuple(s.value for s in _BY_RANK)
+GENRES = ("general", "fiction", "product", "academic", "resume", "report")
 
 
 class RuleId(str):

@@ -8,105 +8,30 @@ from collections import Counter
 from dataclasses import replace
 
 from .findings import Finding
+from .ruledata import groups, words
 
-REALITY = {"real", "really", "actual", "actually", "genuine", "genuinely", "truly", "authentic", "authentically"}
-KIND_ADJ = {"synthetic", "simulated", "sampled", "toy", "artificial", "fake", "generated", "hypothetical", "mock"}
+REALITY = words("reality")
+KIND_ADJ = words("kind_adj")
 REALITY_OK = re.compile(
     r"\breal[- ](?:time|estate|world|life|number|numbers|value|values|part|line|analysis|wage|wages|gdp)\b", re.I
 )
-CONTAINERS = {
-    "framework",
-    "methodology",
-    "ecosystem",
-    "landscape",
-    "stakeholder",
-    "paradigm",
-    "synergy",
-    "leverage",
-    "solution",
-    "journey",
-    "space",
-    "resource",
-    "factor",
-    "challenge",
-    "dynamic",
-}
-# "outer space", "disk space", "the space between": the literal sense, not "the AI space"
-SPACE_LITERAL = {
-    "outer",
-    "deep",
-    "disk",
-    "storage",
-    "parking",
-    "office",
-    "living",
-    "white",
-    "open",
-    "free",
-    "empty",
-    "physical",
-    "latent",
-    "vector",
-    "feature",
-    "search",
-    "state",
-    "parameter",
-    "sample",
-    "metric",
-    "hilbert",
-    "euclidean",
-    "address",
-    "memory",
-    "swap",
-    "blank",
-    "negative",
-    "green",
-    "public",
-    "crawl",
-    "floor",
-    "shelf",
-}
-# "a solution to the problem", "a salt solution": the concrete senses
-SOLVED_THINGS = {"problem", "equation", "puzzle", "system", "riddle", "inequality", "question", "crossword", "case"}
-SOLUTION_LITERAL = {"aqueous", "saline", "salt", "buffer", "sugar", "stock", "cleaning", "alkaline", "acidic", "dilute"}
+CONTAINERS = words("containers")
+SPACE_LITERAL = words("space_literal")
+SOLVED_THINGS = words("solved_things")
+SOLUTION_LITERAL = words("solution_literal")
 _SOLVED_AFTER = re.compile(
     r"\s+(?:to|of|for)\s+(?:(?:a|an|the|this|that|these|those|any|each|every|its|their|our|your|such)\s+)?"
-    r"(?:\w+\s+){0,2}?(?:" + "|".join(SOLVED_THINGS) + r")s?\b",
+    r"(?:\w+\s+){0,2}?(?:" + "|".join(sorted(SOLVED_THINGS)) + r")s?\b",
     re.I,
 )
-DOC_ELEMENTS = {"chart", "figure", "table", "slide", "plot", "graph", "image", "diagram", "example", "number", "map"}
+DOC_ELEMENTS = words("doc_elements")
 HEDGES = re.compile(
     r"\b(?:generally speaking|typically|tends? to|broadly speaking|to some extent|arguably|"
     r"in many cases|more often than not|in general|for the most part|it could be argued)\b",
     re.I,
 )
-SYNONYM_SETS = [
-    {"company", "firm", "organization", "organisation", "business", "enterprise"},
-    {"tool", "platform", "solution", "system", "product"},
-    {"user", "customer", "client", "consumer"},
-    {"study", "paper", "research", "work", "analysis", "investigation"},
-    {"issue", "problem", "challenge", "difficulty"},
-    {"approach", "method", "strategy", "technique", "methodology"},
-]
-SAY_VERBS = {
-    "note",
-    "explain",
-    "emphasize",
-    "emphasise",
-    "highlight",
-    "stress",
-    "observe",
-    "point",
-    "add",
-    "remark",
-    "argue",
-    "contend",
-    "assert",
-    "underscore",
-    "acknowledge",
-    "state",
-    "claim",
-}
+SYNONYM_SETS = groups("synonym_sets")
+SAY_VERBS = words("say_verbs")
 EMOJI = re.compile("[\U0001f300-\U0001faff☀-➿⭐✅]")
 TRANSITION_OPEN = re.compile(
     r"^(?:Furthermore|Moreover|Additionally|However|In addition|Importantly|Finally|First|Next|Then|Ultimately|Overall|Notably|Crucially|So|And|But)\b",

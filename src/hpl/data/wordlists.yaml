@@ -1,0 +1,180 @@
+# Named word lists the parse rules look words up in, through ruledata.words(name).
+# Loaded and checked by ruledata.WordList: every list names the rules that use
+# it, and a duplicate or padded word is an error.
+#
+# name:
+#   rules: [ids]        rules that read the list
+#   note: why           what the list is for, and what was left out and why
+#   words: [...]        the words (lower-case lemmas, unless the rule matches surface text)
+#   groups: [[...]]     instead of words, for a list of word sets
+
+offices:
+  rules: [E5]
+  words: [
+    adviser, advisor, ambassador, captain, ceo, cfo, chair, chairman, chairperson, chairwoman,
+    chancellor, coach, commissioner, consultant, cto, dean, delegate, director, editor, governor,
+    head, host, judge, lead, liaison, manager, mayor, member, minister, officer, president,
+    provost, rector, representative, secretary, speaker, treasurer, trustee,
+  ]
+
+quiet_abstract:
+  rules: [B5]
+  note: 'nouns that "quiet" dresses up: "a quiet revolution"'
+  words: [
+    ambition, authority, competence, confidence, courage, crisis, defiance, determination, dignity,
+    elegance, force, grace, intensity, luxury, power, pride, radicalism, rebellion, renaissance,
+    resilience, resolve, revolt, revolution, shift, strength, transformation, truth, war,
+  ]
+
+quiet_verbs:
+  rules: [B5]
+  note: 'verbs that "quietly" dresses up: "quietly reshaping"'
+  words: [
+    become, build, change, disrupt, dominate, drive, emerge, influence, lead, outperform, overtake,
+    power, redefine, reinvent, replace, reshape, revolutionize, rewrite, shape, steal, transform,
+    underpin, win,
+  ]
+
+carry_ok_obj:
+  rules: [F6]
+  note: 'objects that make "carry" literal or idiomatic'
+  words: [
+    baby, bag, box, card, cargo, charge, child, consequence, cost, current, danger, data, day,
+    debt, disease, fee, fine, flag, gene, gun, implication, insurance, interest, item, label,
+    liability, load, luggage, message, mortgage, motion, name, passenger, penalty, phone, premium,
+    product, risk, sentence, signal, stigma, stock, tax, title, torch, traffic, virus, vote,
+    warranty, water, weapon, weight,
+  ]
+
+carry_abstract_obj:
+  rules: [F6]
+  note: 'objects that make "carry" metaphorical'
+  words: [
+    argument, burden, design, emotion, energy, film, idea, lesson, meaning, moment, momentum, mood,
+    narrative, page, piece, point, room, scene, story, tension, thesis, weight,
+  ]
+
+time_nouns:
+  rules: [F7]
+  note: 'time nouns, for "the decade claimed..."'
+  words: [
+    autumn, calendar, deadline, evening, fall, friday, holiday, monday, month, morning, night,
+    quarter, saturday, schedule, season, semester, spring, summer, sunday, term, thursday, tuesday,
+    wednesday, week, weekend, winter, year,
+  ]
+
+time_verbs:
+  rules: [F7]
+  note: 'verbs that make a time noun an agent'
+  words: [claim, consume, demand, devour, die, eat, rob, steal, survive, swallow]
+
+emphatic_participle:
+  rules: [E2]
+  note: 'trailing participles that announce significance instead of adding a fact; broad verbs (make, provide, offer, set, leave, create) were dropped after labelling: they mostly add facts'
+  words: [
+    affirm, allow, bolster, cement, contribute, deepen, demonstrate, elevate, emphasise, emphasize,
+    empower, enable, enhance, ensure, foster, highlight, illustrate, mark, pave, place, position,
+    redefine, reflect, reinforce, revolutionize, shape, showcase, signal, solidify, streamline,
+    strengthen, transform, underscore, unlock,
+  ]
+
+growth_participle:
+  rules: [E2]
+  note: 'growth verbs whose trailing clause adds no fact when the object is vague: ", exponentially increasing the processing power"'
+  words: [
+    accelerate, amplify, boost, broaden, drive, expand, fuel, improve, increase, maximise,
+    maximize, multiply, power, raise, supercharge,
+  ]
+
+degree_adverb:
+  rules: [E2]
+  note: 'degree adverbs that make a growth participle vague'
+  words: [
+    dramatically, exponentially, greatly, immensely, massively, radically, significantly,
+    substantially, tremendously, vastly,
+  ]
+
+vague_gain:
+  rules: [E2]
+  note: 'vague objects of a growth participle'
+  words: [
+    capability, capacity, efficiency, engagement, experience, growth, impact, innovation, outcome,
+    performance, possibility, potential, power, productivity, reach, value,
+  ]
+
+range_object:
+  rules: [E2]
+  note: 'objects that make any trailing participle vague: ", changing everything"'
+  words: [anything, everything]
+
+reality:
+  rules: [B6]
+  note: 'reality words'
+  words: [actual, actually, authentic, authentically, genuine, genuinely, real, really, truly]
+
+kind_adj:
+  rules: [B6]
+  note: 'adjectives that name a kind: "real images" against "synthetic images" is a defined term'
+  words: [artificial, fake, generated, hypothetical, mock, sampled, simulated, synthetic, toy]
+
+containers:
+  rules: [B8]
+  note: 'container nouns: "the AI space", "a solution"'
+  words: [
+    challenge, dynamic, ecosystem, factor, framework, journey, landscape, leverage, methodology,
+    paradigm, resource, solution, space, stakeholder, synergy,
+  ]
+
+space_literal:
+  rules: [B8]
+  note: '"outer space", "disk space", "the space between": the literal sense, not "the AI space"'
+  words: [
+    address, blank, crawl, deep, disk, empty, euclidean, feature, floor, free, green, hilbert,
+    latent, living, memory, metric, negative, office, open, outer, parameter, parking, physical,
+    public, sample, search, shelf, state, storage, swap, vector, white,
+  ]
+
+solved_things:
+  rules: [B8]
+  note: '"a solution to the problem": the concrete sense'
+  words: [case, crossword, equation, inequality, problem, puzzle, question, riddle, system]
+
+solution_literal:
+  rules: [B8]
+  note: '"a salt solution": the chemical sense'
+  words: [acidic, alkaline, aqueous, buffer, cleaning, dilute, saline, salt, stock, sugar]
+
+doc_elements:
+  rules: [D2]
+  note: 'subjects that make a closing line a caption, not a maxim'
+  words: [chart, diagram, example, figure, graph, image, map, number, plot, slide, table]
+
+synonym_sets:
+  rules: [B11]
+  note: 'words a text rotates instead of repeating one term'
+  groups:
+    - [business, company, enterprise, firm, organisation, organization]
+    - [platform, product, solution, system, tool]
+    - [client, consumer, customer, user]
+    - [analysis, investigation, paper, research, study, work]
+    - [challenge, difficulty, issue, problem]
+    - [approach, method, methodology, strategy, technique]
+
+say_verbs:
+  rules: [F13]
+  note: 'said-verbs a text rotates'
+  words: [
+    acknowledge, add, argue, assert, claim, contend, emphasise, emphasize, explain, highlight,
+    note, observe, point, remark, state, stress, underscore,
+  ]
+
+known_acronyms:
+  rules: [R3]
+  note: 'acronyms readers know without a definition'
+  words: [
+    AI, AM, AMD, API, BBC, CD, CEO, CHANGELOG, CHF, CIA, CNN, CPU, CPUs, CSV, DIY, DNA, DR, DVD,
+    EU, EUR, FAQ, FBI, FPS, GB, GMT, GPS, GPU, GPUs, HD, HR, HTML, HTTP, HTTPS, IBM, II, III, IT,
+    IV, JSON, KB, LCD, LED, LICENSE, LLM, LLMs, MB, ML, MP3, MP4, NASA, NATO, NBA, NFL, NVIDIA, OK,
+    PC, PCs, PDF, PM, PS, PhD, RAM, README, RNA, SQL, SSD, SUV, TB, TL, TODO, TV, UHD, UK, UN, URL,
+    US, USB, USD, UTC, VI, WiFi, XML,
+  ]

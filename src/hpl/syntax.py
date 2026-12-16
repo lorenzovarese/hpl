@@ -4,12 +4,11 @@ from __future__ import annotations
 
 import functools
 import re
-from importlib import resources
 
-import yaml
-
+from . import ruledata
 from .document import _MATH
 from .findings import Finding
+from .ruledata import words
 
 ABSTRACT_SUFFIX = re.compile(r"(tion|sion|ment|ness|ity|ance|ence|ship|ism|hood|ure|acy|dom|ing)s?$")
 CONCRETE_ENTS = {
@@ -30,297 +29,18 @@ CONCRETE_ENTS = {
     "LAW",
 }
 PERSON_PRON = {"i", "we", "he", "she", "they", "you"}
-OFFICES = {
-    "chair",
-    "chairman",
-    "chairwoman",
-    "chairperson",
-    "president",
-    "director",
-    "ceo",
-    "cfo",
-    "cto",
-    "secretary",
-    "treasurer",
-    "member",
-    "head",
-    "editor",
-    "advisor",
-    "adviser",
-    "minister",
-    "mayor",
-    "governor",
-    "judge",
-    "dean",
-    "provost",
-    "rector",
-    "trustee",
-    "officer",
-    "manager",
-    "lead",
-    "captain",
-    "coach",
-    "host",
-    "ambassador",
-    "liaison",
-    "chancellor",
-    "commissioner",
-    "speaker",
-    "representative",
-    "delegate",
-    "consultant",
-}
-QUIET_ABSTRACT = {
-    "confidence",
-    "rebellion",
-    "truth",
-    "revolution",
-    "strength",
-    "power",
-    "determination",
-    "dignity",
-    "ambition",
-    "resilience",
-    "authority",
-    "courage",
-    "grace",
-    "resolve",
-    "defiance",
-    "transformation",
-    "shift",
-    "force",
-    "elegance",
-    "luxury",
-    "radicalism",
-    "competence",
-    "intensity",
-    "pride",
-    "revolt",
-    "crisis",
-    "war",
-    "renaissance",
-}
-QUIET_VERBS = {
-    "reshape",
-    "transform",
-    "revolutionize",
-    "change",
-    "redefine",
-    "shape",
-    "build",
-    "become",
-    "emerge",
-    "rewrite",
-    "power",
-    "dominate",
-    "disrupt",
-    "reinvent",
-    "lead",
-    "influence",
-    "underpin",
-    "drive",
-    "steal",
-    "win",
-    "overtake",
-    "replace",
-    "outperform",
-}
-CARRY_OK_OBJ = {
-    "risk",
-    "cost",
-    "consequence",
-    "penalty",
-    "load",
-    "passenger",
-    "weight",
-    "fine",
-    "sentence",
-    "charge",
-    "interest",
-    "premium",
-    "warranty",
-    "gene",
-    "virus",
-    "disease",
-    "bag",
-    "box",
-    "child",
-    "baby",
-    "water",
-    "cargo",
-    "luggage",
-    "gun",
-    "weapon",
-    "item",
-    "product",
-    "stock",
-    "liability",
-    "implication",
-    "danger",
-    "label",
-    "name",
-    "title",
-    "message",
-    "signal",
-    "current",
-    "data",
-    "traffic",
-    "vote",
-    "motion",
-    "day",
-    "flag",
-    "stigma",
-    "tax",
-    "fee",
-    "mortgage",
-    "debt",
-    "insurance",
-    "torch",
-    "card",
-    "phone",
-}
-CARRY_ABSTRACT_OBJ = {
-    "weight",
-    "burden",
-    "argument",
-    "meaning",
-    "room",
-    "story",
-    "lesson",
-    "tension",
-    "emotion",
-    "moment",
-    "scene",
-    "piece",
-    "narrative",
-    "mood",
-    "energy",
-    "momentum",
-    "idea",
-    "thesis",
-    "point",
-    "page",
-    "design",
-    "film",
-}
-TIME_NOUNS = {
-    "season",
-    "monday",
-    "tuesday",
-    "wednesday",
-    "thursday",
-    "friday",
-    "saturday",
-    "sunday",
-    "weekend",
-    "week",
-    "month",
-    "year",
-    "schedule",
-    "calendar",
-    "semester",
-    "term",
-    "deadline",
-    "quarter",
-    "summer",
-    "winter",
-    "spring",
-    "autumn",
-    "fall",
-    "evening",
-    "morning",
-    "night",
-    "holiday",
-}
-TIME_VERBS = {"eat", "claim", "survive", "steal", "swallow", "devour", "rob", "consume", "demand", "die"}
-# trailing participles that announce significance instead of adding a fact; broad verbs
-# (make, provide, offer, set, leave, create) were dropped after labelling: they mostly add facts
-EMPHATIC_PARTICIPLE = {
-    "underscore",
-    "highlight",
-    "showcase",
-    "reflect",
-    "demonstrate",
-    "contribute",
-    "ensure",
-    "emphasize",
-    "emphasise",
-    "illustrate",
-    "reinforce",
-    "solidify",
-    "cement",
-    "mark",
-    "signal",
-    "pave",
-    "foster",
-    "enhance",
-    "allow",
-    "enable",
-    "position",
-    "strengthen",
-    "place",
-    "deepen",
-    "elevate",
-    "affirm",
-    "bolster",
-    "empower",
-    "unlock",
-    "streamline",
-    "transform",
-    "redefine",
-    "revolutionize",
-    "shape",
-}
-# growth verbs whose trailing clause adds no fact when the object is vague:
-# ", exponentially increasing the machine's processing power"
-GROWTH_PARTICIPLE = {
-    "increase",
-    "improve",
-    "boost",
-    "amplify",
-    "accelerate",
-    "maximize",
-    "maximise",
-    "expand",
-    "multiply",
-    "broaden",
-    "drive",
-    "fuel",
-    "power",
-    "raise",
-    "supercharge",
-}
-DEGREE_ADVERB = {
-    "exponentially",
-    "dramatically",
-    "significantly",
-    "greatly",
-    "vastly",
-    "massively",
-    "substantially",
-    "tremendously",
-    "immensely",
-    "radically",
-}
-VAGUE_GAIN = {
-    "power",
-    "efficiency",
-    "performance",
-    "productivity",
-    "capability",
-    "capacity",
-    "potential",
-    "experience",
-    "value",
-    "impact",
-    "reach",
-    "possibility",
-    "innovation",
-    "growth",
-    "engagement",
-    "outcome",
-}
-RANGE_OBJECT = {"everything", "anything"}
+OFFICES = words("offices")
+QUIET_ABSTRACT = words("quiet_abstract")
+QUIET_VERBS = words("quiet_verbs")
+CARRY_OK_OBJ = words("carry_ok_obj")
+CARRY_ABSTRACT_OBJ = words("carry_abstract_obj")
+TIME_NOUNS = words("time_nouns")
+TIME_VERBS = words("time_verbs")
+EMPHATIC_PARTICIPLE = words("emphatic_participle")
+GROWTH_PARTICIPLE = words("growth_participle")
+DEGREE_ADVERB = words("degree_adverb")
+VAGUE_GAIN = words("vague_gain")
+RANGE_OBJECT = words("range_object")
 BE_FORMS = {
     ("VBZ", False): "is",
     ("VBP", False): "are",
@@ -334,12 +54,11 @@ BE_FORMS = {
 
 
 @functools.lru_cache(maxsize=1)
-def lexicon():
-    data = yaml.safe_load(resources.files("hpl").joinpath("data/lexicon.yaml").read_text())
-    by_lemma: dict[str, list[dict]] = {}
-    for e in data:
-        e["_except"] = [re.compile(x, re.I) for x in e.get("except") or []]
-        by_lemma.setdefault(e["lemma"].lower(), []).append(e)
+def lexicon() -> dict[str, list[ruledata.LexiconEntry]]:
+    """data/lexicon.yaml by lower-cased lemma, validated by ruledata.LexiconEntry."""
+    by_lemma: dict[str, list[ruledata.LexiconEntry]] = {}
+    for e in ruledata.lexicon():
+        by_lemma.setdefault(e.lemma.lower(), []).append(e)
     return by_lemma
 
 
@@ -406,12 +125,12 @@ def vocabulary(doc, sent) -> list[Finding]:
         if not cands:
             continue
         for e in cands:
-            if t.pos_ not in e["pos"]:
+            if t.pos_ not in e.pos:
                 continue
-            if any(rx.search(low) for rx in e["_except"]):
+            if any(rx.search(low) for rx in e.exceptions):
                 continue
             s, en = sent.abs(t)
-            repl = e.get("replace")
+            repl = e.replace
             fix = None
             if repl:
                 new = _inflect(repl, t.tag_)
@@ -431,8 +150,8 @@ def vocabulary(doc, sent) -> list[Finding]:
                             + new
                         )
                 fix = new
-            sug = e.get("suggest") or repl
-            out.append(_F(e["rule"], s, en, f"'{t.text}'", "warn", fix, e.get("conf", 0.9), sug))
+            sug = e.suggest or repl
+            out.append(_F(e.rule, s, en, f"'{t.text}'", "warn", fix, e.conf, sug))
             break
     return out
 
