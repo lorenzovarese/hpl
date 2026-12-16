@@ -7,6 +7,7 @@ scope
   sentence        anywhere in a prose sentence
   start           anchored at the start of a prose sentence
   heading         heading text
+  heading_like    heading text, and one-line paragraphs that read as headings (plain-text input)
   first           first prose sentence of the document
   last_para       sentences of the last paragraph
 action
@@ -132,6 +133,11 @@ PATTERNS: list[Pattern] = [
         conf=0.8,
     ),
     P("C9", r"\bnot (?:just|only|merely) [^.;!?]{1,80}?,? but\b", "not just X but Y"),
+    P(
+        "C9",
+        r"\b(?:is|are|was|were)(?:n't| not) (?:just|only|merely|simply) [^.;!?]{1,80}?[;,.]\s*(?:it|they|this|these|that)(?:'s| is| are|'re| was| were)\b",
+        "not just X; it is Y",
+    ),
     P(
         "C11",
         r"\b(?:is|are|was|were) (?:much |far )?more than (?:just )?an? [^.;!?]{1,50}?[;,.]\s*(?:it|they|this)(?:'s| is| are|'re| was)\b",
@@ -302,6 +308,35 @@ PATTERNS: list[Pattern] = [
         severity="error",
     ),
     P("D17", r",? and I want to keep it (?:there|that way)\b", "stance closer"),
+    P(
+        "D18",
+        r"^(?:(?:Closing|Final|Concluding|Parting) (?:Thoughts|Words|Remarks)|The Road Ahead|The Secret Sauce|"
+        r"Why (?:Does|Should) (?:This|It|That|Any of This) Matter|Key Takeaways?|Wrapping (?:It )?Up|"
+        r"The Big Picture|Looking Ahead|What's Next|The Takeaway)(?=\s*[:?.!]|\s*$)",
+        "stock heading",
+        "heading_like",
+    ),
+    P(
+        "D20",
+        r"You (?:might|may|could|probably) (?:be )?(?:wonder(?:ing)?|ask(?:ing)?)\b",
+        "rhetorical reader question",
+        "start",
+        action="count",
+    ),
+    P(
+        "D20",
+        r"(?:Have you ever|Ever) wondered\b",
+        "rhetorical reader question",
+        "start",
+        action="count",
+    ),
+    P(
+        "D20",
+        r"If [^,?]{3,60}\b(?:is|are|was|were) (?:so|that) \w+,\s*(?:then )?(?:why|how come)\b[^?]*\?",
+        "rhetorical reader question",
+        "start",
+        action="count",
+    ),
     # ---------------------------------------------------------- E syntax (regex part)
     P(
         "E5",
@@ -393,12 +428,37 @@ PATTERNS: list[Pattern] = [
         "brochure puffery",
     ),
     P(
+        "F14",
+        r"\bone of the (?:most|greatest|biggest) (?:significant|important|transformative|consequential|profound|"
+        r"remarkable|momentous|pivotal|dramatic)?\s*\w+(?: \w+){0,2} in (?:human|modern|recorded|world) history\b|"
+        r"\bchange(?:s|d)? the world forever\b|\b(?:will|could|would|may|might) (?:forever |fundamentally )?change "
+        r"(?:the world|everything|history|the course of history)\b|\brevolutioni[sz]e the way (?:we|people|you|humans)\b",
+        "grand historical claim",
+    ),
+    P(
         "F10",
         r"Despite (?:its|their|these|the|this|such) (?:\w+ )?(?:success|challenges|popularity|achievements|setbacks|obstacles|difficulties)\b",
         "despite-challenges formula",
         "start",
     ),
 ]
+
+
+def bare_headings(doc) -> list:
+    """One-line paragraphs that read as headings: plain-text input has no # to mark them.
+
+    A short line of at most eight words with no closing punctuation, between other blocks.
+    """
+    out = []
+    for b in doc.blocks:
+        if b.kind != "para" or b.doc is None:
+            continue
+        text = doc.text[b.start : b.end]
+        if "\n" in text or text.rstrip()[-1:] in ".!?:;,\"'”’)":
+            continue
+        if 1 <= sum(1 for t in b.doc if t.is_alpha) <= 8:
+            out.append(b)
+    return out
 
 
 def _mk(p: Pattern, start: int, end: int, msg: str | None = None, fix=None, conf=None, **data):
@@ -417,8 +477,9 @@ def run(doc) -> list[Finding]:
         if p.skip_genres and doc.genre in p.skip_genres:
             continue
         rx = p.compiled()
-        if p.scope == "heading":
-            targets = [(b.start, doc.text[b.start : b.end], None) for b in doc.headings]
+        if p.scope in ("heading", "heading_like"):
+            blocks = doc.headings + (bare_headings(doc) if p.scope == "heading_like" else [])
+            targets = [(b.start, doc.text[b.start : b.end], None) for b in blocks]
         elif p.scope == "first":
             targets = [(x.start, x.text, x) for x in prose[:2]]
         elif p.scope == "last_para":
@@ -461,6 +522,15 @@ def run(doc) -> list[Finding]:
             )
             for f in c10
         ]
+    d20 = counters.get("D20", [])
+    out += [
+        replace(
+            f,
+            severity="warn" if len(d20) >= 2 else "info",
+            message=f.message + f" ({len(d20)} in this text; one may be deliberate)",
+        )
+        for f in d20
+    ]
     d9 = counters.get("D9", [])
     out += [
         replace(

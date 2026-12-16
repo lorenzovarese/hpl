@@ -105,6 +105,11 @@ KNOWN_ACRONYMS = {
     "LLMs",
     "MP3",
     "MP4",
+    # file names every developer knows
+    "README",
+    "LICENSE",
+    "TODO",
+    "CHANGELOG",
 }
 _BOLD_LEAD = re.compile(r"(\*\*|__)(?=\S)(.+?)(?<=\S)\1")
 _CAPTION = re.compile(
@@ -199,11 +204,16 @@ def r2(doc, cfg) -> list[Finding]:
         return any(p.fullmatch(word) for p in cfg.allow)
 
     from lemminflect import getAllLemmas  # lemminflect imports spaCy; load it only when linting
+    from spacy.lang.en.stop_words import STOP_WORDS
 
+    # lemminflect knows open-class words only, so "but" or "and" in backticks would count as code;
+    # a stop word is English wherever it appears
     backticked = {
         m.group(1)
         for m in _BACKTICK_WORD.finditer(doc.text)
-        if ("_" in m.group(1) or not getAllLemmas(m.group(1).lower())) and not allowed(m.group(1))
+        if ("_" in m.group(1) or not getAllLemmas(m.group(1).lower()))
+        and m.group(1).lower() not in STOP_WORDS
+        and not allowed(m.group(1))
     }
     names = cfg.code_names
     for s in doc.prose:
@@ -455,6 +465,10 @@ def r4(doc, cfg) -> list[Finding]:
 
 # ------------------------------------------------------------------ R5
 def bold_leads(doc) -> list[tuple[int, int]]:
+    return [(a, b) for a, b, _ in _bold_leads(doc)]
+
+
+def _bold_leads(doc) -> list[tuple[int, int, str]]:
     out = []
     for b in doc.blocks:
         if b.kind not in ("para", "item"):
@@ -462,8 +476,13 @@ def bold_leads(doc) -> list[tuple[int, int]]:
         t = _block_text(doc, b)
         m = _BOLD_LEAD.match(t)
         if m:
-            out.append((b.start + m.start(), b.start + m.end()))
+            out.append((b.start + m.start(), b.start + m.end(), b.kind))
     return out
+
+
+R5_PARA = "open with the subject of the paragraph in plain text; use a heading if it is a section"
+# a heading per item would turn a short list into sections
+R5_ITEM = "drop the bold and start the item with its subject, or fold the label into the sentence"
 
 
 def r5(doc) -> list[Finding]:
@@ -472,11 +491,13 @@ def r5(doc) -> list[Finding]:
             "R5",
             a,
             b,
-            "bold lead-in at the start of a paragraph or list item",
+            "bold lead-in at the start of a list item"
+            if kind == "item"
+            else "bold lead-in at the start of a paragraph",
             "warn",
-            suggest="open with the subject of the paragraph in plain text; use a heading if it is a section",
+            suggest=R5_ITEM if kind == "item" else R5_PARA,
         )
-        for a, b in bold_leads(doc)
+        for a, b, kind in _bold_leads(doc)
     ]
 
 

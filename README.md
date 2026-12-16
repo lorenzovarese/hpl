@@ -65,7 +65,7 @@ The second example is a short engineering note with its own `examples/report/.hp
 |---|---|
 | `hpl lint FILE` | Report findings with line, column, rule, excerpt and a fix or suggestion. Exits with status 1 on an error-level finding, so it works in CI and pre-commit hooks. `--json` for machine output, `--min-severity warn` to hide advice. |
 | `hpl fix FILE` | Apply the fixes with confidence 0.8 or more. `--all` applies the rest, `--diff` shows them, `-o` or `-i` writes them. Exits with status 1 when error-level findings are left after the fixes. |
-| `hpl prompt FILE` | Build an LLM prompt that covers only the rules that fired. `--fix-first` applies the safe fixes before. |
+| `hpl prompt FILE` | Build an LLM prompt that covers only the rules that fired, then asks for one paragraph pass over habits the linter cannot see reliably (a lone "Enter X." line, a stock heading, a rhetorical question, a trailing ", -ing" clause, a punchy last line). `--fix-first` applies the safe fixes before. `--strict` leaves out the paragraph pass. |
 | `hpl detect FILE` | Rank the model profiles by tell density. |
 | `hpl rules` | List every rule with its advice. |
 
@@ -88,15 +88,15 @@ Inline HTML tags and comments are skipped and never changed, and the text betwee
 
 ## Rules
 
-About 77 rules in eight families. `hpl rules` prints them all.
+About 81 rules in eight families. `hpl rules` prints them all.
 
 | Family | Examples |
 |---|---|
 | B vocabulary | delve, leverage, robust, tapestry, "It is important to note that", empty intensifiers, uniform hedging |
 | C contrast | copula flips ("It's not X. It's Y."), inline contrast pairs, "not just X but Y", the "rather than" reflex |
-| D frames | "This matters because", "When it comes to", "Let's break this down", "This guide walks you through", signposted conclusions |
-| E syntax | trailing significance participles (", underscoring..."), "serves as", "is able to", em-dashes, staged colons, stock transitions |
-| F tone | vague authority ("Research shows"), metaphorical "carry", brochure puffery, chatbot residue |
+| D frames | "This matters because", "When it comes to", "Let's break this down", "This guide walks you through", signposted conclusions, stock headings ("Closing Thoughts"), a lone "Enter X." paragraph, "You might wonder why", a short punchy pair closing the text |
+| E syntax | trailing significance participles (", underscoring...") and trailing clauses with a vague object (", powering everything from X to Y"), "serves as", "is able to", em-dashes, staged colons, stock transitions |
+| F tone | vague authority ("Research shows"), metaphorical "carry", brochure puffery, chatbot residue, grand claims ("one of the most significant shifts in human history") |
 | G document | repeated section closers and openers, narrow sentence-length spread |
 | P model tells | n-grams a specific model uses far more than humans, from the profiles below |
 | R reader | date labels, code names, terms used before they are defined, project notation, bold lead-ins, dense captions, templated paragraphs |
@@ -117,7 +117,7 @@ The R rules check that someone who was not there can follow the text.
 | R6 | A figure caption full of formulas and undefined terms, or one that describes a process with no direction words. |
 | R7 | Most paragraphs share one shape. |
 
-`--genre report` raises R1 to R6 by one severity level. When an R rule fires, `hpl prompt` also asks the LLM to define every term before its first use, give each design a letter and a small input -> trained part -> output diagram, and reuse those letters in the results.
+`--genre report` raises R1 to R6 by one severity level. When any rule from R1 to R4 fires, `hpl prompt` also asks the LLM to define every term before its first use. Report and academic texts with a reader finding get one more request, as does any text where R6 fires. Each design gets a letter and a small input -> trained part -> output diagram, and the results reuse those letters. R5 and R7 add nothing to the prompt beyond their own advice.
 
 Project settings live in `.hpl.yaml`. hpl looks for it in the folder of the linted file and then in each parent folder. The search stops at the repository root (the folder that holds `.git`) and never reads the home folder or any folder above it. Each entry under `allow` is a regular expression that must match the whole word. R2 never flags a word one of them matches, unless the word is also listed under `code_names`. hpl stops with exit status 2 when the file has a wrong shape or an invalid regular expression, and the message names the file and the key.
 
@@ -173,12 +173,15 @@ Every rule was run over 300 Graphite topics. A rule that a model uses much more 
 
 Vocabulary and em-dash rules mostly catch older models. Current models give themselves away through discourse frames and contrasts.
 
+In `auto` mode `hpl lint` uses the closest Graphite profile. When the second closest scores within 20% of it, the tells of both are reported, and the summary line names both. Without this, fixing the tells of one model could just hand the text to the next one and surface tells that were there from the start.
+
 ## Accuracy and limits
 
 - Attribution is a hint. On 1,000 held-out Graphite topics the profiles name the exact model 64% of the time and the family 80% (chance is 10%). On held-out DACTYL text they reach 24% and 35%. Short texts are much harder.
 - Rule precision is 86% on 260 hand-labelled findings from human and Opus 5.5 articles. The rules were tuned on those labels, so treat it as an upper bound. The weakest rules are B3, C1, F2 and F9 (literal senses such as "desert landscapes").
 - On technical notes some rules stay noisy: em-dashes in heading separators, contrasts that correct a fact, three-item lists in bibliographies.
 - R2 and R3 fire about twice per 1,000 words on scraped web text (usernames, brand acronyms).
+- The Graphite human articles have no blank lines, so hpl reads each one as a single paragraph. The paragraph rules D2 and D19 were checked by turning every line break into a paragraph break in all corpora. On that check, short lone lines in general turned out more common in human text than in model text, so D19 reports only the "Enter X." and "Meet X." form. The rules added for issue 7 (D18 to D20, F14) are not in the hand-labelled precision sample yet.
 - The Graphite human baseline predates 2023. Both datasets are English only.
 - A clean report covers only the mechanical part of the HPL prompt. Uneven development, concrete agents and caveats or open questions kept from the source need a human or an LLM.
 

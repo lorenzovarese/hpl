@@ -271,6 +271,56 @@ EMPHATIC_PARTICIPLE = {
     "revolutionize",
     "shape",
 }
+# growth verbs whose trailing clause adds no fact when the object is vague:
+# ", exponentially increasing the machine's processing power"
+GROWTH_PARTICIPLE = {
+    "increase",
+    "improve",
+    "boost",
+    "amplify",
+    "accelerate",
+    "maximize",
+    "maximise",
+    "expand",
+    "multiply",
+    "broaden",
+    "drive",
+    "fuel",
+    "power",
+    "raise",
+    "supercharge",
+}
+DEGREE_ADVERB = {
+    "exponentially",
+    "dramatically",
+    "significantly",
+    "greatly",
+    "vastly",
+    "massively",
+    "substantially",
+    "tremendously",
+    "immensely",
+    "radically",
+}
+VAGUE_GAIN = {
+    "power",
+    "efficiency",
+    "performance",
+    "productivity",
+    "capability",
+    "capacity",
+    "potential",
+    "experience",
+    "value",
+    "impact",
+    "reach",
+    "possibility",
+    "innovation",
+    "growth",
+    "engagement",
+    "outcome",
+}
+RANGE_OBJECT = {"everything", "anything"}
 BE_FORMS = {
     ("VBZ", False): "is",
     ("VBP", False): "are",
@@ -570,20 +620,27 @@ def syntax(doc, s) -> list[Finding]:
     # E2 trailing participial clause
     for t in toks:
         if t.tag_ == "VBG" and t.dep_ in ("advcl", "acl", "xcomp", "conj", "dep") and t.i > span.start + 3:
-            prev = t.doc[t.i - 1]
+            # the comma may sit before an adverb of the participle: ", exponentially increasing ..."
+            lead = t.i
+            while lead - 1 > span.start and t.doc[lead - 1].dep_ == "advmod" and t.doc[lead - 1].head.i == t.i:
+                lead -= 1
+            prev = t.doc[lead - 1]
             sub_end = max(x.i for x in t.subtree)
             in_series = t.dep_ == "conj" and t.head.tag_ == "VBG"  # "expanding a thesis, adding evidence"
             if prev.text == "," and sub_end >= span.end - 2 and sub_end - t.i >= 3 and not in_series:
-                if t.lemma_ not in EMPHATIC_PARTICIPLE:
+                if t.lemma_ in EMPHATIC_PARTICIPLE:
+                    sev, what = "warn", f"trailing participial clause ', {t.text} ...'"
+                elif _vague_trailing(t):
+                    sev, what = "info", f"trailing participial clause with a vague object ', {t.text} ...'"
+                else:
                     break  # "..., using the one-factor driver" adds a fact
-                sev = "warn"
                 a = s.block.start + prev.idx
                 out.append(
                     _F(
                         "E2",
                         a,
                         s.block.start + t.doc[sub_end].idx + len(t.doc[sub_end].text),
-                        f"trailing participial clause ', {t.text} ...'",
+                        what,
                         sev,
                         suggest="delete it if it adds no fact",
                     )
@@ -747,8 +804,10 @@ def syntax(doc, s) -> list[Finding]:
     for t in toks:
         if t.dep_ in ("nsubj", "nsubjpass") and t.head.i > t.i:
             between = t.doc[t.i + 1 : t.head.i]
+            opened = sum(1 for x in between if x.text == "(") - sum(1 for x in between if x.text == ")")
             if (
-                any(x.text in (":", ";") for x in between)
+                opened > 0  # the "verb" sits inside brackets: "Items 1 to 7 fire ... (or a severity agreed"
+                or any(x.text in (":", ";") for x in between)
                 or "**" in doc.text[s.block.start + t.idx : s.block.start + t.head.idx]
             ):
                 continue  # "**Label:** a; b": a misparse across clauses
@@ -795,6 +854,25 @@ def syntax(doc, s) -> list[Finding]:
     ):
         out.append(_F("D10", s.start, s.end, "question-fragment beat", "warn", suggest="state it as a declarative"))
     return out
+
+
+def _vague_trailing(t) -> bool:
+    """A trailing participle whose object says nothing checkable.
+
+    ", powering everything from spreadsheets to streaming video" (a range that stands for "a lot")
+    and ", exponentially increasing the machine's processing power" (growth of an abstract quality).
+    A name or a number in the clause is a fact, so the clause stays.
+    """
+    sub = list(t.subtree)
+    if any(x.ent_type_ or x.like_num or x.pos_ == "PROPN" for x in sub):
+        return False
+    obj = next((c for c in t.children if c.dep_ in ("dobj", "attr")), None)
+    if obj is not None and obj.lower_ in RANGE_OBJECT:
+        return True
+    if t.lemma_ not in GROWTH_PARTICIPLE:
+        return False
+    degree = any(c.dep_ == "advmod" and c.lower_ in DEGREE_ADVERB for c in t.children)
+    return degree or (obj is not None and obj.lemma_.lower() in VAGUE_GAIN)
 
 
 def _is_abs_subj(subj) -> bool:
