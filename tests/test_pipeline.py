@@ -366,3 +366,11 @@ def test_detect_is_cached_per_document():
     first = doc.cache["tells"]
     profiles.run(doc, "gemini-2-5-pro")
     assert doc.cache["tells"] is first
+
+
+def test_sentence_delete_leaves_no_trailing_space():
+    assert (
+        fixed("The best part? It's free. Let's break it down.\nNext line.\n")
+        == "The best part? It's free.\nNext line.\n"
+    )
+    assert fixed("It's free. Let's break it down.") == "It's free."

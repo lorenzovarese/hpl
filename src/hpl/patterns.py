@@ -506,4 +506,8 @@ def _delete_sentence(doc, p, sent):
         if e >= len(doc.text):  # last block: eat the blank line before it instead
             while s > 0 and doc.text[s - 1] in " \t\n":
                 s -= 1
+    elif e >= len(doc.text) or doc.text[e] == "\n" or e >= sent.block.end:
+        # the sentence ends its line: take the space before it, or the line keeps a trailing space
+        while s > sent.block.start and doc.text[s - 1] in " \t":
+            s -= 1
     return _mk(p, s, e, fix="")
