@@ -224,3 +224,67 @@ def test_non_utf8_input_exits_2(tmp_path, capsys):
     p.write_bytes(b"\xff\xfe\x00bad")
     assert main(["lint", str(p)]) == 2
     assert "not UTF-8" in capsys.readouterr().err
+
+
+# ------------------------------------------------------------------ R2 allowlist
+def test_r2_allow_list():
+    text = "Rule R2 and B11 fire, and spaCy parses. The nbins value and run_all stay flagged."
+    plain = {text[f.start:f.end] for f in lint(text, profile=None, settings={}).findings if f.rule == "R2"}
+    assert {"R2", "B11", "spaCy", "run_all"} <= plain
+    cfg = {"glossary": {"allow": [r"[BR]\d{1,2}", "spaCy"]}}
+    allowed = {text[f.start:f.end] for f in lint(text, profile=None, settings=cfg).findings if f.rule == "R2"}
+    assert allowed == {"run_all"}
+
+
+def test_r2_allow_is_a_full_match():
+    cfg = {"glossary": {"allow": ["R2"]}}
+    hits = [f for f in lint("Use R22 here.", profile=None, settings=cfg).findings if f.rule == "R2"]
+    assert hits
+
+
+def test_r2_allow_invalid_regex(tmp_path):
+    path = _cfg(tmp_path, "glossary:\n  allow: ['[R']\n")
+    with pytest.raises(ConfigError, match=r"glossary.allow\[0\]: invalid regex"):
+        config.load(path)
+
+
+def test_repo_config_allows_rule_ids():
+    hits = [f for f in lint((ROOT / "README.md").read_text(), path=str(ROOT / "README.md")).findings if f.rule == "R2"]
+    assert not hits
+
+
+# ------------------------------------------------------------------ inline HTML
+@pytest.mark.parametrize("src,masked", [
+    ("<b>This guide</b><sup>D8</sup> how", "   This guide         D8       how"),
+    ('<a href="u" class=x>t</a> <br/> <!-- c -->', " " * 20 + "t" + " " * 21),
+    ("if a < b and c > d", "if a < b and c > d"),
+    ("n<5 and m>3", "n<5 and m>3"),
+])
+def test_mask_inline_html(src, masked):
+    from hpl.document import mask_inline
+    assert mask_inline(src) == masked
+
+
+def test_html_tags_are_not_words():
+    text = "<b>The cache</b> stores pages. <b>The cache</b> keeps them. <b>The cache</b> drops them."
+    assert "E12" in {f.rule for f in lint(text, profile=None).findings}
+    tagged = "<b>Cache</b> stores pages. <i>Old</i> pages leave. <span>New</span> ones arrive."
+    assert "E12" not in {f.rule for f in lint(tagged, profile=None).findings}
+
+
+def test_rules_see_through_tags():
+    assert "B1" in {f.rule for f in lint("We <b>leverage</b> the cache.", profile=None).findings}
+
+
+def test_fix_never_breaks_html():
+    text = "<b>The best part?</b><sup>x</sup> It works. <b>Let's break it down.</b><sup>y</sup>\n\nMore text here."
+    out = fixed(text)
+    for tag in ("<b>", "</b>", "<sup>", "</sup>"):
+        assert out.count(tag) == text.count(tag)
+
+
+def test_sentence_delete_may_not_cut_inline_code():
+    text = "The tool shipped.\n\nWould you like me to run `make  ,all` for you?"
+    res = lint(text, profile=None)
+    f8 = [f for f in res.findings if f.rule == "F8"]
+    assert f8 and all(not res.doc.cuts_protected(f.start, f.end) or f.fix is None for f in f8)

@@ -140,10 +140,20 @@ def drop_quoted(found: list[Finding], ctx: Context) -> list[Finding]:
 
 
 def demote_protected_fixes(found: list[Finding], ctx: Context) -> list[Finding]:
-    """A fix that would change protected text (entities, code, URLs) becomes a suggestion."""
+    """A fix that would change protected text (entities, code, URLs, HTML) becomes a suggestion.
+
+    Rules whose spec allows it may delete protected spans, but only whole ones, and never HTML tags.
+    """
+    doc = ctx.doc
     out = []
     for f in found:
-        if f.fix is not None and not f.spec.may_touch_protected and ctx.doc.is_protected(f.start, f.end):
+        if f.fix is None:
+            unsafe = False
+        elif f.spec.may_touch_protected:
+            unsafe = doc.cuts_protected(f.start, f.end) or doc.touches_html(f.start, f.end)
+        else:
+            unsafe = doc.is_protected(f.start, f.end)
+        if unsafe:
             f = replace(f, fix=None, suggestion=f.suggestion or f"would change protected text; suggested: {f.fix!r}")
         out.append(f)
     return out

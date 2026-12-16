@@ -44,6 +44,8 @@ def apply(text: str, findings: list[Finding], min_conf: float = SAFE_CONFIDENCE,
         out = _collapse_blank_lines(out, text)
         if doc is not None:
             _check_protected(text, out, protected, accepted)
+            # no fix may touch an HTML tag, so every tag must survive
+            _check_protected(text, out, doc.html, [])
     return out, accepted
 
 

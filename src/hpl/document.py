@@ -36,6 +36,9 @@ _MATH = re.compile(r"(?<![\\$])\$(?![\s$])[^$\n]+?(?<![\s\\])\$(?![\d$])")
 _DISPLAY_MATH = re.compile(r"^\s*(?:\$\$|\\\[)")
 _URL = re.compile(r"https?://\S+")
 _LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
+# inline HTML: a tag needs a letter right after "<" and well-formed attributes, so "a < b > c" stays text
+_HTML = re.compile(r"<!--.*?-->|</?[A-Za-z][A-Za-z0-9-]*"
+                   r"(?:\s+[A-Za-z_:][\w:.-]*(?:\s*=\s*(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s\"'=<>`]+))?)*\s*/?>")
 _EMPH = re.compile(r"(\*\*|__|(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*]))")
 _WORD_AT = re.compile(r"[^\W\d_][\w'’-]*")
 _QUOTED = re.compile(r"\"[^\"\n]{1,400}\"|“[^”\n]{1,400}”")
@@ -109,6 +112,8 @@ def mask_inline(text: str) -> str:
         # a formula reads as a noun phrase: "so $m=1.2$" -> "so mathx"
         n = m.end() - m.start()
         chars[m.start():m.end()] = list(("math" + "x" * n)[:n])
+    for m in _HTML.finditer(text):
+        blank(m.start(), m.end())
     for m in _EMPH.finditer(text):
         blank(m.start(), m.end())
     for m in _URL.finditer(text):
@@ -125,6 +130,7 @@ class Document:
     sentences: list[Sentence] = field(default_factory=list)
     protected: list[tuple[int, int]] = field(default_factory=list)
     quoted: list[tuple[int, int]] = field(default_factory=list)
+    html: list[tuple[int, int]] = field(default_factory=list)      # inline HTML tags and comments
     _line_starts: list[int] = field(default_factory=list)
 
     # ------------------------------------------------------------------ build
@@ -272,7 +278,8 @@ class Document:
                     if e.label_ in PROTECTED_ENTS:
                         spans.append((b.start + e.start_char, b.start + e.end_char))
         self.quoted = [(m.start(), m.end()) for m in _QUOTED.finditer(self.text)]
-        for rx in (_INLINE_CODE, _MATH, _URL, _QUOTED):
+        self.html = [(m.start(), m.end()) for m in _HTML.finditer(self.text)]
+        for rx in (_INLINE_CODE, _MATH, _URL, _QUOTED, _HTML):
             spans.extend((m.start(), m.end()) for m in rx.finditer(self.text))
         for m in _LINK.finditer(self.text):
             spans.append((m.start(2) - 1, m.end()))
@@ -286,6 +293,23 @@ class Document:
         self.protected = merged
 
     # ---------------------------------------------------------------- helpers
+    def cuts_protected(self, start: int, end: int) -> bool:
+        """True if [start, end) covers part of a protected span without covering all of it."""
+        i = bisect.bisect_left(self.protected, (start, -1))
+        for s, e in self.protected[max(0, i - 1):]:
+            if s >= end:
+                break
+            if s < end and start < e and not (start <= s and e <= end):
+                return True
+        return False
+
+    def touches_html(self, start: int, end: int) -> bool:
+        """True if [start, end) overlaps an inline HTML tag: removing one tag of a pair breaks the markup."""
+        i = bisect.bisect_left(self.html, (start, -1))
+        if i > 0 and self.html[i - 1][1] > start:
+            return True
+        return i < len(self.html) and self.html[i][0] < end
+
     def is_protected(self, start: int, end: int) -> bool:
         i = bisect.bisect_right(self.protected, (end, float("inf")))
         for s, e in self.protected[max(0, i - 3):i + 1]:

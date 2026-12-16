@@ -62,7 +62,7 @@ The second example is a short engineering note with its own `examples/report/.hp
 | `hpl detect FILE` | Rank the model profiles by tell density. |
 | `hpl rules` | List every rule with its advice. |
 
-Options for `lint`, `fix` and `prompt`: `--genre general|fiction|product|academic|resume|report`, `--profile auto|none|<slug>`, `--no-calibrate`. Input can be plain text, Markdown or Quarto. Code, quotes, tables, YAML front matter, `:::` fences and TeX math are never linted or changed.
+Options for `lint`, `fix` and `prompt`: `--genre general|fiction|product|academic|resume|report`, `--profile auto|none|<slug>`, `--no-calibrate`. Input can be plain text, Markdown or Quarto. Code, quotes, tables, YAML front matter, `:::` fences and TeX math are never linted or changed. Inline HTML tags and comments are skipped and never changed, and the text between tags is linted.
 
 ## Rules
 
@@ -97,7 +97,7 @@ The R rules ask whether someone who was not there can follow the text.
 
 `--genre report` raises R1 to R6 by one severity level. When an R rule fires, `hpl prompt` also asks the LLM to define every term before its first use, give each design a letter and a small input -> trained part -> output diagram, and reuse those letters in the results.
 
-Project settings live in `.hpl.yaml`. hpl looks for it in the folder of the linted file and then in each parent folder. The search stops at the repository root (the folder that holds `.git`) and never reads the home folder or any folder above it. A file with a wrong shape or an invalid regular expression stops hpl with exit status 2 and a message that names the file and the key.
+Project settings live in `.hpl.yaml`. hpl looks for it in the folder of the linted file and then in each parent folder. The search stops at the repository root (the folder that holds `.git`) and never reads the home folder or any folder above it. Each entry under `allow` is a regular expression that must match the whole word. R2 never flags a word one of them matches, unless the word is also listed under `code_names`. hpl stops with exit status 2 when the file has a wrong shape or an invalid regular expression, and the message names the file and the key.
 
 ```yaml
 glossary:
@@ -107,6 +107,7 @@ glossary:
   terms: [p95, cold start, warm pool]   # R3
   symbols: [k]                 # R3, symbols inside math
   known_acronyms: [CDN]        # R3, never flagged
+  allow: ['[A-GPR]\d{1,2}', spaCy]   # R2, words that look like code but read fine
 notation:                      # R4
   - forbid: 'T\(n,\s*k\)'
     use: 'T(k,n)'
@@ -135,7 +136,7 @@ reserved:                      # R4
 
 Twenty-one profiles ship with the package. Ten come from Graphite's paired articles: about 10,000 topics, each written by a human before November 2022 and rewritten by GPT-4.1, GPT-5, GPT-5.6 Sol, GPT-6 Astra, Claude Opus 4, 4.6, 5 and 5.5, and Gemini 2.5 Pro and 3.1 Pro. Eleven come from DACTYL (GPT-4o, Claude 3.5, Gemini 1.5, Llama 3.x, Mistral, DeepSeek-V3).
 
-Every rule was run over 300 Graphite topics. A rule a model uses far more than humans is evidence. With a profile selected, `hpl lint` raises those rules from info to warn and lowers the rules that model uses less than humans do. Ratios for Claude Opus 5.5 against the human articles:
+Every rule was run over 300 Graphite topics. A rule that a model uses much more often than humans do counts as evidence for that model. With a profile selected, `hpl lint` raises those rules from info to warn and lowers the rules that model uses less than humans do. Ratios for Claude Opus 5.5 against the human articles:
 
 | Rule | Opus 5.5 vs human |
 |---|---|
@@ -153,7 +154,7 @@ Vocabulary and em-dash rules mostly catch older models. Current models give them
 ## Accuracy and limits
 
 - Attribution is a hint. On 1,000 held-out Graphite topics the profiles name the exact model 64% of the time and the family 80% (chance is 10%). On held-out DACTYL text they reach 24% and 35%. Short texts are much harder.
-- Rule precision on 260 hand-labelled findings from human and Opus 5.5 articles is 86%. The rules were tuned on those labels, so treat it as an upper bound. The weakest rules are B3, C1, F2 and F9 (literal senses such as "desert landscapes").
+- Rule precision is 86% on 260 hand-labelled findings from human and Opus 5.5 articles. The rules were tuned on those labels, so treat it as an upper bound. The weakest rules are B3, C1, F2 and F9 (literal senses such as "desert landscapes").
 - On technical notes some rules stay noisy: em-dashes in heading separators, contrasts that correct a fact, three-item lists in bibliographies.
 - R2 and R3 fire about twice per 1,000 words on scraped web text (usernames, brand acronyms).
 - The Graphite human baseline predates 2023. Both datasets are English only.

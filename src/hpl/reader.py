@@ -118,8 +118,11 @@ def r2(doc, cfg) -> list[Finding]:
     out = []
     # a backticked word that is also English ("table", "date") reads fine bare; only
     # non-words ("nbins", "perday") are code leaking into prose
+    def allowed(word: str) -> bool:
+        return any(p.fullmatch(word) for p in cfg.allow)
+
     backticked = {m.group(1) for m in _BACKTICK_WORD.finditer(doc.text)
-                  if "_" in m.group(1) or not getAllLemmas(m.group(1).lower())}
+                  if ("_" in m.group(1) or not getAllLemmas(m.group(1).lower())) and not allowed(m.group(1))}
     names = cfg.code_names
     for s in doc.prose:
         orig = doc.text[s.start:s.end]
@@ -127,6 +130,8 @@ def r2(doc, cfg) -> list[Finding]:
         for rx, why in ((_SNAKE, "snake_case identifier"), (_CAMEL, "camelCase identifier"),
                         (_DIGITS, "identifier with digits")):
             for m in rx.finditer(s.text):
+                if allowed(m.group()):
+                    continue
                 seen.add((m.start(), m.end()))
                 out.append(_F("R2", s.start + m.start(), s.start + m.end(),
                               f"code name '{m.group()}' used as a word ({why})", "warn",

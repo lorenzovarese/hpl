@@ -10,6 +10,7 @@ Example (see examples/report/.hpl.yaml):
       terms: [p95, cold start, warm pool]   # R3: need a definition before first use
       symbols: [k]                      # R3: math symbols that need a definition
       known_acronyms: [CDN]             # R3: never flagged
+      allow: ['[A-GPR]\d{1,2}', spaCy]   # R2: words that look like code but are fine in prose
     notation:                           # R4, checked inside $...$ only
       - forbid: 'T\(n,\s*k\)'
         use: 'T(k,n)'
@@ -63,6 +64,7 @@ class Settings:
     terms: tuple[str, ...] = ()
     symbols: tuple[str, ...] = ()
     known_acronyms: tuple[str, ...] = ()
+    allow: tuple[re.Pattern, ...] = ()      # R2 never flags a word one of these matches in full
     notation: tuple[NotationRule, ...] = ()
     reserved: tuple[ReservedSymbol, ...] = ()
     source: Path | None = None
@@ -170,6 +172,8 @@ def normalise(raw: dict | Settings, src: Path | None = None) -> Settings:
         terms=_strings(g.get("terms"), "glossary.terms", src),
         symbols=_strings(g.get("symbols"), "glossary.symbols", src),
         known_acronyms=_strings(g.get("known_acronyms"), "glossary.known_acronyms", src),
+        allow=tuple(_rx(x, f"glossary.allow[{i}]", src)
+                    for i, x in enumerate(_strings(g.get("allow"), "glossary.allow", src))),
         notation=tuple(notation),
         reserved=tuple(reserved),
         source=src,

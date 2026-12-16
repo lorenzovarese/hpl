@@ -1,0 +1,6 @@
+# Settings for linting hpl's own docs. examples/report has its own .hpl.yaml.
+glossary:
+  known_acronyms: [GPT, CC, MIT]   # model and licence names
+  allow:
+    - '[BCDEFGPR]\d{1,2}'   # rule ids: B1, D14, R7
+    - spaCy
