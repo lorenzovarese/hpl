@@ -1,10 +1,10 @@
 # hpl (Human-Patterned Language)
 
-![hpl lint, fix and the reader rules running in a terminal](docs/demo.svg)
+![hpl running in a terminal](docs/demo.svg)
 
-A static linter and fixer for AI writing patterns. It flags the habits that make text read as machine-written (stock vocabulary, contrast reflexes, announced importance, uniform rhythm) and the habits that lose a reader who was not in the room. Picture AI-generated meeting notes sent to someone who missed the meeting: they refer to "the March fix" as if everyone knows what it was, use acronyms nobody defined and name projects by internal code names. It runs offline with no LLM: regular expressions, spaCy part-of-speech tags, dependency parses and named entities, plus n-gram profiles measured from model output.
+A static linter and fixer for AI writing patterns. It flags the habits that make text read as machine-written (stock vocabulary, contrast reflexes, announced importance, sentences of uniform length) and the habits that lose a reader who was not in the room. Picture AI-generated meeting notes sent to someone who missed the meeting: they refer to "the March fix" as if everyone knows what it was, use acronyms nobody defined and name projects by internal code names. It runs offline with no LLM: regular expressions, spaCy part-of-speech tags, dependency parses and named entities, plus n-gram profiles measured from model output.
 
-The rules come from the Human-Patterned Language (HPL) editing prompt. What can be checked mechanically is checked here. What needs judgment goes into a trimmed prompt that `hpl prompt` writes for an LLM.
+The rules come from the Human-Patterned Language (HPL) editing prompt in [nicojan/humanize-text-prompt](https://github.com/nicojan/humanize-text-prompt/blob/main/PROMPT.md). What can be checked mechanically is checked here. What needs judgment goes into a trimmed prompt that `hpl prompt` writes for an LLM.
 
 ## Install
 
@@ -48,7 +48,14 @@ hpl prompt examples/ai_draft.md --fix-first  # LLM prompt for what is left
 hpl lint examples/report/report.md --genre report
 ```
 
-The second example is a short engineering note with its own `examples/report/.hpl.yaml`. It triggers every reader rule: a date used as a name, code names in prose, an undefined acronym, a project symbol written the wrong way round, bold lead-ins and a caption with no direction words.
+The second example is a short engineering note with its own `examples/report/.hpl.yaml`. This note triggers every reader rule:
+
+- a date used as a name
+- code names in prose
+- an undefined acronym
+- a project symbol written the wrong way round
+- bold lead-ins
+- a caption with no direction words
 
 [`examples/README.md`](examples/README.md) shows the full output for both files, with each finding marked in the text, a table of findings and the safe fixes as a diff.
 
@@ -62,7 +69,22 @@ The second example is a short engineering note with its own `examples/report/.hp
 | `hpl detect FILE` | Rank the model profiles by tell density. |
 | `hpl rules` | List every rule with its advice. |
 
-Options for `lint`, `fix` and `prompt`: `--genre general|fiction|product|academic|resume|report`, `--profile auto|none|<slug>`, `--no-calibrate`. Input can be plain text, Markdown or Quarto. Code, quotes, tables, YAML front matter, `:::` fences and TeX math are never linted or changed. Inline HTML tags and comments are skipped and never changed, and the text between tags is linted.
+The `lint`, `fix` and `prompt` commands take these options:
+
+- `--genre general|fiction|product|academic|resume|report`
+- `--profile auto|none|<slug>`
+- `--no-calibrate`
+
+Input can be plain text or Markdown, Quarto included. hpl never lints or changes these parts of the input:
+
+- code
+- quotes
+- tables
+- YAML front matter
+- `:::` fences
+- TeX math
+
+Inline HTML tags and comments are skipped and never changed, and the text between tags is linted.
 
 ## Rules
 
@@ -83,7 +105,7 @@ Fixes never touch names, numbers, dates, quotes, code or math. One instance of a
 
 ### Reader rules and `.hpl.yaml`
 
-The R rules ask whether someone who was not there can follow the text.
+The R rules check that someone who was not there can follow the text.
 
 | Rule | Flags |
 |---|---|
@@ -130,7 +152,7 @@ reserved:                      # R4
 | Profiles (`data/profiles/*.json`) | Per-model n-gram tells, matched in one pass with a spaCy PhraseMatcher |
 | Calibration (`data/calibration.json`) | Severity weights per model |
 
-`HPL_SPACY_MODEL=en_core_web_trf` switches to the transformer parser. It is about three times slower and changed few results in testing.
+`HPL_SPACY_MODEL=en_core_web_trf` switches to the transformer parser. It runs about three times slower and changed few results in testing.
 
 ## Model profiles and calibration
 
@@ -158,14 +180,18 @@ Vocabulary and em-dash rules mostly catch older models. Current models give them
 - On technical notes some rules stay noisy: em-dashes in heading separators, contrasts that correct a fact, three-item lists in bibliographies.
 - R2 and R3 fire about twice per 1,000 words on scraped web text (usernames, brand acronyms).
 - The Graphite human baseline predates 2023. Both datasets are English only.
-- A clean report covers only the mechanical part of the HPL prompt. Uneven development, concrete agents and friction in the argument need a human or an LLM.
+- A clean report covers only the mechanical part of the HPL prompt. Uneven development, concrete agents and caveats or open questions kept from the source need a human or an LLM.
 
-## Data and licences
+## Credits and licences
 
-The code is under the Apache License 2.0 (see `LICENSE` and `NOTICE`). The derived measurements in `src/hpl/data/` come from:
+The code is under the Apache License 2.0 (see `LICENSE` and `NOTICE`).
 
-- **Graphite, "AI Tells" (2026)**, CC BY 4.0. https://graphite.io/five-percent/research/ai-tells
-- **DACTYL (Thorat et al., 2025)**, MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL
+The rules are based on the HPL editing prompt by the humanize-text-prompt contributors, MIT. https://github.com/nicojan/humanize-text-prompt/blob/main/PROMPT.md
+
+The derived measurements in `src/hpl/data/` come from:
+
+- Graphite, "AI Tells" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells
+- DACTYL (Thorat et al., 2025), MIT. https://huggingface.co/datasets/ShantanuT01/DACTYL
 
 No article text ships with the package. To rebuild from the raw data, download both datasets into `data/raw/` and run:
 
@@ -187,7 +213,7 @@ python -I -m pytest -q tests
 ruff check . && ruff format --check .
 ```
 
-The pre-commit hooks fix trailing whitespace, end-of-file newlines and line endings, check YAML, TOML and JSON files, block merge-conflict markers and files over 1 MB, then run `ruff check --fix` and `ruff format`. `pre-commit run --all-files` runs them on the whole repository.
+The pre-commit hooks fix trailing whitespace, end-of-file newlines and line endings, check `.yaml`, `.toml` and `.json` files, block merge-conflict markers and files over 1 MB, then run `ruff check --fix` and `ruff format`. `pre-commit run --all-files` runs them on the whole repository.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `main` and on every pull request into `main`. One job runs `ruff check` and `ruff format --check`. The other runs pytest on Python 3.10 to 3.14.
 

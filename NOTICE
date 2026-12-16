@@ -3,6 +3,10 @@ Copyright 2026 Lorenzo Varese
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
+The rules are based on the Human-Patterned Language (HPL) editing prompt:
+- humanize-text-prompt, Copyright (c) 2026 humanize-text-prompt contributors, MIT.
+  https://github.com/nicojan/humanize-text-prompt/blob/main/PROMPT.md
+
 The data files in src/hpl/data/profiles/ and src/hpl/data/calibration.json are
 measurements derived from:
 - Graphite, "AI Tells" (2026), CC BY 4.0. https://graphite.io/five-percent/research/ai-tells
